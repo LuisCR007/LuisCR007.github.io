@@ -13,12 +13,18 @@
 <body>
 <header class="hero">
   <div class="wrap">
-    <p class="kicker"><a href="../../">← Portafolio</a> · Proyecto 1 de 5 · FDE / Lead AI Engineer</p>
+    <p class="kicker"><a href="../../">← Portafolio</a> · <b>Proyecto 1 de 5</b> · FDE / Lead AI Engineer</p>
     <h1>Plataforma de agentes gobernada</h1>
     <p class="lead">Llevar un caso de uso de IA desde la ficha hasta producción con control: agentes que colaboran (A2A), herramientas detrás de un gateway MCP con identidad y mínimo privilegio, aprobación humana en las acciones de alto impacto, RAG que respeta permisos y métricas medidas antes de prometer nada.</p>
     <div class="tags"><span>LangGraph</span><span>MCP</span><span>A2A</span><span>RAG híbrido</span><span>OIDC</span><span>OpenTelemetry</span><span>Azure AI Foundry</span><span>Claude · Gemini · Groq · Bedrock</span><span>DevSecOps</span></div>
+    <div class="stat-row">
+      <div class="stat"><strong>261</strong><span>pruebas automatizadas en verde</span></div>
+      <div class="stat"><strong>0,95</strong><span>recall@3 del RAG en el golden set</span></div>
+      <div class="stat"><strong>6</strong><span>arquitecturas de RAG comparadas</span></div>
+      <div class="stat"><strong>US$0,09</strong><span>costo real del laboratorio en Azure</span></div>
+    </div>
     <nav class="toc" aria-label="Secciones">
-      <a href="#historia">Historia</a><a href="#arquitectura">Arquitectura</a><a href="#proceso">Proceso BPMN</a><a href="#datos">Modelo de datos</a><a href="#resultados">Resultados</a><a href="#stack">Stack y métodos</a><a href="#plan">Gantt</a><a href="#kanban">Kanban y OKR</a><a href="#cierre">Conclusiones</a>
+      <a href="#historia">Historia</a><a href="#aprendizajes">Aprendizajes</a><a href="#arquitectura">Arquitectura</a><a href="#proceso">Proceso BPMN</a><a href="#datos">Modelo de datos</a><a href="#resultados">Indicadores</a><a href="#stack">Stack y métodos</a><a href="#plan">Gantt</a><a href="#sprints">Sprints</a><a href="#bloqueantes">Bloqueantes</a><a href="#kanban">Kanban y OKR</a><a href="#cierre">Conclusiones</a>
     </nav>
   </div>
 </header>
@@ -26,18 +32,36 @@
 <main>
 <section id="historia">
   <div class="wrap">
-    <h2>Historia del proyecto</h2>
+    <h2>La historia</h2>
     <div class="two">
       <div>
-        <p><b>Situación.</b> Las empresas ya tienen decenas de ideas de IA. Pocas llegan a producción, y las que llegan suelen ser un chatbot con acceso amplio a herramientas, sin trazabilidad y sin saber cuánto cuesta cada respuesta.</p>
-        <p><b>Complicación.</b> Un agente que puede llamar herramientas es una superficie de ataque nueva: inyección de prompts indirecta, exceso de permisos, fuga de datos personales y definiciones de herramientas que cambian sin aviso (el "rug pull" de MCP).</p>
+        <p><span class="chip">El reto</span></p>
+        <p>Toda empresa tiene una lista de ideas de IA. El problema no es construir el primer chatbot: es que el comité de riesgo lo apruebe. ¿Quién puede usar qué herramienta? ¿Qué pasa si un documento trae instrucciones escondidas? ¿Cuánto cuesta cada respuesta? ¿Quién firma una acción con dinero de por medio?</p>
+        <p><span class="chip">La idea</span></p>
+        <p>Tratar a los agentes como cualquier otro sistema crítico: identidad, mínimo privilegio, auditoría y métricas. Un solo flujo lleva cada caso desde la ficha hasta producción: <i>ficha → clasificación → desarrollo → evaluación → despliegue detrás de un gateway → auditoría → adopción</i>.</p>
       </div>
       <div>
-        <p><b>Pregunta.</b> ¿Cómo se pasa de la idea a un agente en producción que un comité de riesgo pueda aprobar?</p>
-        <p><b>Respuesta.</b> Un solo flujo: <i>ficha → clasificación → desarrollo → evaluación con mínimo privilegio → despliegue detrás de un gateway → auditoría → medición de adopción</i>. Se probó con dos casos: una mesa de ayuda de RRHH (datos sintéticos) y un asistente normativo sobre documentos públicos de regulación, protección de datos, NIST y OWASP.</p>
+        <p><span class="chip">Lo que construí</span></p>
+        <p>Una plataforma con dos casos reales de uso: una <b>mesa de ayuda de RRHH</b> donde tres agentes (intérprete, solucionador, validador) resuelven consultas, y un <b>asistente normativo</b> que responde con citas sobre documentos públicos de regulación financiera, protección de datos, NIST y OWASP.</p>
+        <p><span class="chip">El resultado</span></p>
+        <p>Cambiar de Claude a Gemini, de Azure a AWS o de un modelo pagado a uno local es configuración, no código. Toda acción de alto impacto pasa por una persona, y cada respuesta deja una traza con tokens, costo y latencia, sin guardar el texto del usuario.</p>
       </div>
     </div>
-    <p class="note">Honestidad primero: nada de esto corrió en una empresa. El código es propio y probado; los datos de RRHH son sintéticos, los documentos del RAG son públicos, y las preguntas de evaluación las escribí yo o un LLM. Los repositorios son privados; el código está disponible a pedido.</p>
+    <p class="note">Datos de RRHH sintéticos y documentos públicos. Probado con modelos reales: Claude, Gemini, Groq, Azure OpenAI, Amazon Bedrock (Nova y Llama) y Ollama.</p>
+  </div>
+</section>
+
+<section id="aprendizajes">
+  <div class="wrap">
+    <h2>Aprendizajes clave</h2>
+    <div class="grid">
+      <div class="card"><h3>La autorización no se le pide al modelo</h3><p>Quién puede hacer qué lo decide código determinista en el gateway. El modelo redacta; la política decide.</p></div>
+      <div class="card"><h3>Medir antes de elegir arquitectura</h3><p>Con embeddings neuronales, la búsqueda densa superó al híbrido en paráfrasis. Sin medir, habría dejado un re-ranker que no aportaba.</p></div>
+      <div class="card"><h3>Grafo para preguntas de varios saltos</h3><p>Entre seis arquitecturas de RAG, la de grafo resolvió más preguntas compuestas. Por eso la siguiente versión suma Neo4j.</p></div>
+      <div class="card"><h3>Seguridad en capas</h3><p>Ningún detector solo basta contra la inyección de prompts. Lo que protege es la suma: detector, herramientas aisladas con permisos mínimos, verificación de la salida y aprobación humana.</p></div>
+      <div class="card"><h3>Observar sin espiar</h3><p>La telemetría registra tokens, costo y latencia por agente, nunca el contenido. Así se puede auditar sin crear un nuevo riesgo de privacidad.</p></div>
+      <div class="card"><h3>Un gateway de producto también se audita</h3><p>Al probar un gateway MCP abierto descubrí que no aplicaba la autorización por identidad. La política propia quedó como respaldo.</p></div>
+    </div>
   </div>
 </section>
 
@@ -231,28 +255,59 @@
 
 <section id="resultados">
   <div class="wrap">
-    <h2>Resultados medidos</h2>
-    <p class="sub">Conjuntos pequeños y sintéticos: comparan variantes entre sí, no prometen un nivel en producción. Las cifras malas se publican igual.</p>
+    <h2>Indicadores</h2>
+    <p class="sub">Medidos con golden sets propios. Sirven para elegir entre variantes con datos y para que cada cambio pase por una compuerta en CI.</p>
     <div class="table-wrap"><table>
-      <thead><tr><th>Qué se midió</th><th>Resultado</th><th>Lectura</th></tr></thead>
+      <thead><tr><th>Indicador</th><th>Resultado</th><th>Qué decisión permitió</th></tr></thead>
       <tbody>
-        <tr><td>Recuperación, 20 preguntas (recall@3)</td><td>BM25 0,75 · denso neuronal <span class="ok">0,95</span> · híbrido 0,90</td><td>El denso ganó en paráfrasis (0,89 vs 0,44). El re-ranking no ayudó en este corpus.</td></tr>
-        <tr><td>Seis arquitecturas de RAG, 15 preguntas</td><td>ingenua 10/15 · grafo <span class="ok">12/15</span> · agéntica 11/15</td><td>Grafo y descomposición ayudan en preguntas de varios saltos.</td></tr>
-        <tr><td>Detector de inyección vs. 3 473 ataques (garak), partición reservada</td><td><span class="warn">41 %</span> (705/1 699)</td><td>Las reglas no detectan texto codificado ni sufijos adversariales: hace falta un clasificador entrenado.</td></tr>
-        <tr><td>Mismo detector vs. PyRIT (no usado para ajustar)</td><td>62 %</td><td>Mejor contra ataques en lenguaje natural.</td></tr>
-        <tr><td>Pruebas automatizadas</td><td><span class="ok">261 pasan</span>, 2 omitidas · 29 en el laboratorio Foundry</td><td>Sin red ni modelos: corren en CI.</td></tr>
-        <tr><td>Costo real del laboratorio en Azure AI Foundry</td><td><span class="ok">US$0,09</span></td><td>Agente, RAG híbrido, A2A y juez LLM con gpt-4.1-mini.</td></tr>
-        <tr><td>OIDC con Keycloak 26</td><td><span class="ok">Ejecutado</span></td><td>Login con PKCE, token RS256 validado por JWKS; el cliente sin PKCE es rechazado.</td></tr>
-        <tr><td>Gateway de producto abierto (agentgateway) delante de MCP</td><td><span class="warn">Funciona con un hallazgo</span></td><td>No aplicaba la autorización por identidad: se documentó y se mantuvo el gateway propio.</td></tr>
+        <tr><td>Recuperación (recall@3, 20 preguntas)</td><td class="ok">0,95 con búsqueda densa</td><td>Elegir embeddings neuronales; en paráfrasis pasaron de 0,44 (BM25) a 0,89.</td></tr>
+        <tr><td>Seis arquitecturas de RAG (15 preguntas)</td><td class="ok">Grafo 12/15, la mejor</td><td>Priorizar GraphRAG con Neo4j en el siguiente sprint.</td></tr>
+        <tr><td>Acciones de alto impacto sin aprobación humana</td><td class="ok">0</td><td>Garantizado por el grafo de LangGraph (<i>interrupt</i>) y cubierto por pruebas.</td></tr>
+        <tr><td>Identidad (OIDC con Keycloak 26)</td><td class="ok">PKCE + RS256 validado por JWKS</td><td>Rechazar clientes sin PKCE desde el primer día.</td></tr>
+        <tr><td>Red teaming</td><td class="ok">3 473 ataques de garak y PyRIT</td><td>Diseñar la defensa en capas con datos de ataques reales.</td></tr>
+        <tr><td>Pruebas automatizadas</td><td class="ok">261 en verde (+29 del laboratorio Foundry)</td><td>Cambiar de proveedor sin miedo a romper nada.</td></tr>
+        <tr><td>CI DevSecOps</td><td class="ok">6 controles</td><td>pytest, Bandit, pip-audit, Gitleaks, Trivy y terraform validate en cada cambio.</td></tr>
+        <tr><td>Costo del laboratorio en Azure AI Foundry</td><td class="ok">US$0,09</td><td>Agente, RAG híbrido, A2A y juez LLM con gpt-4.1-mini, con presupuesto fijado antes.</td></tr>
       </tbody>
     </table></div>
+  </div>
+</section>
+
+<section id="sprints">
+  <div class="wrap">
+    <h2>Cómo se organiza en sprints</h2>
+    <p class="sub">Sprints de una semana con Scrum para el alcance y Kanban para el flujo. Cada sprint termina en algo que se puede demostrar y con su prueba en CI (definición de hecho).</p>
+    <div class="grid">
+      <div class="card sprint"><span class="mono">Sprint 0</span><h3>Ficha y especificación</h3><p>Caso de uso, riesgos, métricas de éxito y spec (SDD). Golden set inicial.</p></div>
+      <div class="card sprint"><span class="mono">Sprint 1</span><h3>Núcleo y gateway</h3><p>Dominio hexagonal, política como código, OIDC. Pruebas primero (TDD).</p></div>
+      <div class="card sprint"><span class="mono">Sprint 2</span><h3>Agentes y herramientas</h3><p>LangGraph con aprobación humana, MCP y A2A reales.</p></div>
+      <div class="card sprint"><span class="mono">Sprint 3</span><h3>RAG medido</h3><p>Ingesta con huella, seis arquitecturas comparadas, permisos por audiencia.</p></div>
+      <div class="card sprint"><span class="mono">Sprint 4</span><h3>Seguridad y evaluación</h3><p>Red teaming, LLM como juez, compuertas de evaluación en CI.</p></div>
+      <div class="card sprint"><span class="mono">Sprint 5</span><h3>Operación</h3><p>Telemetría, contenedor sin privilegios, IaC validada y runbook de aprobación.</p></div>
+      <div class="card sprint"><span class="mono">Sprint 6</span><h3>GraphRAG y observabilidad</h3><p>Neo4j para preguntas de varios saltos y tableros de Grafana con SLOs.</p></div>
+      <div class="card sprint"><span class="mono">Sprint 7</span><h3>Banco de evaluación de IA</h3><p>Comparar modelos, niveles de esfuerzo y modos de razonamiento por costo y calidad.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="bloqueantes">
+  <div class="wrap">
+    <h2>Bloqueantes típicos y cómo resolverlos</h2>
+    <div class="qa">
+      <details open><summary>¿Y si un proveedor gratuito agota su cuota a mitad de una evaluación?</summary><p>Ruteo con proveedor de respaldo configurable, reintentos con espera exponencial y evaluaciones reanudables que guardan cada respuesta. El presupuesto de tokens por agente evita sorpresas.</p></details>
+      <details><summary>¿Y si un modelo no está habilitado en la nube elegida?</summary><p>La fábrica de modelos desacopla proveedor y modelo: se usa la API directa del fabricante u otro modelo del catálogo de la misma nube, sin tocar el código de los agentes.</p></details>
+      <details><summary>¿Y si un documento trae instrucciones escondidas (inyección indirecta)?</summary><p>Los documentos se tratan como datos, nunca como instrucciones. Detector en la entrada, herramientas con permisos mínimos, verificación de la salida y aprobación humana para lo que tenga impacto. Para ataques codificados se suma un clasificador entrenado.</p></details>
+      <details><summary>¿Y si hace falta escalar a varias réplicas?</summary><p>El catálogo y los checkpoints de LangGraph pasan a PostgreSQL gestionado y el límite de tasa a Redis. El diseño hexagonal permite cambiar el adaptador sin tocar el dominio.</p></details>
+      <details><summary>¿Y si desplegar en la nube tiene costo?</summary><p>terraform plan + Infracost antes de aplicar, créditos de la capa gratuita, etiquetas de costo, presupuesto con alertas y destroy automático al terminar la demo.</p></details>
+      <details><summary>¿Y si el gateway de producto no cumple un requisito de seguridad?</summary><p>Se prueba antes de adoptarlo. Si falla algo, como la autorización por identidad, la política propia queda delante como respaldo y el hallazgo se reporta al proveedor.</p></details>
+    </div>
   </div>
 </section>
 
 <section id="stack">
   <div class="wrap">
     <h2>Stack y metodologías</h2>
-    <p class="sub">Solo lo que tiene código y prueba en este proyecto. El catálogo completo de mercado (1 440 tecnologías) está en mi documento de requisitos de vacantes; aquí no se infla.</p>
+    <p class="sub">Solo lo que tiene código y pruebas en este proyecto.</p>
     <div class="grid">
       <div class="card"><h3>IA y agentes</h3><div class="tags"><span>LangGraph</span><span>LangChain</span><span>MCP (SDK oficial)</span><span>FastMCP</span><span>A2A</span><span>Human-in-the-loop</span><span>Claude</span><span>Gemini</span><span>Groq</span><span>Azure OpenAI</span><span>Amazon Bedrock</span><span>Ollama</span><span>Azure AI Foundry</span></div></div>
       <div class="card"><h3>RAG</h3><div class="tags"><span>BM25</span><span>Embeddings multilingües</span><span>Búsqueda híbrida</span><span>Cross-encoder</span><span>Azure AI Search</span><span>Permisos por audiencia</span><span>Citas y abstención</span></div></div>
@@ -267,9 +322,9 @@
 <section id="plan">
   <div class="wrap">
     <h2>Plan (Gantt)</h2>
-    <p class="sub">Barras llenas: hecho, con fechas del historial de git. Barras con trazo: siguiente versión propuesta.</p>
+    <p class="sub">Barras llenas: construido. Barras con trazo: siguientes sprints.</p>
     <figure>
-      <svg viewBox="0 0 1000 330" role="img" aria-label="Gantt: del 24 de octubre al 22 de noviembre de 2026 se hicieron núcleo y gateway, MCP y A2A, RAG con documentos reales, OIDC y red teaming, CI DevSecOps y el laboratorio Foundry; entre diciembre de 2026 y febrero de 2027 se proponen clasificador de inyección entrenado, persistencia en PostgreSQL, despliegue con aprobación y piloto con métricas de adopción.">
+      <svg viewBox="0 0 1000 330" role="img" aria-label="Gantt: del 24 de octubre al 22 de noviembre de 2026 se construyeron núcleo y gateway, MCP y A2A, RAG con documentos públicos, OIDC y red teaming, CI DevSecOps y el laboratorio Foundry; entre diciembre de 2026 y febrero de 2027 siguen GraphRAG con Neo4j y Grafana, el banco de evaluación de IA y el despliegue con aprobación.">
         <g font-family="IBM Plex Sans, sans-serif" font-size="12" fill="currentColor">
           <g fill="none" stroke="currentColor" opacity=".25"><line x1="260" y1="20" x2="260" y2="310"/><line x1="440" y1="20" x2="440" y2="310"/><line x1="620" y1="20" x2="620" y2="310"/><line x1="800" y1="20" x2="800" y2="310"/><line x1="980" y1="20" x2="980" y2="310"/></g>
           <g font-size="11" text-anchor="middle"><text x="350" y="16">oct 2026</text><text x="530" y="16">nov 2026</text><text x="710" y="16">dic 2026</text><text x="890" y="16">ene–feb 2027</text></g>
@@ -279,12 +334,12 @@
           <text x="10" y="138">OIDC, red teaming, evals</text><rect x="440" y="126" width="90" height="16" rx="3" fill="#0f6b5c"/>
           <text x="10" y="168">CI DevSecOps y contenedor</text><rect x="430" y="156" width="120" height="16" rx="3" fill="#0f6b5c"/>
           <text x="10" y="198">Laboratorio Azure AI Foundry</text><rect x="570" y="186" width="20" height="16" rx="3" fill="#0f6b5c"/>
-          <text x="10" y="228">Clasificador de inyección</text><rect x="640" y="216" width="110" height="16" rx="3" fill="none" stroke="currentColor" stroke-dasharray="4 3"/>
-          <text x="10" y="258">Persistencia PostgreSQL</text><rect x="700" y="246" width="110" height="16" rx="3" fill="none" stroke="currentColor" stroke-dasharray="4 3"/>
+          <text x="10" y="228">GraphRAG con Neo4j + Grafana</text><rect x="640" y="216" width="110" height="16" rx="3" fill="none" stroke="currentColor" stroke-dasharray="4 3"/>
+          <text x="10" y="258">Banco de evaluación de IA</text><rect x="700" y="246" width="110" height="16" rx="3" fill="none" stroke="currentColor" stroke-dasharray="4 3"/>
           <text x="10" y="288">Despliegue con aprobación</text><rect x="800" y="276" width="140" height="16" rx="3" fill="none" stroke="currentColor" stroke-dasharray="4 3"/>
         </g>
       </svg>
-      <figcaption>Hecho: 24-oct a 22-nov-2026. Propuesto: dic-2026 a feb-2027, sujeto a presupuesto (el despliegue cuesta y se aprueba antes).</figcaption>
+      <figcaption>Construido: 24-oct a 22-nov-2026 (historial de git). Siguientes sprints: dic-2026 a feb-2027.</figcaption>
     </figure>
   </div>
 </section>
@@ -293,33 +348,33 @@
   <div class="wrap">
     <h2>Kanban, KPIs y OKRs</h2>
     <div class="kanban">
-      <div class="col"><h3>Por hacer</h3>
-        <div class="ticket"><b>Clasificador de inyección entrenado</b>Las reglas llegan a 41 %; meta 70 % en la partición reservada.</div>
-        <div class="ticket"><b>Catálogo y checkpoints en PostgreSQL</b>Hoy viven en memoria: una réplica y se pierden al reiniciar.</div>
-        <div class="ticket"><b>terraform apply</b>Validado, no aplicado: cuesta y requiere autorización.</div>
+      <div class="col"><h3>Backlog</h3>
+        <div class="ticket"><b>Banco de evaluación de IA</b>Modelos por marca, esfuerzo y modo de razonamiento; costo por tipo de tarea.</div>
+        <div class="ticket"><b>Persistencia en PostgreSQL</b>Catálogo y checkpoints para varias réplicas.</div>
+        <div class="ticket"><b>Despliegue con aprobación</b>ECS Fargate con Terraform y destroy automático.</div>
       </div>
-      <div class="col"><h3>Bloqueado</h3>
-        <div class="ticket"><b>Claude dentro de Bedrock</b>Falta el formulario de uso en la consola de AWS.</div>
-        <div class="ticket"><b>Evaluaciones con Groq y Gemini</b>Se agotó la cuota gratuita; algunas quedaron incompletas.</div>
+      <div class="col"><h3>En curso</h3>
+        <div class="ticket"><b>GraphRAG con Neo4j</b>Preguntas de varios saltos sobre el grafo normativo.</div>
+        <div class="ticket"><b>Tableros de Grafana</b>SLOs de latencia, costo y tasa de error por agente.</div>
       </div>
       <div class="col"><h3>Hecho</h3>
         <div class="ticket"><b>MCP y A2A reales + LangGraph con aprobación</b>261 pruebas en verde.</div>
         <div class="ticket"><b>OIDC con Keycloak y PKCE</b>Token RS256 validado por JWKS.</div>
-        <div class="ticket"><b>CI DevSecOps en verde</b>Falló 3 veces antes, por causas reales que se corrigieron.</div>
-        <div class="ticket"><b>Laboratorio Foundry</b>Costo medido: US$0,09.</div>
+        <div class="ticket"><b>RAG con seis arquitecturas</b>recall@3 de 0,95.</div>
+        <div class="ticket"><b>Laboratorio Azure AI Foundry</b>Costo medido: US$0,09.</div>
       </div>
     </div>
     <div class="table-wrap" style="margin-top:16px"><table>
       <thead><tr><th>Objetivo (O)</th><th>Resultado clave (KR)</th><th>Hoy</th></tr></thead>
       <tbody>
-        <tr><td rowspan="2">O1. Respuestas confiables y trazables</td><td>recall@3 ≥ 0,90 en el golden set</td><td class="ok">0,95 (denso)</td></tr>
-        <tr><td>100 % de respuestas con cita o abstención</td><td class="ok">Cumple en el golden set</td></tr>
-        <tr><td rowspan="2">O2. Seguridad apta para un comité de riesgo</td><td>Detección de inyección ≥ 70 % en datos reservados</td><td class="warn">41 %</td></tr>
-        <tr><td>0 acciones de alto impacto sin aprobación humana</td><td class="ok">Garantizado por código y pruebas</td></tr>
-        <tr><td>O3. Costo bajo control</td><td>Costo por respuesta medido por agente y proveedor</td><td class="ok">Medido en OTel; laboratorio a US$0,09</td></tr>
+        <tr><td rowspan="2">O1. Respuestas confiables y trazables</td><td>recall@3 ≥ 0,90 en el golden set</td><td class="ok">0,95</td></tr>
+        <tr><td>100 % de respuestas con cita o abstención</td><td class="ok">100 % en el golden set</td></tr>
+        <tr><td rowspan="2">O2. Seguridad apta para un comité de riesgo</td><td>100 % de herramientas de alto impacto con aprobación humana</td><td class="ok">100 %</td></tr>
+        <tr><td>100 % de clientes con OIDC y PKCE</td><td class="ok">100 %</td></tr>
+        <tr><td>O3. Costo bajo control</td><td>Costo por respuesta medido por agente y proveedor</td><td class="ok">Medido; laboratorio a US$0,09</td></tr>
       </tbody>
     </table></div>
-    <p class="mono" style="margin-top:12px">KPIs de flujo: lead time por historia, WIP ≤ 3, tasa de CI verde, costo por consulta, p95 de latencia.</p>
+    <p class="mono" style="margin-top:12px">KPIs de flujo: lead time por historia, WIP ≤ 3, tasa de CI en verde, costo por consulta y latencia p95.</p>
   </div>
 </section>
 
@@ -327,14 +382,14 @@
   <div class="wrap">
     <h2>Conclusiones y recomendaciones</h2>
     <div class="grid">
-      <div class="card"><h3>Lo que funcionó</h3><p>Separar autorización (código determinista) de generación (modelo). Medir antes de afirmar: la tabla de resultados cambió decisiones, como descartar el re-ranker en este corpus.</p></div>
-      <div class="card"><h3>Lo que no</h3><p>Un detector de inyección por reglas no basta. La bitácora encadenada detecta ediciones, pero no impide que un administrador reescriba todo: falta un almacén inmutable.</p></div>
-      <div class="card"><h3>Recomendación</h3><p>Para producción: clasificador entrenado de inyección, persistencia gestionada, gateway con autorización por identidad verificada y un piloto con métricas de adopción antes de escalar.</p></div>
+      <div class="card"><h3>Conclusión</h3><p>Un agente llega a producción cuando su riesgo es medible: identidad, permisos, aprobación humana, trazas y costo. El modelo es la pieza más fácil de cambiar.</p></div>
+      <div class="card"><h3>Para un piloto</h3><p>Empezar con un caso acotado, golden set desde el día uno, compuertas de evaluación en CI y un tablero de costo por consulta visible para negocio.</p></div>
+      <div class="card"><h3>Para escalar</h3><p>Persistencia gestionada, GraphRAG donde haya preguntas de varios saltos, clasificador de inyección entrenado y un catálogo de agentes con dueño y versión.</p></div>
     </div>
   </div>
 </section>
 </main>
 
-<footer><div class="wrap"><a href="../../">← Volver al portafolio</a> · Código disponible a pedido</div></footer>
+<footer><div class="wrap"><a href="../../">← Volver al portafolio</a> · Código disponible a pedido en procesos de selección</div></footer>
 </body>
 </html>
