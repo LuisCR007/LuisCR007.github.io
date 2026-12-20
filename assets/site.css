@@ -80,3 +80,15 @@ header.hero{position:relative}
 .rollback{margin-top:10px;border:1px dashed var(--bad);border-radius:10px;padding:12px 14px;background:var(--warn-soft);font-size:.93rem}
 .rollback strong{color:var(--bad)}
 pre.log{background:var(--tag);border-radius:8px;padding:12px;overflow-x:auto;font:12.5px/1.5 "IBM Plex Mono",ui-monospace,monospace;margin:10px 0 0}
+/* fichas ejecutivas (skill portfolio-case-standard) */
+.resumen{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.resumen .card{border-top:5px solid var(--line)}
+.resumen strong{font-size:clamp(1.5rem,3.2vw,2.2rem);line-height:1.15}
+.resumen .r-problema{border-top-color:var(--bad)}.resumen .r-problema strong{color:var(--bad)}
+.resumen .r-solucion{border-top-color:var(--accent)}.resumen .r-solucion strong{color:var(--accent)}
+.resumen .r-resultado{border-top-color:#16a34a}.resumen .r-resultado strong{color:#16a34a}
+ul.puntos{display:grid;gap:10px;padding:0;margin:0;list-style:none;max-width:90ch}
+ul.puntos li{background:var(--panel);border:1px solid var(--line);border-left:5px solid var(--accent2);border-radius:10px;padding:12px 16px}
+tr.elegida td{background:var(--accent-soft)}
+.h3s{margin:28px 0 12px}
+section .note{margin-top:14px}

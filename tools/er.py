@@ -35,9 +35,11 @@ class ER:
         dash = ' stroke-dasharray="6 4"' if logica else ""
         self.out.insert(0, f'<path d="M{x1},{y1} H{mx} V{y2} H{x2}" fill="none" stroke="currentColor" stroke-width="1.4"{dash}/>')
         a, b = card.split(":")
-        d1, d2 = (6 if lado_o == "der" else -14), (-14 if lado_d == "izq" else 6)
-        self.out.insert(1, f'<text x="{x1 + d1}" y="{y1 - 4}" font-weight="700" fill="#d97706">{a}</text>'
-                        f'<text x="{x2 + d2}" y="{y2 - 4}" font-weight="700" fill="#d97706">{b}</text>')
+        # a la izquierda de una tabla la etiqueta se alinea a la derecha para no meterse dentro (p. ej. "0..1")
+        t1 = f'x="{x1 + 6}"' if lado_o == "der" else f'x="{x1 - 4}" text-anchor="end"'
+        t2 = f'x="{x2 - 4}" text-anchor="end"' if lado_d == "izq" else f'x="{x2 + 6}"'
+        self.out.insert(1, f'<text {t1} y="{y1 - 4}" font-weight="700" fill="#d97706">{a}</text>'
+                        f'<text {t2} y="{y2 - 4}" font-weight="700" fill="#d97706">{b}</text>')
 
     def svg(self):
         return (f'<svg viewBox="0 0 {self.ancho} {self.alto}" role="img" aria-label="{e(self.aria)}">'

@@ -1,3 +1,4 @@
+from pathlib import Path
 from bpmn import D
 GRIS, VERDE, AMBAR, AZUL, MORADO, ROJO = "#7c8597", "#0b7a75", "#d9681a", "#3b7dd8", "#7d5bbe", "#c0392b"
 # Proceso 1: retención estudiantil (ciclo de cada cierre de notas)
@@ -30,7 +31,9 @@ d.flecha("M908 405H620V322", "no", 870, 398)
 d.flecha("M1090 430V488")
 d.flecha("M555 295H535V515H1013")
 d.flecha("M1165 515H1177")
-open("retencion.svg", "w", encoding="utf8").write(d.svg())
+import sys
+Path(sys.argv[1] if len(sys.argv) > 1 else "retencion.svg").write_text(d.svg(), encoding="utf-8")
+raise SystemExit  # la ficha usa el proceso de retencion; el de consultas queda abajo para referencia
 
 # Proceso 2: atención de consultas con agente IA
 d = D(1240, 470, "BPMN de atención de consultas: el estudiante envía una consulta; el agente de IA oculta datos personales y busca en reglamentos certificados; si hay fuente certificada responde con cita; si no, la mesa de ayuda crea y atiende un ticket; si hay riesgo emocional deriva a Bienestar.", "Universidad · Atención de consultas")

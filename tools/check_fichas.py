@@ -5,7 +5,8 @@ import sys
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
-SECCIONES = ["historia", "proceso", "arquitectura", "datos", "cicd", "stack", "sprints", "bloqueantes", "kanban", "cierre"]
+SECCIONES = ["resumen", "problema", "negocio", "solucion", "arquitectura", "datos", "plan", "desarrollo", "pruebas", "produccion",
+             "resultados", "riesgos", "recomendaciones", "conclusiones", "stack"]   # orden del skill portfolio-case-standard
 PROHIBIDO = re.compile(r""
                        r"github\.com/LuisCR007/(?!LuisCR007\.github\.io)", re.I)
 
@@ -22,6 +23,10 @@ for html in sorted(RAIZ.glob("**/*.html")):
         faltan = [s for s in SECCIONES if s not in ids]
         if faltan:
             errores.append(f"{rel}: faltan secciones {faltan}")
+        elif [i for i in ids if i in SECCIONES] != SECCIONES:
+            errores.append(f"{rel}: las secciones no siguen el orden del estandar")
+        if texto.count("<svg") < 4:   # BPMN, arquitectura, ER y Gantt
+            errores.append(f"{rel}: faltan diagramas (BPMN, arquitectura, ER y Gantt)")
         if not re.search(r"PK", texto):
             errores.append(f"{rel}: el modelo de datos no marca llaves primarias (PK)")
 
