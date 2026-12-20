@@ -1,0 +1,29 @@
+"""Compuerta antes de publicar: secciones obligatorias en cada caso de negocio y nada privado en ninguna pagina.
+Uso: python tools/check_fichas.py   (exit 1 si algo falla)"""
+import re
+import sys
+from pathlib import Path
+
+RAIZ = Path(__file__).resolve().parent.parent
+SECCIONES = ["historia", "proceso", "arquitectura", "datos", "cicd", "stack", "sprints", "bloqueantes", "kanban", "cierre"]
+PROHIBIDO = re.compile(r""
+                       r"github\.com/LuisCR007/(?!LuisCR007\.github\.io)", re.I)
+
+errores = []
+for html in sorted(RAIZ.glob("**/*.html")):
+    if "juego" in html.parts:
+        continue
+    texto = html.read_text(encoding="utf-8")
+    rel = html.relative_to(RAIZ).as_posix()
+    for m in PROHIBIDO.finditer(texto):
+        errores.append(f"{rel}: texto privado o prohibido '{m.group(0)}'")
+    if rel.startswith("proyectos/") and 'http-equiv="refresh"' not in texto:
+        ids = re.findall(r'<section id="([^"]+)"', texto)
+        faltan = [s for s in SECCIONES if s not in ids]
+        if faltan:
+            errores.append(f"{rel}: faltan secciones {faltan}")
+        if not re.search(r"PK", texto):
+            errores.append(f"{rel}: el modelo de datos no marca llaves primarias (PK)")
+
+print("\n".join(errores) or "OK: todas las fichas cumplen el estándar")
+sys.exit(1 if errores else 0)

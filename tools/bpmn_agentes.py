@@ -1,0 +1,57 @@
+"""BPMN de negocio del proyecto 1: mesa de ayuda de RRHH con agentes, aprobación humana, legal y comité de riesgo."""
+import sys
+from pathlib import Path
+from bpmn import D
+GRIS, VERDE, AMBAR, AZUL, MORADO = "#7c8597", "#0b7a75", "#d9681a", "#3b7dd8", "#7d5bbe"
+d = D(1240, 610, "BPMN de la mesa de ayuda de RRHH: el colaborador envía una consulta; los agentes la interpretan y buscan la política; "
+      "si la acción es de alto impacto, una analista de RRHH la aprueba antes de ejecutarla; si la respuesta no pasa la validación, "
+      "la atiende RRHH; Legal certifica cada norma nueva y el comité de riesgo revisa cada mes y puede volver a la versión previa del agente.",
+      "Empresa · Mesa de ayuda de RRHH con agentes")
+for y, h, n, r, c in [(20, 105, "Colaborador", "Cualquier área", AZUL), (125, 105, "Agentes de IA", "3 agentes", VERDE),
+                      (230, 130, "RRHH", "Analista", AMBAR), (360, 105, "Legal", "Cumplimiento", GRIS), (465, 135, "Comité de riesgo IA", "Gobierno", MORADO)]:
+    d.lane(y, h, n, r, c)
+d.evento(200, 72, "mensaje", "Envía consulta")
+d.tarea(320, 177, ["Interpretar", "intención y rol"], servicio=True)
+d.tarea(490, 177, ["Buscar política y", "datos permitidos"], w=160, sub=True)
+d.xor(630, 177, "¿alto impacto?")
+d.tarea(760, 177, ["Validar respuesta", "con citas"], w=140, servicio=True)
+d.xor(890, 177, "¿válida?")
+d.evento(890, 72, "fin", "Respuesta con cita", ly=-24)
+d.tarea(890, 282, ["Atender caso"], usuario=True)
+d.evento(1040, 72, "fin", "Respuesta de RRHH", ly=-24)
+d.tarea(560, 282, ["Aprobar o rechazar", "la acción"], w=150, usuario=True)
+d.xor(700, 282, "¿aprobada?", dy=-30)
+d.tarea(1150, 177, ["Ejecutar acción", "vía gateway"], w=140, servicio=True)
+d.evento(1150, 72, "fin", "Acción registrada", ly=-24)
+d.evento(780, 322, "fin", "Rechazo comunicado", ly=30)
+d.evento(200, 412, "temporizador", "Norma nueva")
+d.tarea(350, 412, ["Certificar", "documento"], usuario=True)
+d.evento(490, 412, "fin", "Publicado en la base", ly=30)
+d.evento(200, 520, "temporizador", "Cada mes")
+d.tarea(380, 520, ["Revisar trazas, costo", "y evaluaciones"], w=170, usuario=True)
+d.xor(560, 520, "¿riesgo aceptable?")
+d.evento(660, 520, "fin", "Sigue en producción")
+d.tarea(840, 560, ["Pausar o volver a", "la versión previa"], w=170, usuario=True)
+d.evento(1000, 560, "fin", "Agente ajustado")
+d.flecha("M200 88V177H253")
+d.flecha("M385 177H408")
+d.flecha("M570 177H606")
+d.flecha("M652 177H688", "no", 660, 170)
+d.flecha("M830 177H866")
+d.flecha("M890 155V90", "sí", 898, 130)
+d.flecha("M890 199V255", "no", 898, 232)
+d.flecha("M955 282H1040V90")
+d.flecha("M630 199V255", "sí", 638, 232)
+d.flecha("M635 282H676")
+d.flecha("M722 282H740V245H1150V204", "sí", 745, 240)
+d.flecha("M1150 152V90")
+d.flecha("M700 304V322H762", "no", 708, 318)
+d.flecha("M216 412H283")
+d.flecha("M415 412H472")
+d.flecha("M216 520H293")
+d.flecha("M465 520H536")
+d.flecha("M582 520H642", "sí", 592, 513)
+d.flecha("M560 542V560H753", "no", 568, 556)
+d.flecha("M925 560H982")
+Path(sys.argv[1] if len(sys.argv) > 1 else "bpmn_agentes.svg").write_text(d.svg(), encoding="utf-8")
+print("ok")

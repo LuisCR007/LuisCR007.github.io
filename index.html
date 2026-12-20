@@ -45,46 +45,58 @@
 
   <section id="proyectos">
     <div class="wrap">
-      <h2>Cinco proyectos insignia</h2>
-      <p class="sub">Pocos proyectos, pero completos: cada uno con historia, arquitectura, proceso BPMN 2.0, modelo de datos, resultados medidos, Gantt, Kanban con OKRs y conclusiones. Datos sintéticos o públicos; repositorios privados, código a pedido.</p>
+      <h2>Seis casos de negocio, seis sectores</h2>
+      <p class="sub">Cada caso empieza por un problema de negocio con número y termina en producción: procesos por rol, modelo de datos con llaves, CI/CD en cascada con rollback, plan y aprendizajes. Lenguajes distintos en cada uno; datos sintéticos siempre.</p>
       <div class="grid">
         <article class="card">
-          <span class="repo">01 · FDE / Lead AI Engineer</span>
-          <h3><a href="proyectos/agentes/">Plataforma de agentes gobernada</a></h3>
-          <p>Gateway MCP con identidad y mínimo privilegio, agentes A2A en LangGraph con aprobación humana, RAG con permisos, red teaming y LLMOps.</p>
-          <p class="proof">261 pruebas · recall@3 0,95 · Foundry US$0,09</p>
-          <div class="tags"><span>LangGraph</span><span>MCP</span><span>A2A</span><span>OIDC</span><span>OpenTelemetry</span></div>
+          <span class="repo">01 · RRHH y legal · FDE / Lead AI</span>
+          <h3><a href="proyectos/agentes/">Back office con agentes gobernados</a></h3>
+          <p><b>Problema:</b> las consultas de RRHH y normativas tardan días y nadie aprueba un chatbot sin control de riesgo.</p>
+          <p class="proof">261 pruebas · recall@3 0,95 · aprobación humana</p>
+          <div class="tags"><span>Python</span><span>FastAPI</span><span>LangGraph</span><span>MCP</span><span>A2A</span><span>React + Vite</span></div>
         </article>
         <article class="card">
-          <span class="repo">02 · Data / MLOps</span>
-          <h3><a href="proyectos/lakehouse/">Lakehouse DataOps y MLOps</a></h3>
-          <p>Medallón bronze/silver/gold con Spark y Delta, gobierno de datos como código, calidad con cuarentena, MLflow y ejecución en Databricks y Bedrock.</p>
-          <p class="proof">AUC 0,851 · recall@5 1,00 · US$0,004</p>
-          <div class="tags"><span>Spark</span><span>Delta Lake</span><span>dbt</span><span>Airflow</span><span>Unity Catalog</span></div>
+          <span class="repo">02 · Educación · Data / MLOps</span>
+          <h3><a href="proyectos/lakehouse/">Retención estudiantil</a></h3>
+          <p><b>Problema:</b> la universidad se entera de la deserción cuando el alumno ya se fue; los datos están en siete fuentes que no cuadran.</p>
+          <p class="proof">AUC 0,851 · ER con PK/FK · rollback de modelo y datos</p>
+          <div class="tags"><span>PySpark</span><span>Delta Lake</span><span>Databricks</span><span>MLflow</span><span>SQL</span></div>
         </article>
         <article class="card">
-          <span class="repo">03 · CTO / DevSecOps</span>
-          <h3><a href="proyectos/nube/">Nube como código y DevSecOps</a></h3>
-          <p>Infraestructura en Terraform y Bicep validada sin gastar, cadena de suministro firmada (SBOM, cosign) y presupuesto con alertas en AWS, Azure y GCP.</p>
-          <p class="proof">8/8 workflows · OIDC · conmutación probada</p>
-          <div class="tags"><span>Terraform</span><span>Bicep</span><span>Trivy</span><span>SBOM</span><span>FinOps</span></div>
+          <span class="repo">03 · Medios y entretenimiento · CTO</span>
+          <h3>"Onda", streaming de música propio</h3>
+          <p><b>Problema:</b> artistas independientes sin catálogo, búsqueda ni recomendaciones que escalen. Diseño y marca originales.</p>
+          <p class="pending">En construcción</p>
+          <div class="tags"><span>Go</span><span>Java Spring Boot</span><span>Node/TS</span><span>Kafka</span><span>Redis</span><span>Kubernetes</span></div>
         </article>
         <article class="card">
-          <span class="repo">04 · ML / Deep learning</span>
-          <h3>Modelos de ML en producción</h3>
-          <p>Visión y NLP servidos con FastAPI, defensas ante archivos maliciosos, registro y monitoreo de modelos con detección de deriva.</p>
-          <p class="chip">Próximo en publicarse</p>
-          <div class="tags"><span>PyTorch</span><span>FastAPI</span><span>MLflow</span><span>Evidently</span></div>
+          <span class="repo">04 · Salud · ML / MLOps</span>
+          <h3>Tamizaje de hipertensión</h3>
+          <p><b>Problema:</b> la hipertensión no da síntomas; detectar el riesgo antes de la consulta, sin exponer datos de pacientes.</p>
+          <p class="pending">En construcción</p>
+          <div class="tags"><span>Databricks</span><span>scikit-learn</span><span>R</span><span>FastAPI</span><span>Android (Kotlin)</span><span>FHIR</span></div>
         </article>
         <article class="card">
-          <span class="repo">05 · Jefe de proyecto / Operaciones</span>
-          <h3>Agente de incidentes con ITIL 4</h3>
-          <p>Triaje de incidentes, gestión de problemas y cambios con un agente local, SLOs, postmortems sin culpables y tablero Kanban de flujo.</p>
-          <p class="chip">Próximo en publicarse</p>
-          <div class="tags"><span>ITIL 4</span><span>LangGraph</span><span>Ollama</span><span>SLO</span><span>Kanban</span></div>
+          <span class="repo">05 · Retail y finanzas · Product Lead</span>
+          <h3>Tienda con buscador propio, CRM y contabilidad</h3>
+          <p><b>Problema:</b> el cliente no encuentra el producto, ventas no sabe a quién llamar y contabilidad cierra el mes a mano.</p>
+          <p class="pending">En construcción</p>
+          <div class="tags"><span>Rust</span><span>.NET</span><span>Angular</span><span>PostgreSQL</span><span>BM25</span></div>
+        </article>
+        <article class="card">
+          <span class="repo">06 · Transporte y ciudad · Visión por computadora</span>
+          <h3>Movilidad urbana en vivo</h3>
+          <p><b>Problema:</b> placas y peatones en riesgo se revisan horas después; detectarlos en vivo y difuminar rostros por privacidad.</p>
+          <p class="pending">En construcción</p>
+          <div class="tags"><span>YOLO</span><span>OpenCV</span><span>ONNX Runtime</span><span>C++</span><span>ITIL 4</span></div>
         </article>
       </div>
-      <p class="note" style="margin-top:20px">También: <b>claude-tech-stack</b>, plugins que instalan un comité de roles (CTO, CFO, QA, CISO) y una compuerta de calidad para proyectos hechos con agentes.</p>
+      <div class="card" style="margin-top:16px">
+        <span class="repo">Transversal · Desarrollo de software</span>
+        <h3><a href="fabrica/">Fábrica de software con agentes</a></h3>
+        <p>La línea de montaje común a los seis casos: flota de agentes, compuerta de calidad en cada PR, cascada dev → test → prod con rollback automático (también en test) y el tech stack lead que interviene en cada proyecto.</p>
+        <p class="proof">9/9 workflows · rollback verificado · AZ-2008 completo</p>
+      </div>
     </div>
   </section>
 
