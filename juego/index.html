@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+<title>Block Merge — Prototipo</title>
+<meta name="description" content="Puzzle de bloques: arrastra piezas al tablero y despeja líneas." />
+<meta name="theme-color" content="#1b1f3b" />
+<link rel="manifest" href="manifest.json" />
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="icons/icon-192.svg" />
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="ui-top">
+    <div class="stat">
+      <span class="stat-label">Puntaje</span>
+      <span id="score" class="stat-value">0</span>
+    </div>
+    <div class="stat">
+      <span class="stat-label">Mejor</span>
+      <span id="best" class="stat-value">0</span>
+    </div>
+    <button id="restart-btn" class="btn" aria-label="Reiniciar partida">Reiniciar</button>
+  </div>
+
+  <div id="game-container"></div>
+
+  <div id="game-over-overlay" class="hidden">
+    <div class="game-over-card">
+      <h2>Fin de la partida</h2>
+      <p>Puntaje final: <span id="final-score">0</span></p>
+      <!-- TODO(ads): aquí iría el anuncio intersticial entre partidas (p.ej. Google AdSense/Ad Manager en web,
+           o AdMob si se porta a Android más adelante). Mostrar el intersticial ANTES de revelar este overlay,
+           o justo después de pulsar "Reintentar", según la política de la red de anuncios elegida. -->
+      <!-- TODO(ads): botón "Ver anuncio y revivir" (rewarded ad) iría aquí — al completarse el video,
+           reanudar la partida limpiando 1-2 filas/columnas al azar o restaurando la última pieza en vez
+           de forzar el game over. No implementado en este prototipo. -->
+      <button id="retry-btn" class="btn btn-primary">Reintentar</button>
+    </div>
+  </div>
+
+  <p id="install-hint" class="hidden">Instala este juego: usa "Agregar a pantalla de inicio" / "Instalar app" en el menú del navegador.</p>
+
+  <!-- Phaser 3 vía CDN — única dependencia externa de red permitida en este proyecto -->
+  <script src="https://cdn.jsdelivr.net/npm/phaser@3.70.0/dist/phaser.min.js"></script>
+  <script src="js/board-logic.js"></script>
+  <script src="js/game.js"></script>
+  <script>
+    // Registro del service worker para soporte PWA (offline mínimo + instalable).
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('service-worker.js').catch((err) => {
+          console.warn('No se pudo registrar el service worker:', err);
+        });
+      });
+    }
+    // Muestra una pista de instalación si el navegador soporta el evento beforeinstallprompt.
+    window.addEventListener('beforeinstallprompt', () => {
+      const hint = document.getElementById('install-hint');
+      if (hint) hint.classList.remove('hidden');
+    });
+  </script>
+</body>
+</html>
