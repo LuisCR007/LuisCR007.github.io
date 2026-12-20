@@ -1,0 +1,47 @@
+:root{--bg:#f6f5f1;--panel:#fffefb;--fg:#1d2321;--muted:#5d6763;--line:#dcdad2;--accent:#0f6b5c;--accent-soft:#e1efe9;--tag:#eeece5;--warn:#9a5b00;--warn-soft:#fbefd9;--bad:#a3302a;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#121615;--panel:#1a201e;--fg:#e8ece9;--muted:#9aa6a1;--line:#2c3532;--accent:#5cc4ae;--accent-soft:#16302a;--tag:#232b28;--warn:#f0b54a;--warn-soft:#33270f;--bad:#f08a7f;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 "IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:1040px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+a{color:var(--accent)}
+header.hero{padding-block:64px 36px;border-bottom:1px solid var(--line)}
+.kicker{font:500 13px "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 12px}
+h1{font-size:clamp(1.9rem,5vw,3rem);line-height:1.1;margin:0 0 16px;text-wrap:balance}
+h2{font-size:1.45rem;margin:0 0 8px;text-wrap:balance}
+h3{font-size:1.08rem;margin:0}
+.lead{max-width:64ch;color:var(--muted);font-size:1.1rem;margin:0 0 24px}
+.links{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-block;padding:10px 16px;border:1px solid var(--line);border-radius:8px;text-decoration:none;color:var(--fg);background:var(--panel);font-weight:500}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+section{padding-block:44px;border-bottom:1px solid var(--line)}
+section:last-of-type{border-bottom:0}
+.sub{color:var(--muted);margin:0 0 24px;max-width:68ch}
+p{max-width:72ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.card p{margin:0;color:var(--muted)}
+.repo,.mono{font:500 13px "IBM Plex Mono",ui-monospace,monospace;color:var(--muted)}
+.proof{font:500 13px "IBM Plex Mono",ui-monospace,monospace;color:var(--accent);background:var(--accent-soft);border-radius:6px;padding:6px 10px;align-self:flex-start}
+.pending{font:500 13px "IBM Plex Mono",ui-monospace,monospace;color:var(--warn);background:var(--warn-soft);border-radius:6px;padding:6px 10px;align-self:flex-start}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{font:12px "IBM Plex Mono",ui-monospace,monospace;background:var(--tag);border-radius:4px;padding:2px 8px}
+.card .tags{margin-top:auto}
+.note{font-size:.95rem;color:var(--muted);border-left:3px solid var(--accent);padding-left:12px;max-width:72ch}
+figure{margin:0 0 8px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto}
+figure svg{display:block;min-width:720px;width:100%;height:auto;color:var(--fg)}
+figcaption{color:var(--muted);font-size:.9rem;margin-top:10px}
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;background:var(--tag)}
+tr:last-child td{border-bottom:0}
+.ok{color:var(--accent);font-weight:600}.warn{color:var(--warn);font-weight:600}.bad{color:var(--bad);font-weight:600}
+.kanban{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.col{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px;min-width:0}
+.col h3{font:600 13px "IBM Plex Mono",ui-monospace,monospace;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:10px}
+.ticket{border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin-bottom:8px;font-size:.92rem;background:var(--bg)}
+.ticket b{display:block}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+nav.toc{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:.92rem;margin-top:20px}
+footer{padding-block:24px 40px;color:var(--muted);font-size:.9rem;border-top:1px solid var(--line)}
+@media (max-width:760px){.kanban,.two{grid-template-columns:1fr}header.hero{padding-block:44px 28px}}

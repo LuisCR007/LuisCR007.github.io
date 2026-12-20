@@ -8,40 +8,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
-<style>
-:root{--bg:#f6f5f1;--panel:#fffefb;--fg:#1d2321;--muted:#5d6763;--line:#dcdad2;--accent:#0f6b5c;--accent-soft:#e1efe9;--tag:#eeece5;color-scheme:light}
-@media (prefers-color-scheme:dark){:root{--bg:#121615;--panel:#1a201e;--fg:#e8ece9;--muted:#9aa6a1;--line:#2c3532;--accent:#5cc4ae;--accent-soft:#16302a;--tag:#232b28;color-scheme:dark}}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 "IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
-.wrap{max-width:1040px;margin:0 auto;padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px))}
-a{color:var(--accent)}
-header{padding-block:72px 40px;border-bottom:1px solid var(--line)}
-.kicker{font:500 13px "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 12px}
-h1{font-size:clamp(2rem,5vw,3.1rem);line-height:1.1;margin:0 0 16px;text-wrap:balance}
-.lead{max-width:62ch;color:var(--muted);font-size:1.1rem;margin:0 0 24px}
-.links{display:flex;flex-wrap:wrap;gap:12px}
-.btn{display:inline-block;padding:10px 16px;border:1px solid var(--line);border-radius:8px;text-decoration:none;color:var(--fg);background:var(--panel);font-weight:500}
-.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--bg)}
-section{padding-block:48px}
-h2{font-size:1.5rem;margin:0 0 8px}
-.sub{color:var(--muted);margin:0 0 24px;max-width:65ch}
-.demo{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:24px}
-.demo iframe{width:100%;aspect-ratio:9/14;max-height:560px;border:1px solid var(--line);border-radius:10px;background:#1b1f3b}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:10px;min-width:0}
-.card h3{margin:0;font-size:1.1rem}
-.repo{font:500 13px "IBM Plex Mono",ui-monospace,monospace;color:var(--muted)}
-.card p{margin:0;color:var(--muted)}
-.proof{font:500 13px "IBM Plex Mono",ui-monospace,monospace;color:var(--accent);background:var(--accent-soft);border-radius:6px;padding:6px 10px;align-self:flex-start}
-.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
-.tags span{font:12px "IBM Plex Mono",ui-monospace,monospace;background:var(--tag);border-radius:4px;padding:2px 8px}
-.note{font-size:.95rem;color:var(--muted);border-left:3px solid var(--accent);padding-left:12px;max-width:70ch}
-footer{border-top:1px solid var(--line);padding-block:24px 40px;color:var(--muted);font-size:.9rem}
-@media (max-width:760px){.demo{grid-template-columns:1fr}header{padding-block:48px 32px}}
-</style>
+<link rel="stylesheet" href="assets/site.css">
+<style>.demo{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:24px}.demo iframe{width:100%;aspect-ratio:9/14;max-height:560px;border:1px solid var(--line);border-radius:10px;background:#1b1f3b}@media (max-width:760px){.demo{grid-template-columns:1fr}}</style>
 </head>
 <body>
-<header>
+<header class="hero">
   <div class="wrap">
     <p class="kicker">Ingeniería de datos · Agentes de IA · MLOps</p>
     <h1>Luis Carrión Robles</h1>
@@ -73,66 +44,46 @@ footer{border-top:1px solid var(--line);padding-block:24px 40px;color:var(--mute
 
   <section id="proyectos">
     <div class="wrap">
-      <h2>Proyectos</h2>
-      <p class="sub">Proyectos personales de práctica, todos con datos sintéticos o públicos. Los repositorios son privados: el código está disponible a pedido para procesos de selección.</p>
+      <h2>Cinco proyectos insignia</h2>
+      <p class="sub">Pocos proyectos, pero completos: cada uno con historia, arquitectura, proceso BPMN 2.0, modelo de datos, resultados medidos, Gantt, Kanban con OKRs y conclusiones. Datos sintéticos o públicos; repositorios privados, código a pedido.</p>
       <div class="grid">
         <article class="card">
-          <h3>Gobierno de agentes de IA</h3>
-          <span class="repo">ai-agent-governance-lab</span>
-          <p>Del caso de uso a producción con control: gateway MCP, agentes A2A con LangGraph, RAG sobre normativa pública, evaluación con mínimo privilegio y auditoría.</p>
-          <p class="proof">261 pruebas en verde</p>
-          <div class="tags"><span>LangGraph</span><span>MCP</span><span>A2A</span><span>RAG</span><span>OWASP LLM</span></div>
+          <span class="repo">01 · FDE / Lead AI Engineer</span>
+          <h3><a href="proyectos/agentes/">Plataforma de agentes gobernada</a></h3>
+          <p>Gateway MCP con identidad y mínimo privilegio, agentes A2A en LangGraph con aprobación humana, RAG con permisos, red teaming y LLMOps.</p>
+          <p class="proof">261 pruebas · recall@3 0,95 · Foundry US$0,09</p>
+          <div class="tags"><span>LangGraph</span><span>MCP</span><span>A2A</span><span>OIDC</span><span>OpenTelemetry</span></div>
         </article>
         <article class="card">
-          <h3>Agentes en Microsoft Foundry</h3>
-          <span class="repo">foundry-agents-lab</span>
-          <p>RAG híbrido con reranker y agentes en Azure AI Foundry: bucle de agente, Agent Service, LangGraph con aprobación humana, A2A, MCP y evaluación con un juez LLM.</p>
-          <p class="proof">29 pruebas · costo real del laboratorio: US$0,09</p>
-          <div class="tags"><span>Azure AI Foundry</span><span>AI Search</span><span>OpenTelemetry</span><span>FastMCP</span></div>
+          <span class="repo">02 · Data / MLOps</span>
+          <h3>Lakehouse DataOps y MLOps</h3>
+          <p>Medallón bronze/silver/gold con Spark y Delta, gobierno de datos como código, calidad con cuarentena, MLflow y ejecución en Databricks y Bedrock.</p>
+          <p class="pending">Ficha completa en preparación</p>
+          <div class="tags"><span>Spark</span><span>Delta Lake</span><span>dbt</span><span>Airflow</span><span>Unity Catalog</span></div>
         </article>
         <article class="card">
-          <h3>Lakehouse + MLOps + LLMOps</h3>
-          <span class="repo">LAKEHOUSE_AI_LAB</span>
-          <p>Medallón bronze/silver/gold con Spark y Delta, catálogo como código con máscaras de PII y linaje, MLflow, y pruebas portadas a Databricks y AWS Bedrock.</p>
-          <p class="proof">Ejecutado en Databricks Free y Bedrock (US$0,004)</p>
-          <div class="tags"><span>Spark</span><span>Delta Lake</span><span>MLflow</span><span>Unity Catalog</span><span>Bedrock</span></div>
+          <span class="repo">03 · CTO / DevSecOps</span>
+          <h3>Nube como código y FinOps</h3>
+          <p>Infraestructura en Terraform y Bicep validada sin gastar, cadena de suministro firmada (SBOM, cosign) y presupuesto con alertas en AWS, Azure y GCP.</p>
+          <p class="pending">Ficha completa en preparación</p>
+          <div class="tags"><span>Terraform</span><span>Bicep</span><span>Trivy</span><span>SBOM</span><span>FinOps</span></div>
         </article>
         <article class="card">
-          <h3>Tasación y mapa de zonas de Lima</h3>
-          <span class="repo">WEB_TASAR_MAP</span>
-          <p>Motor de tasación y búsqueda geoespacial: ranking de zonas por bienes públicos con 18 652 puntos de interés en 50 distritos, rutas a pie con OSRM y detección de anomalías.</p>
-          <p class="proof">101 pruebas en verde</p>
-          <div class="tags"><span>GeoPandas</span><span>OSRM</span><span>scikit-learn</span><span>MLOps</span></div>
+          <span class="repo">04 · ML / Deep learning</span>
+          <h3>Modelos de ML en producción</h3>
+          <p>Visión y NLP servidos con FastAPI, defensas ante archivos maliciosos, registro y monitoreo de modelos con detección de deriva.</p>
+          <p class="pending">Ficha completa en preparación</p>
+          <div class="tags"><span>PyTorch</span><span>FastAPI</span><span>MLflow</span><span>Evidently</span></div>
         </article>
         <article class="card">
-          <h3>Portal inmobiliario full stack</h3>
-          <span class="repo">WEB_INMOB</span>
-          <p>Web inmobiliaria con ETL y quality gates, linaje en OpenMetadata, auditoría de datos personales y backend con mensajería.</p>
-          <p class="proof">85 pruebas Vitest + 4 de backend</p>
-          <div class="tags"><span>TypeScript</span><span>Prisma</span><span>Vitest</span><span>RabbitMQ</span></div>
-        </article>
-        <article class="card">
-          <h3>Asistente con agentes por voz</h3>
-          <span class="repo">APP_INMOB</span>
-          <p>Enrutador de LLM entre proveedores con guardia de PII e inyección de prompts, agentes A2A, servidor MCP sobre SQLite y flujo de voz.</p>
-          <p class="proof">101 pruebas · golden set 19/20</p>
-          <div class="tags"><span>Gemini</span><span>Groq</span><span>MCP</span><span>Guardrails</span></div>
-        </article>
-        <article class="card">
-          <h3>Laboratorio de deep learning</h3>
-          <span class="repo">DEEP_LEARNING_LAB</span>
-          <p>Módulos de visión y NLP servidos con FastAPI, con defensas ante archivos maliciosos (límite de tamaño y bombas de descompresión).</p>
-          <p class="proof">21 pruebas en verde</p>
-          <div class="tags"><span>PyTorch</span><span>FastAPI</span><span>Computer Vision</span></div>
-        </article>
-        <article class="card">
-          <h3>Stack de calidad para Claude Code</h3>
-          <span class="repo">claude-tech-stack</span>
-          <p>Plugins que instalan en cualquier máquina un comité de roles (CTO, CFO, QA, CISO) y una compuerta de calidad estructural para proyectos hechos con agentes.</p>
-          <p class="proof">Instalador idempotente para Windows, macOS y Linux</p>
-          <div class="tags"><span>Claude Code</span><span>Plugins</span><span>Code review</span></div>
+          <span class="repo">05 · Jefe de proyecto / Operaciones</span>
+          <h3>Agente de incidentes con ITIL 4</h3>
+          <p>Triaje de incidentes, gestión de problemas y cambios con un agente local, SLOs, postmortems sin culpables y tablero Kanban de flujo.</p>
+          <p class="pending">Ficha completa en preparación</p>
+          <div class="tags"><span>ITIL 4</span><span>LangGraph</span><span>Ollama</span><span>SLO</span><span>Kanban</span></div>
         </article>
       </div>
+      <p class="note" style="margin-top:20px">También: <b>claude-tech-stack</b>, plugins que instalan un comité de roles (CTO, CFO, QA, CISO) y una compuerta de calidad para proyectos hechos con agentes.</p>
     </div>
   </section>
 
