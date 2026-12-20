@@ -371,6 +371,8 @@
     width: GAME_WIDTH,
     height: GAME_HEIGHT,
     backgroundColor: '#1b1f3b',
+    // FIT escala el lienzo al contenedor sin deformarlo; Phaser corrige las coordenadas del toque.
+    scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_HORIZONTALLY },
     scene: [BoardScene]
   };
 
