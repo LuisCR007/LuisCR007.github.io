@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tendencias en tiempo real · Luis Carrión</title>
+<meta name="description" content="Proyecto 3 del portafolio: tendencias de música en segundos con Go, Java Spring Boot, Node, Kafka y Redis en Kubernetes, con filtro anti-granjas y rollback automático en cada ambiente.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+<script src="../../assets/site.js"></script>
+</head>
+<body>
+<header class="hero">
+  <div class="toolbar" role="group" aria-label="Tema"><button type="button" data-tema="light">Claro</button><button type="button" data-tema="dark">Oscuro</button><button type="button" data-tema="sistema">Sistema</button></div>
+  <div class="wrap">
+    <p class="kicker"><a href="../../">← Portafolio</a> · <b>Proyecto 3 de 6</b> · Sector: entretenimiento · Streaming de eventos</p>
+    <h1>Tendencias de música en tiempo real</h1>
+    <p class="lead">El problema: el ranking de "lo más escuchado" se calcula en un lote nocturno, así que un tema que explota a las 9 p. m. recién aparece al día siguiente, y las granjas de reproducciones lo inflan repitiendo la misma canción en bucle. La solución cuenta cada reproducción en segundos y solo si es real.</p>
+    <div class="tags"><span>Go</span><span>Java 21 + Spring Boot</span><span>Node 24 + TypeScript</span><span>Kafka</span><span>Redis</span><span>Docker</span><span>Kubernetes</span><span>GitHub Actions</span></div>
+    <div class="stat-row">
+      <div class="stat"><strong>segundos</strong><span>de un play al ranking (antes: un día)</span></div>
+      <div class="stat"><strong>10 → 1</strong><span>un bot que repite 10 veces la canción cuenta una sola vez</span></div>
+      <div class="stat"><strong>≥ 30 s</strong><span>escuchados para que una reproducción cuente</span></div>
+      <div class="stat"><strong>11/11</strong><span>pruebas unitarias en 3 lenguajes</span></div>
+    </div>
+  </div>
+</header>
+<div class="toc-bar"><div class="wrap"><nav class="toc" aria-label="Secciones"><a href="#historia">Historia</a><a href="#aprendizajes">Aprendizajes</a><a href="#proceso">Proceso BPMN</a><a href="#arquitectura">Arquitectura</a><a href="#datos">Modelo de datos</a><a href="#cicd">CI/CD y rollback</a><a href="#indicadores">Indicadores</a><a href="#stack">Stack</a><a href="#sprints">Sprints</a><a href="#bloqueantes">Bloqueantes</a><a href="#kanban">Kanban y OKR</a><a href="#cierre">Conclusiones</a></nav></div></div>
+
+<main>
+<section id="historia">
+  <div class="wrap">
+    <h2>La historia</h2>
+    <div class="two">
+      <div>
+        <p><span class="chip">El reto</span></p>
+        <p>Los curadores arman la portada mirando un ranking de ayer. Cuando un tema se vuelve viral en la noche, la competencia ya lo destacó. Y el ranking se puede comprar: una cuenta que deja la misma canción en bucle suma cientos de plays.</p>
+        <p><span class="chip">La idea</span></p>
+        <p>Tratar cada play como un evento que viaja por Kafka y se cuenta al instante, con dos reglas de negocio simples: al menos 30 segundos escuchados, y una sola vez por persona, canción y minuto.</p>
+      </div>
+      <div>
+        <p><span class="chip">Lo que construí</span></p>
+        <p>Tres servicios en tres lenguajes, cada uno en lo que mejor hace: Go para recibir miles de eventos con poca memoria, Java con Spring Boot para el consumidor con estado, y Node para una API liviana. Kafka y Redis en Kubernetes, con una cascada dev → test → prod que se revierte sola.</p>
+        <p><span class="chip">El resultado</span></p>
+        <p>La prueba de punta a punta envía 5 oyentes de un tema, 3 de otro, un bot que repite 10 veces y un salto de 10 segundos. El ranking debe salir en ese orden, con el bot contado una vez y el salto ignorado. Si no, la versión no pasa.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="aprendizajes">
+  <div class="wrap">
+    <h2>Aprendizajes clave</h2>
+    <div class="grid">
+      <div class="card"><h3>La clave de partición es una decisión de negocio</h3><p>Se usa la canción como clave en Kafka: todos sus plays caen en la misma partición y se cuentan en orden, sin bloqueos entre consumidores.</p></div>
+      <div class="card"><h3>Ventanas por minuto, no un contador eterno</h3><p>Un sorted set de Redis por minuto que expira solo. "Lo más escuchado en 5 minutos" es la unión de 5 claves: no hay que borrar nada.</p></div>
+      <div class="card"><h3>El anti-fraude más barato es un SET NX</h3><p>Una marca por persona, canción y minuto, con vencimiento de 10 minutos. Si ya existe, el play no suma. Sin modelos ni colas extra.</p></div>
+      <div class="card"><h3>Un /health en verde no prueba nada</h3><p>Con el broker mal configurado la ingesta arranca y responde "ok", pero ningún play llega. Solo la prueba funcional de punta a punta lo detecta.</p></div>
+      <div class="card"><h3>Rechazar es más seguro que ignorar</h3><p>La ingesta en Go rechaza campos desconocidos: si una app envía nombre o correo, recibe 422 y el dato nunca entra a Kafka.</p></div>
+      <div class="card"><h3>Un mensaje corrupto no frena la partición</h3><p>El consumidor descarta y registra solo el tipo de error, nunca el contenido, y sigue con el siguiente.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="proceso">
+  <div class="wrap">
+    <h2>Proceso de negocio (BPMN 2.0)</h2>
+    <p class="sub">Del play a la portada. El equipo editorial decide qué se destaca; el sistema solo le entrega un ranking limpio y fresco.</p>
+    <figure><svg viewBox="0 0 1240 590" role="img" aria-label="BPMN de las tendencias en tiempo real: el oyente da play; la ingesta valida el evento y lo rechaza si trae datos personales; si es válido lo publica en Kafka; el motor de tendencias solo lo cuenta si duró 30 segundos y es la primera vez de esa persona con esa canción en el minuto; cada 5 minutos el equipo editorial revisa el top 10 y, si ve un pico sospechoso, lo deriva a antifraude; si no, lo destaca en portada."><defs><marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs><g font-family="IBM Plex Sans, sans-serif" font-size="12" fill="currentColor"><rect x="10" y="10" width="1220" height="570" fill="none" stroke="currentColor"/><text transform="translate(28 295.0) rotate(-90)" text-anchor="middle" font-weight="600">Plataforma de streaming · Tendencias en tiempo real</text><rect x="40" y="20" width="1190" height="100" fill="#3b7dd8" fill-opacity=".09" stroke="currentColor" stroke-opacity=".5"/><rect x="40" y="20" width="120" height="100" fill="#3b7dd8" fill-opacity=".22" stroke="currentColor" stroke-opacity=".5"/><text x="100" y="66.0" text-anchor="middle" font-weight="600">Oyente</text><text x="100" y="82.0" text-anchor="middle" font-size="10" opacity=".8">App móvil o web</text><rect x="40" y="120" width="1190" height="100" fill="#0b7a75" fill-opacity=".09" stroke="currentColor" stroke-opacity=".5"/><rect x="40" y="120" width="120" height="100" fill="#0b7a75" fill-opacity=".22" stroke="currentColor" stroke-opacity=".5"/><text x="100" y="166.0" text-anchor="middle" font-weight="600">Ingesta</text><text x="100" y="182.0" text-anchor="middle" font-size="10" opacity=".8">Servicio en Go</text><rect x="40" y="220" width="1190" height="110" fill="#7c8597" fill-opacity=".09" stroke="currentColor" stroke-opacity=".5"/><rect x="40" y="220" width="120" height="110" fill="#7c8597" fill-opacity=".22" stroke="currentColor" stroke-opacity=".5"/><text x="100" y="271.0" text-anchor="middle" font-weight="600">Tendencias</text><text x="100" y="287.0" text-anchor="middle" font-size="10" opacity=".8">Servicio en Java</text><rect x="40" y="330" width="1190" height="120" fill="#d9681a" fill-opacity=".09" stroke="currentColor" stroke-opacity=".5"/><rect x="40" y="330" width="120" height="120" fill="#d9681a" fill-opacity=".22" stroke="currentColor" stroke-opacity=".5"/><text x="100" y="386.0" text-anchor="middle" font-weight="600">Editorial</text><text x="100" y="402.0" text-anchor="middle" font-size="10" opacity=".8">Curadores</text><rect x="40" y="450" width="1190" height="120" fill="#c0392b" fill-opacity=".09" stroke="currentColor" stroke-opacity=".5"/><rect x="40" y="450" width="120" height="120" fill="#c0392b" fill-opacity=".22" stroke="currentColor" stroke-opacity=".5"/><text x="100" y="506.0" text-anchor="middle" font-weight="600">Antifraude</text><text x="100" y="522.0" text-anchor="middle" font-size="10" opacity=".8">Seguridad</text><circle cx="200" cy="70" r="16" fill="var(--panel)" stroke="#16a34a" stroke-width="1.5"/><rect x="192" y="65" width="16" height="11" fill="none" stroke="currentColor"/><path d="M192 65L200 71L208 65" fill="none" stroke="currentColor"/><text x="200" y="100" text-anchor="middle" font-size="11">Pulsa play</text><rect x="275.0" y="45" width="130" height="50" rx="10" fill="var(--panel)" stroke="currentColor"/><text x="347" y="60" text-anchor="middle">Escuchar</text><text x="347" y="74" text-anchor="middle">canción</text><circle cx="286.0" cy="55" r="3.5" fill="none" stroke="currentColor"/><path d="M280.0 65q6 -8 12 0" fill="none" stroke="currentColor"/><rect x="255.0" y="145" width="170" height="50" rx="10" fill="var(--panel)" stroke="currentColor"/><text x="347" y="160" text-anchor="middle">Validar evento</text><text x="347" y="174" text-anchor="middle">(sin datos personales)</text><circle cx="266.0" cy="156" r="5" fill="none" stroke="currentColor" stroke-dasharray="2 2"/><circle cx="266.0" cy="156" r="2" fill="currentColor"/><path d="M500 148L522 170L500 192L478 170Z" fill="var(--panel)" stroke="currentColor"/><path d="M493 163L507 177M507 163L493 177" stroke="currentColor" stroke-width="2"/><text x="500" y="210" text-anchor="middle" font-size="11" font-style="italic">¿evento válido?</text><circle cx="500" cy="70" r="16" fill="var(--panel)" stroke="#dc2626" stroke-width="4"/><text x="500" y="46" text-anchor="middle" font-size="11">Rechazado (422)</text><rect x="570.0" y="145" width="160" height="50" rx="10" fill="var(--panel)" stroke="currentColor"/><text x="657" y="160" text-anchor="middle">Publicar en Kafka</text><text x="657" y="174" text-anchor="middle">(clave = canción)</text><circle cx="581.0" cy="156" r="5" fill="none" stroke="currentColor" stroke-dasharray="2 2"/><circle cx="581.0" cy="156" r="2" fill="currentColor"/><path d="M650 253L672 275L650 297L628 275Z" fill="var(--panel)" stroke="currentColor"/><path d="M643 268L657 282M657 268L643 282" stroke="currentColor" stroke-width="2"/><text x="520" y="251" text-anchor="middle" font-size="11" font-style="italic">¿≥ 30 s y 1.ª vez en el minuto?</text><circle cx="520" cy="275" r="16" fill="var(--panel)" stroke="#dc2626" stroke-width="4"/><text x="520" y="305" text-anchor="middle" font-size="11">No cuenta</text><rect x="750.0" y="250" width="130" height="50" rx="10" fill="var(--panel)" stroke="currentColor"/><text x="822" y="265" text-anchor="middle">Sumar en Redis</text><text x="822" y="279" text-anchor="middle">por minuto</text><circle cx="761.0" cy="261" r="5" fill="none" stroke="currentColor" stroke-dasharray="2 2"/><circle cx="761.0" cy="261" r="2" fill="currentColor"/><circle cx="970" cy="275" r="16" fill="var(--panel)" stroke="#dc2626" stroke-width="4"/><text x="970" y="305" text-anchor="middle" font-size="11">Ranking al día</text><circle cx="200" cy="390" r="16" fill="var(--panel)" stroke="#16a34a" stroke-width="1.5"/><circle cx="200" cy="390" r="11" fill="none" stroke="currentColor"/><path d="M200 383V390H205" fill="none" stroke="currentColor"/><text x="200" y="420" text-anchor="middle" font-size="11">Cada 5 min</text><rect x="285.0" y="365" width="130" height="50" rx="10" fill="var(--panel)" stroke="currentColor"/><text x="357" y="380" text-anchor="middle">Revisar top 10</text><text x="357" y="394" text-anchor="middle">(API)</text><circle cx="296.0" cy="375" r="3.5" fill="none" stroke="currentColor"/><path d="M290.0 385q6 -8 12 0" fill="none" stroke="currentColor"/><path d="M500 368L522 390L500 412L478 390Z" fill="var(--panel)" stroke="currentColor"/><path d="M493 383L507 397M507 383L493 397" stroke="currentColor" stroke-width="2"/><text x="500" y="360" text-anchor="middle" font-size="11" font-style="italic">¿pico sospechoso?</text><rect x="595.0" y="365" width="130" height="50" rx="10" fill="var(--panel)" stroke="currentColor"/><text x="667" y="380" text-anchor="middle">Destacar en</text><text x="667" y="394" text-anchor="middle">portada</text><circle cx="606.0" cy="375" r="3.5" fill="none" stroke="currentColor"/><path d="M600.0 385q6 -8 12 0" fill="none" stroke="currentColor"/><circle cx="800" cy="390" r="16" fill="var(--panel)" stroke="#dc2626" stroke-width="4"/><text x="800" y="420" text-anchor="middle" font-size="11">Playlist actualizada</text><rect x="595.0" y="485" width="130" height="50" rx="10" fill="var(--panel)" stroke="currentColor"/><text x="667" y="500" text-anchor="middle">Investigar</text><text x="667" y="514" text-anchor="middle">cuentas</text><rect x="653" y="521" width="14" height="12" fill="none" stroke="currentColor"/><path d="M656 527H664M660 523V531" stroke="currentColor"/><circle cx="606.0" cy="495" r="3.5" fill="none" stroke="currentColor"/><path d="M600.0 505q6 -8 12 0" fill="none" stroke="currentColor"/><circle cx="800" cy="510" r="16" fill="var(--panel)" stroke="#dc2626" stroke-width="4"/><text x="800" y="540" text-anchor="middle" font-size="11">Cuentas bloqueadas</text><path d="M216 70H273" fill="none" stroke="currentColor" marker-end="url(#fl)"/><path d="M340 95V143" fill="none" stroke="currentColor" marker-end="url(#fl)"/><path d="M425 170H476" fill="none" stroke="currentColor" marker-end="url(#fl)"/><path d="M500 148V88" fill="none" stroke="currentColor" marker-end="url(#fl)"/><text x="508" y="138" font-size="11" font-weight="600">no</text><path d="M522 170H568" fill="none" stroke="currentColor" marker-end="url(#fl)"/><text x="530" y="163" font-size="11" font-weight="600">sí</text><path d="M650 195V251" fill="none" stroke="currentColor" marker-end="url(#fl)"/><path d="M628 275H538" fill="none" stroke="currentColor" marker-end="url(#fl)"/><text x="595" y="268" font-size="11" font-weight="600">no</text><path d="M672 275H748" fill="none" stroke="currentColor" marker-end="url(#fl)"/><text x="680" y="268" font-size="11" font-weight="600">sí</text><path d="M880 275H952" fill="none" stroke="currentColor" marker-end="url(#fl)"/><path d="M216 390H283" fill="none" stroke="currentColor" marker-end="url(#fl)"/><path d="M415 390H476" fill="none" stroke="currentColor" marker-end="url(#fl)"/><path d="M522 390H593" fill="none" stroke="currentColor" marker-end="url(#fl)"/><text x="530" y="383" font-size="11" font-weight="600">no</text><path d="M725 390H782" fill="none" stroke="currentColor" marker-end="url(#fl)"/><path d="M500 412V510H593" fill="none" stroke="currentColor" marker-end="url(#fl)"/><text x="508" y="440" font-size="11" font-weight="600">sí</text><path d="M725 510H782" fill="none" stroke="currentColor" marker-end="url(#fl)"/></g></svg><figcaption>Carriles por rol. Inicio en verde, fin en rojo, compuertas con la pregunta escrita, [+] = subproceso. Un pico sospechoso no se destaca: pasa a antifraude.</figcaption></figure>
+  </div>
+</section>
+
+<section id="arquitectura">
+  <div class="wrap">
+    <h2>Arquitectura</h2>
+    <div class="cascada">
+      <div class="etapa"><span class="env">entrada</span><h4>Ingesta · Go</h4><ul><li><code>POST /reproducciones</code></li><li>Rechaza campos extra (422)</li><li>Kafka caído → 503, no se pierde en silencio</li></ul></div>
+      <div class="etapa dev"><span class="env">cola</span><h4>Kafka (KRaft)</h4><ul><li>Un tópico por ambiente</li><li>Clave = canción</li><li>3 particiones</li></ul></div>
+      <div class="etapa test"><span class="env">estado</span><h4>Tendencias · Java</h4><ul><li>Spring Boot + spring-kafka</li><li>≥ 30 s y 1 vez por minuto</li><li>Suma en Redis por minuto</li></ul></div>
+      <div class="etapa test"><span class="env">memoria</span><h4>Redis</h4><ul><li>Sorted set por minuto</li><li>Expira en 30 min</li></ul></div>
+      <div class="etapa prod"><span class="env">salida</span><h4>API · Node</h4><ul><li><code>GET /tendencias?minutos=5</code></li><li>ZUNION de N minutos</li><li>TypeScript sin compilar (Node 24)</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section id="datos">
+  <div class="wrap">
+    <h2>Modelo de datos</h2>
+    <p class="sub">Kafka y Redis también tienen llaves: la partición y el offset identifican cada play; el minuto y la canción identifican cada conteo. El usuario existe solo como seudónimo.</p>
+    <figure><svg viewBox="0 0 1240 510" role="img" aria-label="Modelo entidad-relación: cada canción pertenece a un artista; cada reproducción en Kafka referencia a un usuario seudónimo y a una canción; el conteo por minuto y la marca anti-duplicado en Redis referencian a la canción; las playlists editoriales ordenan canciones."><g font-family="IBM Plex Mono, monospace" font-size="11" fill="currentColor"><path d="M20,435 H8 V315 H20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-dasharray="6 4"/><text x="6" y="431" font-weight="700" fill="#d97706">N</text><text x="6" y="311" font-weight="700" fill="#d97706">1</text><path d="M270,453 H325 V55 H345" fill="none" stroke="currentColor" stroke-width="1.4" stroke-dasharray="6 4"/><text x="276" y="449" font-weight="700" fill="#d97706">N</text><text x="331" y="51" font-weight="700" fill="#d97706">1</text><path d="M920,315 H945 V55 H965" fill="none" stroke="currentColor" stroke-width="1.4" stroke-dasharray="6 4"/><text x="926" y="311" font-weight="700" fill="#d97706">N</text><text x="951" y="51" font-weight="700" fill="#d97706">1</text><path d="M670,333 H618 V55 H595" fill="none" stroke="currentColor" stroke-width="1.4" stroke-dasharray="6 4"/><text x="656" y="329" font-weight="700" fill="#d97706">N</text><text x="601" y="51" font-weight="700" fill="#d97706">1</text><path d="M595,333 H605 V55 H595" fill="none" stroke="currentColor" stroke-width="1.4" stroke-dasharray="6 4"/><text x="601" y="329" font-weight="700" fill="#d97706">N</text><text x="601" y="51" font-weight="700" fill="#d97706">1</text><path d="M920,91 H942.5 V55 H965" fill="none" stroke="currentColor" stroke-width="1.4" stroke-dasharray="6 4"/><text x="926" y="87" font-weight="700" fill="#d97706">N</text><text x="951" y="51" font-weight="700" fill="#d97706">1</text><path d="M670,109 H640 V55 H595" fill="none" stroke="currentColor" stroke-width="1.4" stroke-dasharray="6 4"/><text x="656" y="105" font-weight="700" fill="#d97706">N</text><text x="601" y="51" font-weight="700" fill="#d97706">1</text><path d="M345,73 H307.5 V55 H270" fill="none" stroke="currentColor" stroke-width="1.4" stroke-dasharray="6 4"/><text x="331" y="69" font-weight="700" fill="#d97706">N</text><text x="276" y="51" font-weight="700" fill="#d97706">1</text><rect x="20" y="20" width="250" height="88" rx="6" fill="var(--panel, #fff)" stroke="#2f6f9f" stroke-width="1.5"/><rect x="20" y="20" width="250" height="24" rx="6" fill="#2f6f9f"/><text x="30" y="37" fill="#fff" font-weight="600">artista</text><rect x="21" y="48" width="248" height="18" fill="#d97706" fill-opacity=".16"/><text x="30" y="61" font-weight="600">PK</text><text x="78" y="61">id</text><text x="260" y="61" text-anchor="end" opacity=".7">TEXT</text><text x="78" y="79">nombre</text><text x="260" y="79" text-anchor="end" opacity=".7">TEXT</text><text x="78" y="97">pais</text><text x="260" y="97" text-anchor="end" opacity=".7">CHAR(2)</text><rect x="345" y="20" width="250" height="124" rx="6" fill="var(--panel, #fff)" stroke="#2f6f9f" stroke-width="1.5"/><rect x="345" y="20" width="250" height="24" rx="6" fill="#2f6f9f"/><text x="355" y="37" fill="#fff" font-weight="600">cancion</text><rect x="346" y="48" width="248" height="18" fill="#d97706" fill-opacity=".16"/><text x="355" y="61" font-weight="600">PK</text><text x="403" y="61">id</text><text x="585" y="61" text-anchor="end" opacity=".7">TEXT c0000</text><text x="355" y="79" font-weight="600">FK</text><text x="403" y="79">artista_id</text><text x="585" y="79" text-anchor="end" opacity=".7">TEXT</text><text x="403" y="97">titulo</text><text x="585" y="97" text-anchor="end" opacity=".7">TEXT</text><text x="403" y="115">duracion_s</text><text x="585" y="115" text-anchor="end" opacity=".7">INT</text><text x="403" y="133">genero</text><text x="585" y="133" text-anchor="end" opacity=".7">TEXT</text><rect x="670" y="20" width="250" height="142" rx="6" fill="var(--panel, #fff)" stroke="#2f6f9f" stroke-width="1.5"/><rect x="670" y="20" width="250" height="24" rx="6" fill="#2f6f9f"/><text x="680" y="37" fill="#fff" font-weight="600">reproduccion (Kafka)</text><rect x="671" y="48" width="248" height="18" fill="#d97706" fill-opacity=".16"/><text x="680" y="61" font-weight="600">PK</text><text x="728" y="61">particion</text><text x="910" y="61" text-anchor="end" opacity=".7">INT</text><rect x="671" y="66" width="248" height="18" fill="#d97706" fill-opacity=".16"/><text x="680" y="79" font-weight="600">PK</text><text x="728" y="79">offset</text><text x="910" y="79" text-anchor="end" opacity=".7">BIGINT</text><text x="680" y="97" font-weight="600">FK</text><text x="728" y="97">usuario_hash</text><text x="910" y="97" text-anchor="end" opacity=".7">TEXT</text><text x="680" y="115" font-weight="600">FK</text><text x="728" y="115">cancion_id</text><text x="910" y="115" text-anchor="end" opacity=".7">TEXT</text><text x="728" y="133">segundos</text><text x="910" y="133" text-anchor="end" opacity=".7">INT</text><text x="728" y="151">ts</text><text x="910" y="151" text-anchor="end" opacity=".7">EPOCH s</text><rect x="965" y="20" width="250" height="88" rx="6" fill="var(--panel, #fff)" stroke="#2f6f9f" stroke-width="1.5"/><rect x="965" y="20" width="250" height="24" rx="6" fill="#2f6f9f"/><text x="975" y="37" fill="#fff" font-weight="600">usuario</text><rect x="966" y="48" width="248" height="18" fill="#d97706" fill-opacity=".16"/><text x="975" y="61" font-weight="600">PK</text><text x="1023" y="61">usuario_hash</text><text x="1205" y="61" text-anchor="end" opacity=".7">TEXT seudónimo</text><text x="1023" y="79">plan</text><text x="1205" y="79" text-anchor="end" opacity=".7">free | premium</text><text x="1023" y="97">pais</text><text x="1205" y="97" text-anchor="end" opacity=".7">CHAR(2)</text><rect x="20" y="280" width="250" height="88" rx="6" fill="var(--panel, #fff)" stroke="#2f6f9f" stroke-width="1.5"/><rect x="20" y="280" width="250" height="24" rx="6" fill="#2f6f9f"/><text x="30" y="297" fill="#fff" font-weight="600">playlist_editorial</text><rect x="21" y="308" width="248" height="18" fill="#d97706" fill-opacity=".16"/><text x="30" y="321" font-weight="600">PK</text><text x="78" y="321">id</text><text x="260" y="321" text-anchor="end" opacity=".7">UUID</text><text x="78" y="339">fecha</text><text x="260" y="339" text-anchor="end" opacity=".7">DATE</text><text x="78" y="357">curador</text><text x="260" y="357" text-anchor="end" opacity=".7">TEXT</text><rect x="20" y="400" width="250" height="88" rx="6" fill="var(--panel, #fff)" stroke="#2f6f9f" stroke-width="1.5"/><rect x="20" y="400" width="250" height="24" rx="6" fill="#2f6f9f"/><text x="30" y="417" fill="#fff" font-weight="600">playlist_item</text><rect x="21" y="428" width="248" height="18" fill="#d97706" fill-opacity=".16"/><text x="30" y="441" font-weight="600">PK FK</text><text x="78" y="441">playlist_id</text><text x="260" y="441" text-anchor="end" opacity=".7">UUID</text><rect x="21" y="446" width="248" height="18" fill="#d97706" fill-opacity=".16"/><text x="30" y="459" font-weight="600">PK FK</text><text x="78" y="459">cancion_id</text><text x="260" y="459" text-anchor="end" opacity=".7">TEXT</text><text x="78" y="477">posicion</text><text x="260" y="477" text-anchor="end" opacity=".7">INT</text><rect x="345" y="280" width="250" height="106" rx="6" fill="var(--panel, #fff)" stroke="#2f6f9f" stroke-width="1.5"/><rect x="345" y="280" width="250" height="24" rx="6" fill="#2f6f9f"/><text x="355" y="297" fill="#fff" font-weight="600">conteo_minuto (Redis)</text><rect x="346" y="308" width="248" height="18" fill="#d97706" fill-opacity=".16"/><text x="355" y="321" font-weight="600">PK</text><text x="403" y="321">minuto</text><text x="585" y="321" text-anchor="end" opacity=".7">EPOCH/60</text><rect x="346" y="326" width="248" height="18" fill="#d97706" fill-opacity=".16"/><text x="355" y="339" font-weight="600">PK FK</text><text x="403" y="339">cancion_id</text><text x="585" y="339" text-anchor="end" opacity=".7">TEXT</text><text x="403" y="357">reproducciones</text><text x="585" y="357" text-anchor="end" opacity=".7">INT</text><text x="403" y="375">expira</text><text x="585" y="375" text-anchor="end" opacity=".7">30 min</text><rect x="670" y="280" width="250" height="106" rx="6" fill="var(--panel, #fff)" stroke="#2f6f9f" stroke-width="1.5"/><rect x="670" y="280" width="250" height="24" rx="6" fill="#2f6f9f"/><text x="680" y="297" fill="#fff" font-weight="600">visto (Redis)</text><rect x="671" y="308" width="248" height="18" fill="#d97706" fill-opacity=".16"/><text x="680" y="321" font-weight="600">PK FK</text><text x="728" y="321">usuario_hash</text><text x="910" y="321" text-anchor="end" opacity=".7">TEXT</text><rect x="671" y="326" width="248" height="18" fill="#d97706" fill-opacity=".16"/><text x="680" y="339" font-weight="600">PK FK</text><text x="728" y="339">cancion_id</text><text x="910" y="339" text-anchor="end" opacity=".7">TEXT</text><rect x="671" y="344" width="248" height="18" fill="#d97706" fill-opacity=".16"/><text x="680" y="357" font-weight="600">PK</text><text x="728" y="357">minuto</text><text x="910" y="357" text-anchor="end" opacity=".7">EPOCH/60</text><text x="728" y="375">expira</text><text x="910" y="375" text-anchor="end" opacity=".7">10 min</text></g></svg><figcaption>Modelo lógico. Fondo naranja: PK. Cada línea une la FK con su PK; cardinalidad en los extremos (N = muchos, 1 = uno). Línea punteada = relación lógica: Kafka y Redis no declaran llaves foráneas, las garantiza el código (la ingesta valida el formato de <code>cancion_id</code> y <code>usuario_hash</code>).</figcaption></figure>
+  </div>
+</section>
+
+<section id="cicd">
+  <div class="wrap">
+    <h2>De dev a producción: pruebas en cascada y rollback automático</h2>
+    <p class="sub">El problema: si una versión rota llega a producción, el ranking se congela o se llena de bots en plena noche de estreno. Nada pasa a la siguiente etapa sin aprobar la anterior.</p>
+    <div class="cascada">
+      <div class="etapa"><span class="env">PR</span><h4>Go</h4><ul><li><code>go vet</code>, <code>go test</code></li><li>govulncheck</li></ul></div>
+      <div class="etapa"><span class="env">PR</span><h4>Java</h4><ul><li>JUnit + Mockito</li><li>Reglas de conteo</li></ul></div>
+      <div class="etapa"><span class="env">PR</span><h4>Node</h4><ul><li><code>node --test</code></li><li><code>npm audit</code></li></ul></div>
+      <div class="etapa"><span class="env">PR</span><h4>Imágenes</h4><ul><li>Trivy en las 3</li><li>Sin root</li></ul></div>
+      <div class="etapa dev"><span class="env">dev</span><h4>Humo + E2E</h4><ul><li>Versión en los 3 servicios</li><li>Ranking esperado</li></ul></div>
+      <div class="etapa test"><span class="env">test</span><h4>E2E</h4><ul><li>Bot contado 1 vez</li><li>Salto de 10 s ignorado</li></ul></div>
+      <div class="etapa prod"><span class="env">prod</span><h4>Canary</h4><ul><li>Mismas pruebas</li></ul></div>
+    </div>
+    <div class="rollback"><strong>Rollback en cada ambiente, también en test:</strong> si cualquiera de los 3 servicios no arranca o el ranking no sale como debe, <code>kubectl rollout undo</code> revierte los 3 juntos, se verifica que la versión previa responde y cuenta bien, y la cascada se detiene. Se puede inyectar una falla (ingesta apuntando a un broker inexistente) en cualquier ambiente.</div>
+    <p class="note" style="margin-top:14px">Estado: código y 11 pruebas unitarias en verde. El log real de la cascada con una falla inyectada en test se publica aquí en cuanto corra en GitHub Actions.</p>
+  </div>
+</section>
+
+<section id="indicadores">
+  <div class="wrap">
+    <h2>Indicadores</h2>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Indicador</th><th>Antes (lote nocturno)</th><th>Con streaming</th></tr></thead>
+      <tbody>
+        <tr><td>Tiempo de un play al ranking</td><td>hasta 24 h</td><td class="ok">segundos</td></tr>
+        <tr><td>Plays de un bot que repite 10 veces en un minuto</td><td>10</td><td class="ok">1</td></tr>
+        <tr><td>Saltos de menos de 30 s contados</td><td>todos</td><td class="ok">0</td></tr>
+        <tr><td>Datos personales en el stream</td><td>posibles</td><td class="ok">0 (rechazo 422)</td></tr>
+      </tbody></table></div>
+    <p class="note" style="margin-top:14px">Valores de la prueba de punta a punta con datos sintéticos. En producción se agregaría el retraso del consumidor (lag de Kafka) como alerta.</p>
+  </div>
+</section>
+
+<section id="stack">
+  <div class="wrap">
+    <h2>Stack y metodologías</h2>
+    <div class="tags"><span>Go 1.27</span><span>kafka-go</span><span>Java 21</span><span>Spring Boot 3.5</span><span>spring-kafka</span><span>Spring Data Redis</span><span>JUnit 5</span><span>Mockito</span><span>Node 24</span><span>TypeScript</span><span>node:test</span><span>Apache Kafka (KRaft)</span><span>Redis</span><span>Docker multi-stage</span><span>distroless</span><span>Kubernetes (kind)</span><span>GitHub Actions</span><span>Trivy</span><span>govulncheck</span><span>npm audit</span><span>Event-driven</span><span>pstack</span><span>ponytail</span></div>
+  </div>
+</section>
+
+<section id="sprints">
+  <div class="wrap">
+    <h2>Cómo se organiza en sprints</h2>
+    <div class="grid">
+      <div class="card sprint"><span class="mono">Sprint 0</span><h3>Problema y reglas</h3><p>Qué cuenta como play, cómo se ve un bot y cuánto tarda hoy el ranking.</p></div>
+      <div class="card sprint"><span class="mono">Sprint 1</span><h3>Ingesta y cola</h3><p>Go, validación estricta y Kafka con clave por canción.</p></div>
+      <div class="card sprint"><span class="mono">Sprint 2</span><h3>Conteo y API</h3><p>Spring Boot con ventanas por minuto y anti-duplicado; API en Node.</p></div>
+      <div class="card sprint"><span class="mono">Sprint 3</span><h3>Cascada</h3><p>Kubernetes, prueba de punta a punta y rollback de los 3 servicios.</p></div>
+      <div class="card sprint"><span class="mono">Sprint 4</span><h3>Observabilidad</h3><p>Lag del consumidor y alertas en Grafana.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="bloqueantes">
+  <div class="wrap">
+    <h2>Bloqueantes típicos y cómo resolverlos</h2>
+    <div class="qa">
+      <details open><summary>¿Y si Kafka se cae?</summary><p>La ingesta responde 503 y la app reintenta: un play nunca se da por recibido si no llegó a la cola.</p></details>
+      <details><summary>¿Y si el consumidor se atrasa?</summary><p>Las ventanas por minuto usan la hora del evento, no la de llegada: al ponerse al día, cada play cae en su minuto correcto.</p></details>
+      <details><summary>¿Y si los bots rotan de cuenta?</summary><p>El anti-duplicado frena la repetición; la rotación se ve como un pico y el equipo editorial la deriva a antifraude antes de destacarla.</p></details>
+      <details><summary>¿Y si la versión nueva arranca pero no cuenta?</summary><p>Es el caso de la falla inyectada: el /health está en verde, pero la prueba de punta a punta no ve el ranking esperado y revierte los 3 servicios.</p></details>
+    </div>
+  </div>
+</section>
+
+<section id="kanban">
+  <div class="wrap">
+    <h2>Kanban, KPIs y OKRs</h2>
+    <div class="kanban">
+      <div class="col"><h3>Backlog</h3><div class="ticket"><b>Lag del consumidor</b>Alerta en Grafana.</div><div class="ticket"><b>Ranking por país</b>Una clave por país y minuto.</div></div>
+      <div class="col"><h3>Siguiente sprint</h3><div class="ticket"><b>Esquema versionado</b>Contrato del evento con versión.</div></div>
+      <div class="col"><h3>Hecho</h3><div class="ticket"><b>3 servicios</b>11 pruebas unitarias.</div><div class="ticket"><b>Anti-duplicado</b>SET NX por minuto.</div><div class="ticket"><b>Cascada con rollback</b>dev, test y prod.</div></div>
+    </div>
+    <div class="table-wrap" style="margin-top:16px"><table>
+      <thead><tr><th>Objetivo (O)</th><th>Resultado clave (KR)</th><th>Hoy</th></tr></thead>
+      <tbody>
+        <tr><td rowspan="2">O1. La portada refleja lo que se escucha ahora</td><td>Play visible en el ranking en menos de 60 s</td><td class="ok">segundos</td></tr>
+        <tr><td>0 versiones rotas en producción</td><td class="ok">rollback automático</td></tr>
+        <tr><td rowspan="2">O2. Un ranking que no se puede comprar</td><td>Repeticiones de una cuenta en un minuto cuentan 1</td><td class="ok">1</td></tr>
+        <tr><td>Saltos de menos de 30 s ignorados</td><td class="ok">100 %</td></tr>
+      </tbody></table></div>
+  </div>
+</section>
+
+<section id="cierre">
+  <div class="wrap">
+    <h2>Conclusiones y recomendaciones</h2>
+    <div class="grid">
+      <div class="card"><h3>Conclusión</h3><p>El streaming de eventos no es solo velocidad: es poder aplicar reglas de negocio (qué cuenta como play) en el momento, antes de que el dato ensucie el ranking.</p></div>
+      <div class="card"><h3>Para un piloto</h3><p>Un país y un género musical, comparando cuántos temas virales llegan a la portada antes que con el lote nocturno.</p></div>
+      <div class="card"><h3>Cómo replicarlo gratis</h3><p><code>go test ./...</code>, <code>mvn test</code> y <code>npm test</code> en cada carpeta. La cascada corre en GitHub Actions con Kafka, Redis y Kubernetes efímeros.</p></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><a href="../../">← Volver al portafolio</a> · Datos 100 % sintéticos · Código disponible a pedido en procesos de selección</div></footer>
+</body>
+</html>
