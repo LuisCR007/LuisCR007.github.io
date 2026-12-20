@@ -21,9 +21,9 @@
     <div class="tags"><span>Go</span><span>Java 21 + Spring Boot</span><span>Node 24 + TypeScript</span><span>Kafka</span><span>Redis</span><span>Docker</span><span>Kubernetes</span><span>GitHub Actions</span></div>
     <div class="stat-row">
       <div class="stat"><strong>segundos</strong><span>de un play al ranking (antes: un día)</span></div>
-      <div class="stat"><strong>10 → 1</strong><span>un bot que repite 10 veces la canción cuenta una sola vez</span></div>
+      <div class="stat"><strong>10 → 1</strong><span>un bot que repite 10 veces en un minuto cuenta una sola vez</span></div>
       <div class="stat"><strong>≥ 30 s</strong><span>escuchados para que una reproducción cuente</span></div>
-      <div class="stat"><strong>11/11</strong><span>pruebas unitarias en 3 lenguajes</span></div>
+      <div class="stat"><strong>12/12</strong><span>pruebas unitarias en 3 lenguajes</span></div>
     </div>
   </div>
 </header>
@@ -78,7 +78,7 @@
     <div class="cascada">
       <div class="etapa"><span class="env">entrada</span><h4>Ingesta · Go</h4><ul><li><code>POST /reproducciones</code></li><li>Rechaza campos extra (422)</li><li>Kafka caído → 503, no se pierde en silencio</li></ul></div>
       <div class="etapa dev"><span class="env">cola</span><h4>Kafka (KRaft)</h4><ul><li>Un tópico por ambiente</li><li>Clave = canción</li><li>3 particiones</li></ul></div>
-      <div class="etapa test"><span class="env">estado</span><h4>Tendencias · Java</h4><ul><li>Spring Boot + spring-kafka</li><li>≥ 30 s y 1 vez por minuto</li><li>Suma en Redis por minuto</li></ul></div>
+      <div class="etapa test"><span class="env">estado</span><h4>Tendencias · Java</h4><ul><li>Spring Boot 4 + spring-kafka</li><li>≥ 30 s y 1 vez por minuto</li><li>Suma en Redis por minuto</li></ul></div>
       <div class="etapa test"><span class="env">memoria</span><h4>Redis</h4><ul><li>Sorted set por minuto</li><li>Expira en 30 min</li></ul></div>
       <div class="etapa prod"><span class="env">salida</span><h4>API · Node</h4><ul><li><code>GET /tendencias?minutos=5</code></li><li>ZUNION de N minutos</li><li>TypeScript sin compilar (Node 24)</li></ul></div>
     </div>
@@ -107,7 +107,22 @@
       <div class="etapa prod"><span class="env">prod</span><h4>Canary</h4><ul><li>Mismas pruebas</li></ul></div>
     </div>
     <div class="rollback"><strong>Rollback en cada ambiente, también en test:</strong> si cualquiera de los 3 servicios no arranca o el ranking no sale como debe, <code>kubectl rollout undo</code> revierte los 3 juntos, se verifica que la versión previa responde y cuenta bien, y la cascada se detiene. Se puede inyectar una falla (ingesta apuntando a un broker inexistente) en cualquier ambiente.</div>
-    <p class="note" style="margin-top:14px">Estado: código y 11 pruebas unitarias en verde. El log real de la cascada con una falla inyectada en test se publica aquí en cuanto corra en GitHub Actions.</p>
+    <p class="note" style="margin-top:14px">Corrida real del pipeline con una falla inyectada en test (la ingesta candidata apunta a un broker inexistente). Los 3 servicios arrancaron y respondieron /health, pero ningún play llegó a Kafka: la prueba de punta a punta lo detectó, se revirtieron los 3 y la versión previa volvió a contar bien. prod nunca se tocó.</p>
+<pre class="log">[dev]  version previa: estable -&gt; candidata: cd53896
+[{"cancion":"c0007","reproducciones":5},{"cancion":"c0003","reproducciones":3},{"cancion":"c0099","reproducciones":1}]
+[dev]  OK: cd53896 en servicio
+[test] version previa: estable -&gt; candidata: cd53896
+[test] la version cd53896 fallo; rollback automatico de los 3 servicios a estable
+deployment.apps/ingesta rolled back
+deployment.apps/tendencias rolled back
+deployment.apps/api rolled back
+[{"cancion":"c0007","reproducciones":5},{"cancion":"c0003","reproducciones":3},{"cancion":"c0099","reproducciones":1}]
+[test] rollback verificado: responde estable y cuenta bien
+
+Estado final por ambiente
+dev  -&gt; cd53896
+test -&gt; estable
+prod -&gt; (sin desplegar: la cascada se detuvo)</pre>
   </div>
 </section>
 
@@ -118,18 +133,18 @@
       <thead><tr><th>Indicador</th><th>Antes (lote nocturno)</th><th>Con streaming</th></tr></thead>
       <tbody>
         <tr><td>Tiempo de un play al ranking</td><td>hasta 24 h</td><td class="ok">segundos</td></tr>
-        <tr><td>Plays de un bot que repite 10 veces en un minuto</td><td>10</td><td class="ok">1</td></tr>
+        <tr><td>Plays de un bot que repite 10 veces en un minuto</td><td>10</td><td class="ok">1 (2 si cruza el cambio de minuto)</td></tr>
         <tr><td>Saltos de menos de 30 s contados</td><td>todos</td><td class="ok">0</td></tr>
         <tr><td>Datos personales en el stream</td><td>posibles</td><td class="ok">0 (rechazo 422)</td></tr>
       </tbody></table></div>
-    <p class="note" style="margin-top:14px">Valores de la prueba de punta a punta con datos sintéticos. En producción se agregaría el retraso del consumidor (lag de Kafka) como alerta.</p>
+    <p class="note" style="margin-top:14px">Valores de la prueba de punta a punta con datos sintéticos, en los 3 ambientes. En prod el bot sumó 2: sus 10 repeticiones cruzaron el cambio de minuto, y la regla es "una vez por minuto". En producción se agregaría el retraso del consumidor (lag de Kafka) como alerta.</p>
   </div>
 </section>
 
 <section id="stack">
   <div class="wrap">
     <h2>Stack y metodologías</h2>
-    <div class="tags"><span>Go 1.27</span><span>kafka-go</span><span>Java 21</span><span>Spring Boot 3.5</span><span>spring-kafka</span><span>Spring Data Redis</span><span>JUnit 5</span><span>Mockito</span><span>Node 24</span><span>TypeScript</span><span>node:test</span><span>Apache Kafka (KRaft)</span><span>Redis</span><span>Docker multi-stage</span><span>distroless</span><span>Kubernetes (kind)</span><span>GitHub Actions</span><span>Trivy</span><span>govulncheck</span><span>npm audit</span><span>Event-driven</span><span>pstack</span><span>ponytail</span></div>
+    <div class="tags"><span>Go 1.27</span><span>kafka-go</span><span>Java 21</span><span>Spring Boot 4.2</span><span>Jackson 3</span><span>spring-kafka</span><span>Spring Data Redis</span><span>JUnit 5</span><span>Mockito</span><span>Node 24</span><span>TypeScript</span><span>node:test</span><span>Apache Kafka (KRaft)</span><span>Redis</span><span>Docker multi-stage</span><span>distroless</span><span>Kubernetes (kind)</span><span>GitHub Actions</span><span>Trivy</span><span>govulncheck</span><span>npm audit</span><span>Event-driven</span><span>pstack</span><span>ponytail</span></div>
   </div>
 </section>
 
@@ -153,6 +168,8 @@
       <details open><summary>¿Y si Kafka se cae?</summary><p>La ingesta responde 503 y la app reintenta: un play nunca se da por recibido si no llegó a la cola.</p></details>
       <details><summary>¿Y si el consumidor se atrasa?</summary><p>Las ventanas por minuto usan la hora del evento, no la de llegada: al ponerse al día, cada play cae en su minuto correcto.</p></details>
       <details><summary>¿Y si los bots rotan de cuenta?</summary><p>El anti-duplicado frena la repetición; la rotación se ve como un pico y el equipo editorial la deriva a antifraude antes de destacarla.</p></details>
+      <details><summary>¿Y si una librería trae una vulnerabilidad?</summary><p>Pasó dos veces en la primera semana. govulncheck encontró una falla alcanzable en la librería de compresión que arrastra el cliente de Kafka en Go, y se subió a la versión corregida. Trivy bloqueó la imagen de Java por CVE críticas en Tomcat, Netty y Spring MVC: la corrección solo existía en Spring 7, así que se migró a Spring Boot 4 (y Jackson 3) con las mismas pruebas.</p></details>
+      <details><summary>¿Y si las pruebas unitarias pasan pero el sistema no?</summary><p>Pasó: Redis 7 con el cliente nuevo de Node responde en RESP3 (pares anidados) y la API leía una lista plana. Cada servicio estaba en verde por separado; la prueba de punta a punta lo encontró. Ahora hay una prueba unitaria para cada formato.</p></details>
       <details><summary>¿Y si la versión nueva arranca pero no cuenta?</summary><p>Es el caso de la falla inyectada: el /health está en verde, pero la prueba de punta a punta no ve el ranking esperado y revierte los 3 servicios.</p></details>
     </div>
   </div>
@@ -164,7 +181,7 @@
     <div class="kanban">
       <div class="col"><h3>Backlog</h3><div class="ticket"><b>Lag del consumidor</b>Alerta en Grafana.</div><div class="ticket"><b>Ranking por país</b>Una clave por país y minuto.</div></div>
       <div class="col"><h3>Siguiente sprint</h3><div class="ticket"><b>Esquema versionado</b>Contrato del evento con versión.</div></div>
-      <div class="col"><h3>Hecho</h3><div class="ticket"><b>3 servicios</b>11 pruebas unitarias.</div><div class="ticket"><b>Anti-duplicado</b>SET NX por minuto.</div><div class="ticket"><b>Cascada con rollback</b>dev, test y prod.</div></div>
+      <div class="col"><h3>Hecho</h3><div class="ticket"><b>3 servicios</b>12 pruebas unitarias.</div><div class="ticket"><b>Anti-duplicado</b>SET NX por minuto.</div><div class="ticket"><b>Cascada con rollback</b>dev, test y prod.</div></div>
     </div>
     <div class="table-wrap" style="margin-top:16px"><table>
       <thead><tr><th>Objetivo (O)</th><th>Resultado clave (KR)</th><th>Hoy</th></tr></thead>
