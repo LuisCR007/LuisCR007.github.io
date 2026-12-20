@@ -107,6 +107,19 @@
       <div class="etapa prod"><span class="env">prod</span><h4>Canary</h4><ul><li>Mismas pruebas</li></ul></div>
     </div>
     <div class="rollback"><strong>Rollback en cada ambiente, también en test:</strong> si la candidata no arranca o no deriva al perfil de alto riesgo, <code>kubectl rollout undo</code> devuelve la versión previa y se verifica que responde. Para el modelo, si una compuerta falla, el modelo vigente sigue sirviendo. Se puede inyectar una falla en cualquier ambiente para probarlo.</div>
+    <p class="note" style="margin-top:14px">Corrida real del pipeline con una falla inyectada en test (la candidata arranca sin modelo). dev quedó con la versión nueva, test volvió solo a la estable y prod nunca se tocó.</p>
+<pre class="log">[dev]  version previa: estable -&gt; candidata: f8a1c57
+deployment "tamizaje" successfully rolled out
+[test] version previa: estable -&gt; candidata: f8a1c57
+error: timed out waiting for the condition
+[test] la version f8a1c57 fallo; rollback automatico a estable
+deployment.apps/tamizaje rolled back
+[test] rollback verificado: responde estable
+
+Estado final por ambiente
+dev  -&gt; f8a1c57
+test -&gt; estable
+prod -&gt; (sin desplegar: la cascada se detuvo)</pre>
   </div>
 </section>
 
@@ -123,6 +136,19 @@
         <tr><td>60 años o más</td><td class="ok">0,987</td><td>78 %</td></tr>
       </tbody></table></div>
     <p class="note" style="margin-top:14px">1 250 perfiles de prueba, separados antes de entrenar. La caída en jóvenes es una decisión para epidemiología: bajar el umbral para ese grupo o medir a todos los menores de 40 con antecedentes.</p>
+    <h3 style="margin-top:22px">Qué pesa en el riesgo (análisis en R, regresión logística)</h3>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Factor</th><th>Odds ratio</th><th>Lectura para el médico</th></tr></thead>
+      <tbody>
+        <tr><td>Antecedente familiar</td><td>3,08</td><td>Triplica las chances; preguntar siempre.</td></tr>
+        <tr><td>Diabetes</td><td>2,58</td><td>Más del doble.</td></tr>
+        <tr><td>Actividad física baja o moderada (vs. alta)</td><td>1,95</td><td>Casi el doble.</td></tr>
+        <tr><td>Sal (por gramo diario)</td><td>1,26</td><td>Cada gramo suma 26 %.</td></tr>
+        <tr><td>IMC (por punto)</td><td>1,19</td><td>Cada punto suma 19 %.</td></tr>
+        <tr><td>Edad (por año)</td><td>1,09</td><td>Diez años más ≈ 2,3 veces las chances.</td></tr>
+        <tr><td>Nunca fumó (vs. fuma)</td><td>0,32</td><td>Protege.</td></tr>
+      </tbody></table></div>
+    <p class="note" style="margin-top:10px">Todos con p &lt; 0,001 sobre los 5 000 perfiles sintéticos. El script corre en el pipeline y falla si la edad no sale como factor de riesgo (chequeo de cordura).</p>
   </div>
 </section>
 
@@ -154,6 +180,7 @@
       <details><summary>¿Y si un grupo queda peor atendido?</summary><p>Medir el recall por grupo en cada entrenamiento y frenar el registro si la brecha supera el tope. Lo que no frena (edad) se publica y se decide con el área clínica.</p></details>
       <details><summary>¿Y si alguien envía datos personales?</summary><p>El esquema prohíbe campos extra: la petición se rechaza antes de tocar el modelo o el log.</p></details>
       <details><summary>¿Y si una versión nueva no arranca en la campaña?</summary><p>Rollback automático a la versión previa, verificado con una petición real, en cada ambiente.</p></details>
+      <details><summary>¿Y si una librería trae una vulnerabilidad conocida?</summary><p>Pasó en la primera corrida: pip-audit encontró 7 CVE en la versión de Starlette que arrastraba FastAPI y frenó el pipeline antes de construir la imagen. Se subió FastAPI a una versión con al menos dos semanas publicada y el pipeline pasó en verde.</p></details>
     </div>
   </div>
 </section>
