@@ -5,7 +5,7 @@
  * fijar una versión obsoleta silenciosamente; requiere red la primera vez.
  */
 
-const CACHE_NAME = 'block-merge-v3';
+const CACHE_NAME = 'block-merge-v4';
 const APP_SHELL = [
   './',
   './index.html',
