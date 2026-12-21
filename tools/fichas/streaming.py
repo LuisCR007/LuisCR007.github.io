@@ -88,7 +88,7 @@ FICHA = {
     "produccion": {
         "etapas": [("PR", "", "Go · Java · Node", ["Unitarias", "Vulnerabilidades"]), ("PR", "", "Imágenes", ["Trivy en las 3"]),
                    ("dev", "dev", "Punta a punta", ["Ranking esperado"]), ("test", "test", "Punta a punta", ["Bot contado 1 vez"]),
-                   ("prod", "prod", "Canary", ["Mismas pruebas"])],
+                   ("prod", "prod", "Gradual", ["Pod a pod, mismas pruebas"])],
         "rollback": "si cualquiera de los 3 servicios falla o el ranking sale mal, se revierten los 3 juntos y se verifica que la versión previa cuenta bien.",
         "log_intro": "Corrida real con una falla inyectada en test: la ingesta nueva apuntaba a un Kafka inexistente.",
         "log": '[dev]  version previa: estable -> candidata: cd53896\n[{"cancion":"c0007","reproducciones":5},{"cancion":"c0003","reproducciones":3},{"cancion":"c0099","reproducciones":1}]\n[dev]  OK: cd53896 en servicio\n[test] la version cd53896 fallo; rollback automatico de los 3 servicios a estable\ndeployment.apps/ingesta rolled back\ndeployment.apps/tendencias rolled back\ndeployment.apps/api rolled back\n[test] rollback verificado: responde estable y cuenta bien\n\nEstado final: dev -> cd53896 · test -> estable · prod -> nunca recibió el cambio',

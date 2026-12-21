@@ -90,7 +90,7 @@ FICHA = {
     "produccion": {
         "etapas": [("PR", "", "Modelo", ["Compuertas"]), ("PR", "", "Código", ["API, FHIR, DNI → 422"]),
                    ("PR", "", "Seguridad", ["bandit, pip-audit, Trivy"]), ("dev", "dev", "Humo", ["Versión servida"]),
-                   ("test", "test", "Funcional", ["Deriva al de alto riesgo"]), ("prod", "prod", "Canary", ["Mismas pruebas"])],
+                   ("test", "test", "Funcional", ["Deriva al de alto riesgo"]), ("prod", "prod", "Gradual", ["Pod a pod, mismas pruebas"])],
         "rollback": "si la versión nueva no arranca o no deriva al perfil de alto riesgo, Kubernetes vuelve a la anterior y se comprueba que responde.",
         "log_intro": "Corrida real con una falla inyectada en test: la versión nueva no encontraba su modelo.",
         "log": "[dev]  version previa: estable -> candidata: f8a1c57\ndeployment \"tamizaje\" successfully rolled out\n[test] version previa: estable -> candidata: f8a1c57\nerror: timed out waiting for the condition\n[test] la version f8a1c57 fallo; rollback automatico a estable\ndeployment.apps/tamizaje rolled back\n[test] rollback verificado: responde estable\n\nEstado final: dev -> f8a1c57 · test -> estable · prod -> nunca recibió el cambio",

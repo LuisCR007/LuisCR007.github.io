@@ -14,34 +14,42 @@
 <body>
   <div id="ui-top">
     <div class="stat">
-      <span class="stat-label">Puntaje</span>
+      <span class="stat-label" data-en="Score">Puntaje</span>
       <span id="score" class="stat-value">0</span>
     </div>
     <div class="stat">
-      <span class="stat-label">Mejor</span>
+      <span class="stat-label" data-en="Best">Mejor</span>
       <span id="best" class="stat-value">0</span>
     </div>
-    <button id="restart-btn" class="btn" aria-label="Reiniciar partida">Reiniciar</button>
+    <button id="restart-btn" class="btn" aria-label="Reiniciar partida" data-en="Restart" data-en-aria="Restart game">Reiniciar</button>
   </div>
 
   <div id="game-container"></div>
 
   <div id="game-over-overlay" class="hidden">
     <div class="game-over-card">
-      <h2>Fin de la partida</h2>
-      <p>Puntaje final: <span id="final-score">0</span></p>
+      <h2 data-en="Game over">Fin de la partida</h2>
+      <p><span data-en="Final score:">Puntaje final:</span> <span id="final-score">0</span></p>
       <!-- TODO(ads): aquí iría el anuncio intersticial entre partidas (p.ej. Google AdSense/Ad Manager en web,
            o AdMob si se porta a Android más adelante). Mostrar el intersticial ANTES de revelar este overlay,
            o justo después de pulsar "Reintentar", según la política de la red de anuncios elegida. -->
       <!-- TODO(ads): botón "Ver anuncio y revivir" (rewarded ad) iría aquí — al completarse el video,
            reanudar la partida limpiando 1-2 filas/columnas al azar o restaurando la última pieza en vez
            de forzar el game over. No implementado en este prototipo. -->
-      <button id="retry-btn" class="btn btn-primary">Reintentar</button>
+      <button id="retry-btn" class="btn btn-primary" data-en="Try again">Reintentar</button>
     </div>
   </div>
 
-  <p id="install-hint" class="hidden">Instala este juego: usa "Agregar a pantalla de inicio" / "Instalar app" en el menú del navegador.</p>
+  <p id="install-hint" class="hidden" data-en="Install this game: use &quot;Add to home screen&quot; / &quot;Install app&quot; in the browser menu.">Instala este juego: usa "Agregar a pantalla de inicio" / "Instalar app" en el menú del navegador.</p>
 
+  <script>
+    // ?lang=en (lo usa la portada en ingles): cambia los textos fijos de la interfaz.
+    if (new URLSearchParams(location.search).get("lang") === "en") {
+      document.documentElement.lang = "en";
+      document.querySelectorAll("[data-en]").forEach(function (e) { e.textContent = e.dataset.en; });
+      document.querySelectorAll("[data-en-aria]").forEach(function (e) { e.setAttribute("aria-label", e.dataset.enAria); });
+    }
+  </script>
   <!-- Phaser 3 vía CDN — única dependencia externa de red permitida en este proyecto -->
   <script src="https://cdn.jsdelivr.net/npm/phaser@3.70.0/dist/phaser.min.js"></script>
   <script src="js/board-logic.js"></script>

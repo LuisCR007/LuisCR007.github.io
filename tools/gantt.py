@@ -5,8 +5,15 @@ FASES = {"Descubrimiento": "#3b7dd8", "Construcción": "#0b7a75", "Pruebas": "#d
          "Producción": "#7d5bbe", "Operación": "#c0392b"}
 
 
-def gantt(semanas: int, tareas: list[tuple[str, str, float, float]], hitos: list[tuple[str, float]], aria: str) -> str:
-    """tareas: (nombre, fase, semana_inicio desde 0, duracion en semanas); hitos: (nombre, semana)."""
+EN = {"Descubrimiento": "Discovery", "Construcción": "Build", "Pruebas": "Testing", "Producción": "Production",
+      "Operación": "Operations", "Hito": "Milestone", "S": "W"}
+
+
+def gantt(semanas: int, tareas: list[tuple[str, str, float, float]], hitos: list[tuple[str, float]], aria: str,
+          lang: str = "es") -> str:
+    """tareas: (nombre, fase, semana_inicio desde 0, duracion en semanas); hitos: (nombre, semana). Las fases se escriben
+    siempre en espanol (son la clave del color); lang="en" solo traduce la leyenda."""
+    t = (lambda x: EN.get(x, x)) if lang == "en" else (lambda x: x)
     izq, ancho, fila, cab = 250, 1240, 30, 70
     col = (ancho - izq - 20) / semanas
     alto = cab + fila * len(tareas) + 50
@@ -16,7 +23,7 @@ def gantt(semanas: int, tareas: list[tuple[str, str, float, float]], hitos: list
         x = izq + s * col
         o.append(f'<rect x="{x:.1f}" y="{cab - 22}" width="{col:.1f}" height="{alto - cab - 28}" fill="currentColor" '
                  f'fill-opacity="{.04 if s % 2 else .0}"/><text x="{x + col / 2:.1f}" y="{cab - 8}" text-anchor="middle" '
-                 f'font-size="11" opacity=".7">S{s + 1}</text>')
+                 f'font-size="11" opacity=".7">{t("S")}{s + 1}</text>')
     for nombre, semana in hitos:   # hitos arriba, con linea punteada hacia abajo
         x = izq + semana * col
         o.append(f'<path d="M{x:.1f} {cab - 50}l7 7l-7 7l-7 -7z" fill="#d97706"/>'
@@ -30,7 +37,7 @@ def gantt(semanas: int, tareas: list[tuple[str, str, float, float]], hitos: list
     x = izq
     for fase, color in FASES.items():   # leyenda
         o.append(f'<rect x="{x}" y="{alto - 22}" width="12" height="12" rx="3" fill="{color}"/>'
-                 f'<text x="{x + 18}" y="{alto - 12}" font-size="11">{e(fase)}</text>')
-        x += 30 + 7 * len(fase)
-    o.append(f'<path d="M{x + 6} {alto - 22}l6 6l-6 6l-6 -6z" fill="#d97706"/><text x="{x + 18}" y="{alto - 12}" font-size="11">Hito</text>')
+                 f'<text x="{x + 18}" y="{alto - 12}" font-size="11">{e(t(fase))}</text>')
+        x += 30 + 7 * len(t(fase))
+    o.append(f'<path d="M{x + 6} {alto - 22}l6 6l-6 6l-6 -6z" fill="#d97706"/><text x="{x + 18}" y="{alto - 12}" font-size="11">{t("Hito")}</text>')
     return "".join(o) + "</g></svg>"

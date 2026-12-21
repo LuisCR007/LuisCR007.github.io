@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luis Carrión Robles · Data and AI</title>
+<meta name="description" content="Portfolio of Luis Carrión Robles: data engineering, AI agents and MLOps. Personal projects with synthetic data and automated tests.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+<style>.demo{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:24px}.demo iframe{width:100%;aspect-ratio:9/14;max-height:560px;border:1px solid var(--line);border-radius:10px;background:#1b1f3b}@media (max-width:760px){.demo{grid-template-columns:1fr}}</style>
+<link rel="alternate" hreflang="es" href="../">
+<script src="../assets/site.js"></script>
+</head>
+<body>
+<header class="hero">
+  <div class="toolbar" role="group" aria-label="Theme"><a href="../" hreflang="es" lang="es" title="Español">ES</a><button type="button" data-tema="light">Light</button><button type="button" data-tema="dark">Dark</button><button type="button" data-tema="sistema">System</button></div>
+  <div class="wrap">
+    <p class="kicker">Data engineering · <b>AI agents</b> · MLOps · Technical leadership</p>
+    <h1>Luis Carrión Robles</h1>
+    <p class="lead">I help AI move from demo to production. I design data platforms and agent systems that a risk committee can approve: with identity, least privilege, human approval, measured metrics and cost under control. Each project in this portfolio tells its full story, from the problem to the lessons learned.</p>
+    <div class="links">
+      <a class="btn primary" href="#demo">Try the demo</a>
+      <a class="btn" href="#proyectos">See projects</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section id="demo">
+    <div class="wrap">
+      <h2>Live demo: Block Merge</h2>
+      <p class="sub">A block puzzle game built as a PWA. It runs for free on GitHub Pages, with no server or accounts: play it right here.</p>
+      <div class="demo">
+        <iframe src="../juego/index.html?lang=en" title="Block Merge, block puzzle game" loading="lazy"></iframe>
+        <div>
+          <p>Drag the pieces onto the 8×8 board; every full row or column clears and scores points. The game ends when no piece fits.</p>
+          <p class="proof">13 tests of the board logic (node --test)</p>
+          <div class="tags"><span>JavaScript</span><span>Phaser 3</span><span>PWA</span><span>Service Worker</span><span>node:test</span></div>
+          <p><a href="../juego/?lang=en">Open full screen</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="proyectos">
+    <div class="wrap">
+      <h2>Six business cases, six industries</h2>
+      <p class="sub">Each case starts with a business problem with a number and ends in production: processes by role, data model with keys, cascading CI/CD with rollback, plan and lessons. A different set of languages in each; always synthetic data.</p>
+      <div class="grid">
+        <article class="card">
+          <span class="repo">01 · HR and legal · FDE / Lead AI</span>
+          <h3><a href="proyectos/agentes/">Back office with governed agents</a></h3>
+          <p><b>Problem:</b> HR and regulatory questions take days, and nobody approves a chatbot without risk control.</p>
+          <p class="proof">261 tests · recall@3 0.95 · human approval</p>
+          <div class="tags"><span>Python</span><span>FastAPI</span><span>LangGraph</span><span>MCP</span><span>A2A</span><span>React + Vite</span></div>
+        </article>
+        <article class="card">
+          <span class="repo">02 · Education · Data / MLOps</span>
+          <h3><a href="proyectos/lakehouse/">Student retention</a></h3>
+          <p><b>Problem:</b> the university learns about dropout when the student is already gone; the data lives in seven sources that do not reconcile.</p>
+          <p class="proof">AUC 0.851 · ER with PK/FK · model and data rollback</p>
+          <div class="tags"><span>PySpark</span><span>Delta Lake</span><span>Databricks</span><span>MLflow</span><span>SQL</span></div>
+        </article>
+        <article class="card">
+          <span class="repo">03 · Media and entertainment · CTO</span>
+          <h3><a href="proyectos/streaming/">Real-time music trends</a></h3>
+          <p><b>Problem:</b> the most-played ranking arrives a day late and play farms inflate it.</p>
+          <p class="proof">From a play to the ranking in seconds · a bot repeating 10 times counts 1</p>
+          <div class="tags"><span>Go</span><span>Java Spring Boot</span><span>Node/TS</span><span>Kafka</span><span>Redis</span><span>Kubernetes</span></div>
+        </article>
+        <article class="card">
+          <span class="repo">04 · Health · ML / MLOps</span>
+          <h3><a href="proyectos/salud/">Hypertension screening</a></h3>
+          <p><b>Problem:</b> hypertension has no symptoms; detect the risk before the appointment, without exposing patient data.</p>
+          <p class="proof">AUC 0.881 without blood pressure · gap by sex 0.028 · FHIR API</p>
+          <div class="tags"><span>Python</span><span>scikit-learn</span><span>R</span><span>FastAPI</span><span>FHIR</span><span>Kubernetes</span></div>
+        </article>
+        <article class="card">
+          <span class="repo">05 · Retail and finance · Fullstack</span>
+          <h3><a href="proyectos/retail/">An online store that finds and books every sale</a></h3>
+          <p><b>Problem:</b> customers cannot find the product if they make a typo, and accounting keys in sales by hand at month end.</p>
+          <p class="proof">«talador» → drill · sale and journal entry in 1 transaction · 0 double charges</p>
+          <div class="tags"><span>Rust</span><span>.NET 10</span><span>Angular</span><span>PostgreSQL</span><span>BM25</span><span>Kubernetes</span></div>
+        </article>
+        <article class="card">
+          <span class="repo">06 · Road infrastructure · Computer vision</span>
+          <h3><a href="proyectos/vision/">Road inspection with drones and AI</a></h3>
+          <p><b>Problem:</b> inspecting a road on foot takes weeks; by the time the report arrives, the crack is already a pothole.</p>
+          <p class="proof">97% pothole accuracy · cracks measured in meters · human approval of urgent work</p>
+          <div class="tags"><span>PyTorch</span><span>TensorFlow</span><span>YOLO</span><span>OpenCV</span><span>C++</span><span>RAG</span><span>MCP</span></div>
+        </article>
+      </div>
+      <div class="card" style="margin-top:16px">
+        <span class="repo">Cross-cutting · Software development</span>
+        <h3><a href="fabrica/">Software factory with agents</a></h3>
+        <p>The assembly line shared by all six cases: an agent fleet, a quality gate on every PR, a dev → test → prod cascade with automatic rollback (in test too) and the tech stack lead involved in every project.</p>
+        <p class="proof">9/9 workflows · verified rollback · AZ-2008 complete</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <p class="note">Rules I follow in every project: synthetic or public data, secrets out of the code, tests before calling anything done, and a clear line between what was executed and what was only designed.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">Portfolio of Luis Carrión Robles · Published on GitHub Pages · Code available on request during hiring processes</div>
+</footer>
+</body>
+</html>

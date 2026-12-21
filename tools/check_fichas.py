@@ -18,7 +18,7 @@ for html in sorted(RAIZ.glob("**/*.html")):
     rel = html.relative_to(RAIZ).as_posix()
     for m in PROHIBIDO.finditer(texto):
         errores.append(f"{rel}: texto privado o prohibido '{m.group(0)}'")
-    if rel.startswith("proyectos/") and 'http-equiv="refresh"' not in texto:
+    if rel.removeprefix("en/").startswith("proyectos/") and 'http-equiv="refresh"' not in texto:
         ids = re.findall(r'<section id="([^"]+)"', texto)
         faltan = [s for s in SECCIONES if s not in ids]
         if faltan:

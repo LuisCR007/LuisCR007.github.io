@@ -95,7 +95,7 @@ FICHA = {
     "produccion": {
         "etapas": [("PR", "", "Pruebas", ["Unitarias"]), ("PR", "", "Seguridad", ["bandit, pip-audit", "Trivy"]),
                    ("dev", "dev", "Humo", ["Versión servida"]), ("test", "test", "Funcional y carga", ["IGV 18 %", "200 pedidos"]),
-                   ("prod", "prod", "Canary", ["Mismas pruebas"])],
+                   ("prod", "prod", "Gradual", ["Pod a pod, mismas pruebas"])],
         "rollback": "si un ambiente falla, Kubernetes vuelve a la versión anterior, se prueba que responde y la cascada se detiene. Si falla en main, se abre una rama de reversión y un issue.",
         "log_intro": "Corrida real del 20 de diciembre de 2026: una mala configuración inyectada solo en test.",
         "log": "[dev]  version previa: estable -> candidata: 5493ecb\n[dev]  OK: 5493ecb en servicio\n[test] version previa: estable -> candidata: 5493ecb\n[test] la version 5493ecb fallo; rollback automatico a estable\n[test] rollback verificado: responde estable\n\nEstado final: dev -> 5493ecb · test -> estable · prod -> nunca recibió el cambio",

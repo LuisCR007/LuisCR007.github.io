@@ -1,5 +1,7 @@
 """Genera la pagina de un proyecto desde su ficha (tools/fichas/<slug>.py) con la estructura del skill
 portfolio-case-standard: del problema de negocio a los resultados, y la tecnologia al final.
+Si existe tools/fichas_en/<slug>.py genera tambien la version en ingles en en/<ruta>/ (mismas secciones, mismos diagramas
+traducidos con tools/i18n_diagramas.py).
 Uso: python tools/ficha.py <slug> [<slug> ...]
 """
 from __future__ import annotations
@@ -16,18 +18,45 @@ RAIZ = HERE.parent
 sys.path.insert(0, str(HERE))
 from arq import arquitectura  # noqa: E402
 from gantt import gantt  # noqa: E402
+from i18n_diagramas import traducir  # noqa: E402
 
 SECCIONES = [("resumen", "Resumen"), ("problema", "Problema"), ("negocio", "Negocio"), ("solucion", "Solución"),
              ("arquitectura", "Arquitectura"), ("datos", "Datos"), ("plan", "Plan"), ("desarrollo", "Desarrollo"),
              ("pruebas", "Pruebas"), ("produccion", "Producción"), ("resultados", "Resultados"), ("riesgos", "Riesgos"),
              ("recomendaciones", "Recomendaciones"), ("conclusiones", "Conclusiones"), ("stack", "Stack")]
+SECCIONES_EN = ["Summary", "Problem", "Business", "Solution", "Architecture", "Data", "Plan", "Build", "Testing", "Production",
+                "Results", "Risks", "Recommendations", "Conclusions", "Stack"]
+# Textos fijos de la plantilla. La ficha trae el contenido; esto es solo el "marco" de la pagina.
+UI = {
+    "es": {"opcion": "Opción", "favor": "A favor", "contra": "En contra", "decision": "Decisión", "elegida": "Elegida",
+           "descartada": "Descartada", "pieza": "Pieza", "para_que": "Para qué sirve", "tec": "Tecnología",
+           "ceremonias": "Ceremonias Scrum", "ceremonia": "Ceremonia", "cuando": "Cuándo", "backlog": "Por hacer",
+           "curso": "En curso", "hecho": "Hecho", "etapa": "Etapa", "entregable": "Entregable", "decision_clave": "Decisión clave",
+           "prueba": "Prueba", "evita": "Qué evita", "herramienta": "Herramienta",
+           "rollback": "Rollback automático, también en test:", "kpis": "KPIs: antes y después", "indicador": "Indicador",
+           "antes": "Antes", "despues": "Después", "objetivo": "Objetivo", "kr": "Resultado clave", "hoy": "Hoy",
+           "estado": "Estado", "cumplido": "Cumplido", "en_curso": "En curso", "paso": "Paso", "tema": "Tema",
+           "claro": "Claro", "oscuro": "Oscuro", "sistema": "Sistema", "volver_corto": "← Portafolio",
+           "volver": "← Volver al portafolio", "secciones": "Secciones", "otro_idioma": "EN", "otro_nombre": "English"},
+    "en": {"opcion": "Option", "favor": "Pros", "contra": "Cons", "decision": "Decision", "elegida": "Chosen",
+           "descartada": "Discarded", "pieza": "Component", "para_que": "What it is for", "tec": "Technology",
+           "ceremonias": "Scrum ceremonies", "ceremonia": "Ceremony", "cuando": "When", "backlog": "To do",
+           "curso": "In progress", "hecho": "Done", "etapa": "Stage", "entregable": "Deliverable", "decision_clave": "Key decision",
+           "prueba": "Test", "evita": "What it prevents", "herramienta": "Tool",
+           "rollback": "Automatic rollback, in test too:", "kpis": "KPIs: before and after", "indicador": "Indicator",
+           "antes": "Before", "despues": "After", "objetivo": "Objective", "kr": "Key result", "hoy": "Today",
+           "estado": "Status", "cumplido": "Met", "en_curso": "In progress", "paso": "Step", "tema": "Theme",
+           "claro": "Light", "oscuro": "Dark", "sistema": "System", "volver_corto": "← Portfolio",
+           "volver": "← Back to portfolio", "secciones": "Sections", "otro_idioma": "ES", "otro_nombre": "Español"},
+}
 
 
-def svg_de(script: str) -> str:
+def svg_de(script: str, lang: str = "es") -> str:
     with tempfile.TemporaryDirectory() as d:
         salida = Path(d) / "x.svg"
         subprocess.run([sys.executable, str(HERE / f"{script}.py"), str(salida)], check=True, capture_output=True)
-        return salida.read_text(encoding="utf-8")
+        svg = salida.read_text(encoding="utf-8")
+    return traducir(svg) if lang == "en" else svg
 
 
 def tabla(cabecera: list[str], filas: list[list[str]], clases: list[str] | None = None) -> str:
@@ -40,47 +69,51 @@ def seccion(id_: str, titulo: str, sub: str, cuerpo: str) -> str:
     return f'<section id="{id_}"><div class="wrap"><h2>{e(titulo)}</h2>{f"<p class=sub>{sub}</p>" if sub else ""}{cuerpo}</div></section>\n'
 
 
-def render(f: dict) -> str:
+def render(f: dict, lang: str = "es") -> str:
+    u = UI[lang]
     base = "../" * len(f["ruta"].strip("/").split("/"))   # ruta relativa a la raiz del sitio
+    # enlace a la misma pagina en el otro idioma: proyectos/x <-> en/proyectos/x
+    otro = base + (f["ruta"].removeprefix("en/") if lang == "en" else "en/" + f["ruta"]) + "/"
     r = f["resumen"]
     resumen = '<div class="resumen">' + "".join(
         f'<div class="card r-{k}"><span class="chip">{t}</span><strong>{r[k][0]}</strong><p>{r[k][1]}</p></div>'
-        for k, t in (("problema", "Problema"), ("solucion", "Solución"), ("resultado", "Resultado"))) + "</div>"
+        for k, t in zip(("problema", "solucion", "resultado"), (SECCIONES_EN[1], SECCIONES_EN[3], "Result") if lang == "en"
+                       else ("Problema", "Solución", "Resultado"))) + "</div>"
     problema = "<ul class=puntos>" + "".join(f"<li>{x}</li>" for x in f["problema"]) + "</ul>"
-    negocio = f'<figure>{svg_de(f["negocio"]["script"])}<figcaption>{f["negocio"]["pie"]}</figcaption></figure>'
+    negocio = f'<figure>{svg_de(f["negocio"]["script"], lang)}<figcaption>{f["negocio"]["pie"]}</figcaption></figure>'
     sol = f["solucion"]
-    solucion = tabla(["Opción", "A favor", "En contra", "Decisión"],
-                     [[o, a, c, "<b>Elegida</b>" if el else "Descartada"] for o, a, c, el in sol["opciones"]],
+    solucion = tabla([u["opcion"], u["favor"], u["contra"], u["decision"]],
+                     [[o, a, c, f"<b>{u['elegida']}</b>" if el else u["descartada"]] for o, a, c, el in sol["opciones"]],
                      ["elegida" if el else "" for *_, el in sol["opciones"]])
     a = f["arquitectura"]
     arq = (f'<figure>{arquitectura(a["capas"], a["flechas"], a["aria"])}<figcaption>{a["pie"]}</figcaption></figure>'
-           + tabla(["Pieza", "Para qué sirve", "Tecnología"], [list(p) for p in a["piezas"]]))
-    datos = f'<figure>{svg_de(f["datos"]["script"])}<figcaption>{f["datos"]["pie"]}</figcaption></figure>'
+           + tabla([u["pieza"], u["para_que"], u["tec"]], [list(p) for p in a["piezas"]]))
+    datos = f'<figure>{svg_de(f["datos"]["script"], lang)}<figcaption>{f["datos"]["pie"]}</figcaption></figure>'
     p = f["plan"]
     kb = p["kanban"]
-    plan = (f'<figure>{gantt(p["semanas"], p["tareas"], p["hitos"], p["aria"])}<figcaption>{p["pie"]}</figcaption></figure>'
-            + "<h3 class=h3s>Ceremonias Scrum</h3>"
-            + tabla(["Ceremonia", "Cuándo", "Para qué sirve"], [list(c) for c in p["ceremonias"]])
+    plan = (f'<figure>{gantt(p["semanas"], p["tareas"], p["hitos"], p["aria"], lang)}<figcaption>{p["pie"]}</figcaption></figure>'
+            + f"<h3 class=h3s>{u['ceremonias']}</h3>"
+            + tabla([u["ceremonia"], u["cuando"], u["para_que"]], [list(c) for c in p["ceremonias"]])
             + '<h3 class=h3s>Kanban</h3><div class="kanban">'
             + "".join(f'<div class="col"><h3>{t} · {len(kb[k])}</h3>' + "".join(f'<div class="ticket"><b>{x}</b>{y}</div>' for x, y in kb[k]) + "</div>"
-                      for k, t in (("backlog", "Por hacer"), ("curso", "En curso"), ("hecho", "Hecho")))
+                      for k, t in ((k, u[k]) for k in ("backlog", "curso", "hecho")))
             + "</div>" + (f'<p class="note">{p["nota"]}</p>' if p.get("nota") else ""))
-    desarrollo = tabla(["Etapa", "Entregable", "Decisión clave"], [list(d) for d in f["desarrollo"]])
-    pruebas = tabla(["Prueba", "Qué evita", "Herramienta"], [list(x) for x in f["pruebas"]])
+    desarrollo = tabla([u["etapa"], u["entregable"], u["decision_clave"]], [list(d) for d in f["desarrollo"]])
+    pruebas = tabla([u["prueba"], u["evita"], u["herramienta"]], [list(x) for x in f["pruebas"]])
     pr = f["produccion"]
     produccion = ('<div class="cascada">' + "".join(f'<div class="etapa {c}"><span class="env">{env}</span><h4>{t}</h4><ul>'
                                                      + "".join(f"<li>{i}</li>" for i in items) + "</ul></div>" for env, c, t, items in pr["etapas"])
-                  + f'</div><div class="rollback"><strong>Rollback automático, también en test:</strong> {pr["rollback"]}</div>'
+                  + f'</div><div class="rollback"><strong>{u["rollback"]}</strong> {pr["rollback"]}</div>'
                   + (f'<p class="note">{pr["log_intro"]}</p><pre class="log">{e(pr["log"])}</pre>' if pr.get("log") else ""))
     res = f["resultados"]
-    resultados = ("<h3 class=h3s>KPIs: antes y después</h3>" + tabla(["Indicador", "Antes", "Después"], [list(k) for k in res["kpis"]])
-                  + "<h3 class=h3s>OKRs</h3>" + tabla(["Objetivo", "Resultado clave", "Hoy", "Estado"],
-                                                      [[o, kr, hoy, '<span class="ok">Cumplido</span>' if ok else '<span class="warn">En curso</span>']
+    resultados = (f"<h3 class=h3s>{u['kpis']}</h3>" + tabla([u["indicador"], u["antes"], u["despues"]], [list(k) for k in res["kpis"]])
+                  + "<h3 class=h3s>OKRs</h3>" + tabla([u["objetivo"], u["kr"], u["hoy"], u["estado"]],
+                                                      [[o, kr, hoy, f'<span class="ok">{u["cumplido"]}</span>' if ok else f'<span class="warn">{u["en_curso"]}</span>']
                                                        for o, kr, hoy, ok in res["okrs"]])
                   + (f'<p class="note">{res["nota"]}</p>' if res.get("nota") else ""))
     riesgos = '<div class="qa">' + "".join(f"<details{' open' if i == 0 else ''}><summary>{q}</summary><p>{a_}</p></details>"
                                            for i, (q, a_) in enumerate(f["riesgos"])) + "</div>"
-    reco = '<div class="grid">' + "".join(f'<div class="card"><span class="mono">Paso {i + 1}</span><h3>{t}</h3><p>{x}</p></div>'
+    reco = '<div class="grid">' + "".join(f'<div class="card"><span class="mono">{u["paso"]} {i + 1}</span><h3>{t}</h3><p>{x}</p></div>'
                                           for i, (t, x) in enumerate(f["recomendaciones"])) + "</div>"
     concl = '<div class="grid">' + "".join(f'<div class="card"><h3>{t}</h3><p>{x}</p></div>' for t, x in f["conclusiones"]) + "</div>"
     stack = "".join(f'<h3 class=h3s>{capa}</h3><div class="tags">' + "".join(f"<span>{e(t)}</span>" for t in tags) + "</div>"
@@ -90,15 +123,17 @@ def render(f: dict) -> str:
                "datos": datos, "plan": plan, "desarrollo": desarrollo, "pruebas": pruebas, "produccion": produccion,
                "resultados": resultados, "riesgos": riesgos, "recomendaciones": reco, "conclusiones": concl, "stack": stack}
     titulos = f.get("titulos", {})
-    main = "".join(seccion(i, titulos.get(i, t), s.get(i, ""), cuerpos[i]) for i, t in SECCIONES)
-    nav = "".join(f'<a href="#{i}">{t}</a>' for i, t in SECCIONES)
+    nombres = [(i, en if lang == "en" else t) for (i, t), en in zip(SECCIONES, SECCIONES_EN)]
+    main = "".join(seccion(i, titulos.get(i, t), s.get(i, ""), cuerpos[i]) for i, t in nombres)
+    nav = "".join(f'<a href="#{i}">{t}</a>' for i, t in nombres)
     tags = "".join(f"<span>{e(t)}</span>" for t in f["tags"])
     return f"""<!doctype html>
-<html lang="es">
+<html lang="{lang}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(f["titulo"])} · Luis Carrión</title>
+<link rel="alternate" hreflang="{"es" if lang == "en" else "en"}" href="{otro}">
 <meta name="description" content="{e(f["descripcion"])}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -108,18 +143,18 @@ def render(f: dict) -> str:
 </head>
 <body>
 <header class="hero">
-  <div class="toolbar" role="group" aria-label="Tema"><button type="button" data-tema="light">Claro</button><button type="button" data-tema="dark">Oscuro</button><button type="button" data-tema="sistema">Sistema</button></div>
+  <div class="toolbar" role="group" aria-label="{u["tema"]}"><a href="{otro}" hreflang="{"es" if lang == "en" else "en"}" lang="{"es" if lang == "en" else "en"}" title="{u["otro_nombre"]}">{u["otro_idioma"]}</a><button type="button" data-tema="light">{u["claro"]}</button><button type="button" data-tema="dark">{u["oscuro"]}</button><button type="button" data-tema="sistema">{u["sistema"]}</button></div>
   <div class="wrap">
-    <p class="kicker"><a href="{base}">← Portafolio</a> · <b>{e(f["kicker"])}</b></p>
+    <p class="kicker"><a href="{base}{"en/" if lang == "en" else ""}">{u["volver_corto"]}</a> · <b>{e(f["kicker"])}</b></p>
     <h1>{e(f["titulo"])}</h1>
     <p class="lead">{f["lead"]}</p>
     <div class="tags">{tags}</div>
   </div>
 </header>
-<div class="toc-bar"><div class="wrap"><nav class="toc" aria-label="Secciones">{nav}</nav></div></div>
+<div class="toc-bar"><div class="wrap"><nav class="toc" aria-label="{u["secciones"]}">{nav}</nav></div></div>
 <main>
 {main}</main>
-<footer><div class="wrap"><a href="{base}">← Volver al portafolio</a> · {f["pie"]}</div></footer>
+<footer><div class="wrap"><a href="{base}{"en/" if lang == "en" else ""}">{u["volver"]}</a> · {f["pie"]}</div></footer>
 </body>
 </html>
 """
@@ -127,8 +162,12 @@ def render(f: dict) -> str:
 
 if __name__ == "__main__":
     for slug in sys.argv[1:]:
-        ficha = importlib.import_module(f"fichas.{slug}").FICHA
-        destino = RAIZ / ficha["ruta"] / "index.html"
-        destino.parent.mkdir(parents=True, exist_ok=True)
-        destino.write_text(render(ficha), encoding="utf-8", newline="\n")
-        print(f"{slug} -> {destino.relative_to(RAIZ).as_posix()}")
+        versiones = [("es", importlib.import_module(f"fichas.{slug}").FICHA)]
+        if (HERE / "fichas_en" / f"{slug}.py").exists():
+            en = importlib.import_module(f"fichas_en.{slug}").FICHA
+            versiones.append(("en", {**en, "ruta": "en/" + versiones[0][1]["ruta"]}))
+        for lang, ficha in versiones:
+            destino = RAIZ / ficha["ruta"] / "index.html"
+            destino.parent.mkdir(parents=True, exist_ok=True)
+            destino.write_text(render(ficha, lang), encoding="utf-8", newline="\n")
+            print(f"{slug} ({lang}) -> {destino.relative_to(RAIZ).as_posix()}")
