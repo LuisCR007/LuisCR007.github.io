@@ -74,7 +74,7 @@ FICHA = {
                        ("Risk committee", "Monthly, 1 h", "Review metrics and incidents, and approve or roll back agents.")],
         "kanban": {"backlog": [("Mobile approvals inbox", "Approve or reject from a phone.")],
                    "curso": [("Cost view per agent", "Spend and response time on screen.")],
-                   "hecho": [("261 tests", "Green."), ("Gateway with identity", "Least privilege."), ("6 RAGs compared", "Graph the best."),
+                   "hecho": [("309 tests", "Green."), ("Gateway with identity", "Least privilege."), ("6 RAGs compared", "Graph the best."),
                              ("Personal data hidden", "In answers, errors and audit log."), ("Approvals that are never lost", "They survive a restart."),
                              ("Credential vault", "No keys in the code."), ("Approval from Teams or Outlook", "Power Automate flow designed.")]},
         "nota": "What is left is screen work only (frontend): the business rules are already on the server and tested.",
@@ -88,7 +88,7 @@ FICHA = {
         ("Sprint 5", "Telemetry, unprivileged container and validated infrastructure.", "Audit without storing what the person writes."),
     ],
     "pruebas": [
-        ("Unit, property and end-to-end tests", "Errors in policies, agents and tools", "pytest (261)"),
+        ("Unit, property and end-to-end tests", "Errors in policies, agents and tools", "pytest (309)"),
         ("Answer quality", "Answers without the right source", "Custom evaluation questions"),
         ("Injection attacks", "A document giving orders to the agent", "garak, PyRIT (3,473 attacks)"),
         ("Identity", "Clients without PKCE protection", "Keycloak + tests"),

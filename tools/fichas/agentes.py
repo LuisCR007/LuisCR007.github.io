@@ -75,7 +75,7 @@ FICHA = {
                        ("Comité de riesgo", "Mensual, 1 h", "Revisar métricas, incidentes y aprobar o revertir agentes.")],
         "kanban": {"backlog": [("Bandeja de aprobaciones móvil", "Aprobar o rechazar desde el celular.")],
                    "curso": [("Vista del costo por agente", "Gasto y tiempo de respuesta en pantalla.")],
-                   "hecho": [("261 pruebas", "En verde."), ("Gateway con identidad", "Mínimo privilegio."), ("6 RAG comparados", "Grafo el mejor."),
+                   "hecho": [("309 pruebas", "En verde."), ("Gateway con identidad", "Mínimo privilegio."), ("6 RAG comparados", "Grafo el mejor."),
                              ("Datos personales ocultos", "En respuestas, errores y auditoría."), ("Aprobaciones que no se pierden", "Sobreviven a un reinicio."),
                              ("Bóveda de credenciales", "Ninguna clave en el código."), ("Aprobación por Teams u Outlook", "Flujo de Power Automate diseñado.")]},
         "nota": "Lo que queda por hacer es solo de pantalla (frontend): las reglas de negocio ya están en el servidor y probadas.",
@@ -89,7 +89,7 @@ FICHA = {
         ("Sprint 5", "Telemetría, contenedor sin privilegios e infraestructura validada.", "Auditar sin guardar lo que escribe la persona."),
     ],
     "pruebas": [
-        ("Unitarias, propiedades y de punta a punta", "Errores en políticas, agentes y herramientas", "pytest (261)"),
+        ("Unitarias, propiedades y de punta a punta", "Errores en políticas, agentes y herramientas", "pytest (309)"),
         ("Calidad de respuestas", "Respuestas sin la fuente correcta", "Preguntas de evaluación propias"),
         ("Ataques de inyección", "Que un documento le dé órdenes al agente", "garak, PyRIT (3 473 ataques)"),
         ("Identidad", "Clientes sin protección PKCE", "Keycloak + pruebas"),
