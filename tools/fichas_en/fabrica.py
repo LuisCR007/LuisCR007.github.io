@@ -72,9 +72,12 @@ FICHA = {
                        ("Daily", "Daily, 15 min", "Unblock red pipelines before they block the agents."),
                        ("Review", "End of week, 30 min", "Show an injected failure and how it recovered on its own."),
                        ("Retrospective", "End of week, 30 min", "Which control is excessive or missing.")],
-        "kanban": {"backlog": [("Merge queue", "Merge in order without breaking main."), ("DORA metrics", "Delivery and failure dashboard.")],
-                   "curso": [("Feature flags", "Retire what nobody uses.")],
-                   "hecho": [("9 green pipelines", "7 levels."), ("Rollback per environment", "Tested in test."), ("2 regions with chaos", "Failover tested.")]},
+        "kanban": {"backlog": [("DORA trend chart", "The 4 metrics month by month on screen.")],
+                   "curso": [("Status view per project", "One traffic light per repository.")],
+                   "hecho": [("Pipelines in 7 levels", "Green."), ("Rollback per environment", "Tested in test."), ("2 regions with chaos", "Failover tested."),
+                             ("Weekly DORA report", "4 metrics computed from history."), ("Feature flags", "Gradual rollout and emergency switch."),
+                             ("This site tests itself", "Playwright checks links, languages and accessibility.")]},
+        "nota": "What is left is screen work only (frontend): the controls are already in the pipelines and tested.",
     },
     "desarrollo": [
         ("Week 1", "Pipelines with read-only permissions and actions pinned to exact versions.", "Security from day one, not at the end."),
@@ -108,12 +111,13 @@ FICHA = {
         "okrs": [("O1. More changes without more incidents", "No PR without independent review", "100%", True),
                  ("O1. More changes without more incidents", "Rollback proven in every environment", "dev, test and prod", True),
                  ("O2. Security and cost under control", "0 stored keys", "0", True),
-                 ("O2. Security and cost under control", "DORA metrics published", "In progress", False)],
+                 ("O2. Security and cost under control", "DORA metrics computed every week", "4 of 4", True)],
     },
     "riesgos": [
         ("What if a third-party action's tag changes?", "Actions are pinned to their exact version (SHA). Once an invented SHA was written and the pipeline caught it instantly; it was fixed with the real one."),
         ("What if the pipeline YAML has an error?", "It happened: a ':' broke the file and the pipeline failed in 0 seconds. It was fixed and became a playbook rule."),
         ("What if an agent proposes something insecure?", "Independent reviewers block it (STRUCTURAL_GATE: BLOCK) and the agent has to fix it."),
+        ("What if a broken setting takes the service down?", "A cross-review found it before release: a mistyped switch (feature flag) left the health check without an answer. Now, when in doubt, the switch stays off and the service keeps running."),
         ("What if spending spikes?", "Budget with alerts at 50% and 100%, and every resource deleted at the end of each lab."),
     ],
     "recomendaciones": [
@@ -128,7 +132,9 @@ FICHA = {
     ],
     "stack": {
         "Agents and quality": ["Claude Code", "Codex", "Antigravity", "pstack", "ponytail", "thermos", "leo-staff"],
+        "Delivery and measurement": ["DORA metrics", "Feature flags", "Merge queue", "Playwright", "pytest"],
         "CI/CD and security": ["GitHub Actions", "bandit", "pip-audit", "gitleaks", "Trivy", "kind", "Kubernetes"],
         "Cloud": ["Azure", "Bicep", "App Service", "Traffic Manager", "Chaos Studio", "AWS", "Terraform", "OIDC", "FinOps"],
+        "Reference frameworks": ["ITIL 4", "DORA", "PMBOK 7", "ISO/IEC 27001", "ISO/IEC 25010"],
     },
 }

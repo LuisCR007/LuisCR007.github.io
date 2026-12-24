@@ -48,7 +48,7 @@
     <div class="wrap">
       <h2>Seis casos de negocio, seis sectores</h2>
       <p class="sub">Cada caso empieza por un problema de negocio con número y termina en producción: procesos por rol, modelo de datos con llaves, CI/CD en cascada con rollback, plan y aprendizajes. Lenguajes distintos en cada uno; datos sintéticos siempre.</p>
-      <div class="grid">
+      <div class="grid tres">
         <article class="card">
           <span class="repo">01 · RRHH y legal · FDE / Lead AI</span>
           <h3><a href="proyectos/agentes/">Back office con agentes gobernados</a></h3>
@@ -98,6 +98,41 @@
         <p>La línea de montaje común a los seis casos: flota de agentes, compuerta de calidad en cada PR, cascada dev → test → prod con rollback automático (también en test) y el tech stack lead que interviene en cada proyecto.</p>
         <p class="proof">9/9 workflows · rollback verificado · AZ-2008 completo</p>
       </div>
+    </div>
+  </section>
+
+  <section id="como-trabajo">
+    <div class="wrap">
+      <h2>Cómo trabajo como Forward Deployed Engineer</h2>
+      <p class="sub">Un FDE se sienta con quien tiene el problema y no se va hasta que la solución funciona en producción. Estos son mis seis pasos, con un caso que muestra cada uno.</p>
+      <div class="grid tres">
+        <article class="card"><h3>1 · Entender</h3><p>Parto del dolor con un número: quién lo sufre y cuánto le cuesta.</p><p class="proof"><a href="proyectos/salud/#problema">En una campaña hay más vecinos que tensiómetros</a></p></article>
+        <article class="card"><h3>2 · Medir antes</h3><p>Primero una versión sencilla, sin IA. Si la IA no la supera con claridad, no va.</p><p class="proof"><a href="proyectos/vision/#resultados">De 51 % a 86 % en fisuras marcadas</a></p></article>
+        <article class="card"><h3>3 · Construir lo mínimo</h3><p>La pieza más pequeña que ya resuelve algo completo.</p><p class="proof"><a href="proyectos/retail/#solucion">Venta y contabilidad en una sola operación</a></p></article>
+        <article class="card"><h3>4 · Poner compuertas</h3><p>La entrega se detiene sola si baja la calidad, la seguridad o el trato justo.</p><p class="proof"><a href="proyectos/salud/#pruebas">Un modelo que fallaba con los jóvenes no salió</a></p></article>
+        <article class="card"><h3>5 · Desplegar con vuelta atrás</h3><p>Tres ambientes y regreso automático, probado con fallas reales.</p><p class="proof"><a href="proyectos/streaming/#produccion">La versión rota nunca llegó a producción</a></p></article>
+        <article class="card"><h3>6 · Entregar el control</h3><p>Indicadores, documentación y una persona que firma lo importante.</p><p class="proof"><a href="proyectos/agentes/#riesgos">Cero acciones con impacto sin aprobación</a></p></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="tecnologias">
+    <div class="wrap">
+      <h2>Tecnologías, y qué tan lejos llegó cada una</h2>
+      <p class="sub">Separo lo que ya corrió de verdad de lo que está escrito y probado, pero sin desplegar para no generar gasto.</p>
+      <div class="table-wrap"><table><thead><tr><th>Tecnología</th><th>Dónde se ve</th><th>Estado</th></tr></thead><tbody>
+          <tr><td>Databricks, PySpark, Delta Lake, dbt</td><td><a href="proyectos/lakehouse/">Retención estudiantil</a></td><td><span class="ok">Ejecutado</span></td></tr>
+          <tr><td>Azure (AI Foundry, App Service, Chaos Studio)</td><td><a href="fabrica/">Fábrica y agentes</a></td><td><span class="ok">Ejecutado</span></td></tr>
+          <tr><td>AWS (Bedrock, IAM sin claves)</td><td><a href="proyectos/lakehouse/">Retención estudiantil y fábrica</a></td><td><span class="ok">Ejecutado</span></td></tr>
+          <tr><td>Kafka, Redis</td><td><a href="proyectos/streaming/">Tendencias de música</a></td><td><span class="ok">Ejecutado</span></td></tr>
+          <tr><td>Kubernetes, Docker, GitHub Actions</td><td><a href="fabrica/">Los seis casos</a></td><td><span class="ok">Ejecutado</span></td></tr>
+          <tr><td>Playwright, pytest, RPA con pywinauto</td><td><a href="proyectos/vision/">Inspección vial, tienda y fábrica</a></td><td><span class="ok">Ejecutado</span></td></tr>
+          <tr><td>Apache Flink, Apache Airflow</td><td><a href="proyectos/streaming/">Tendencias de música y retención estudiantil</a></td><td><span class="warn">Validado, sin desplegar</span></td></tr>
+          <tr><td>Google Cloud (Pub/Sub, BigQuery, Cloud Run), Looker Studio</td><td><a href="proyectos/streaming/">Tendencias de música</a></td><td><span class="warn">Validado, sin desplegar</span></td></tr>
+          <tr><td>Snowflake con Debezium (copia continua de cambios)</td><td><a href="proyectos/retail/">Tienda en línea</a></td><td><span class="warn">Validado, sin desplegar</span></td></tr>
+          <tr><td>Azure Container Apps, Entra ID, Key Vault</td><td><a href="proyectos/agentes/">Back office con agentes</a></td><td><span class="warn">Validado, sin desplegar</span></td></tr>
+          <tr><td>Power BI como código, n8n, Power Automate, Power Apps</td><td><a href="proyectos/retail/">Tienda, tamizaje, retención y agentes</a></td><td><span class="warn">Validado, sin desplegar</span></td></tr>
+        </tbody></table></div>
     </div>
   </section>
 

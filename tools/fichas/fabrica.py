@@ -73,9 +73,12 @@ FICHA = {
                        ("Daily", "Diario, 15 min", "Destrabar pipelines rojos antes de que bloqueen a los agentes."),
                        ("Revisión", "Fin de semana, 30 min", "Mostrar una falla inyectada y cómo se recuperó sola."),
                        ("Retrospectiva", "Fin de semana, 30 min", "Qué control sobra o falta.")],
-        "kanban": {"backlog": [("Cola de fusión", "Fusionar en orden sin romper main."), ("Métricas DORA", "Tablero de entrega y fallos.")],
-                   "curso": [("Feature flags", "Retirar lo que nadie usa.")],
-                   "hecho": [("9 pipelines en verde", "7 niveles."), ("Rollback por ambiente", "Probado en test."), ("2 regiones con caos", "Conmutación probada.")]},
+        "kanban": {"backlog": [("Gráfico de tendencias DORA", "Las 4 métricas mes a mes en pantalla.")],
+                   "curso": [("Vista del estado de cada proyecto", "Un semáforo por repositorio.")],
+                   "hecho": [("Pipelines en 7 niveles", "En verde."), ("Rollback por ambiente", "Probado en test."), ("2 regiones con caos", "Conmutación probada."),
+                             ("Informe DORA semanal", "4 métricas calculadas del historial."), ("Feature flags", "Despliegue gradual y apagado de emergencia."),
+                             ("Esta página se prueba sola", "Playwright revisa enlaces, idiomas y accesibilidad.")]},
+        "nota": "Lo que queda por hacer es solo de pantalla (frontend): los controles ya están en los pipelines y probados.",
     },
     "desarrollo": [
         ("Semana 1", "Pipelines con permisos de solo lectura y acciones fijadas por versión exacta.", "Seguridad desde el primer día, no al final."),
@@ -109,12 +112,13 @@ FICHA = {
         "okrs": [("O1. Más cambios sin más incidentes", "Ningún PR sin revisión independiente", "100 %", True),
                  ("O1. Más cambios sin más incidentes", "Rollback probado en cada ambiente", "dev, test y prod", True),
                  ("O2. Seguridad y costo bajo control", "0 claves guardadas", "0", True),
-                 ("O2. Seguridad y costo bajo control", "Métricas DORA publicadas", "En curso", False)],
+                 ("O2. Seguridad y costo bajo control", "Métricas DORA calculadas cada semana", "4 de 4", True)],
     },
     "riesgos": [
         ("¿Y si la clave de una acción de terceros cambia?", "Se fijan por su versión exacta (SHA). Una vez se escribió un SHA inventado y el pipeline lo detectó al instante; se corrigió con el real."),
         ("¿Y si el YAML del pipeline tiene un error?", "Pasó: un ':' rompía el archivo y el pipeline fallaba en 0 segundos. Se corrigió y quedó como regla en el playbook."),
         ("¿Y si un agente propone algo inseguro?", "Los revisores independientes lo bloquean (STRUCTURAL_GATE: BLOCK) y el agente debe corregir."),
+        ("¿Y si una configuración rota tumba el servicio?", "Una revisión cruzada lo encontró antes de publicar: un interruptor (feature flag) mal escrito dejaba sin respuesta al control de salud. Ahora, ante la duda, el interruptor queda apagado y el servicio sigue."),
         ("¿Y si se dispara el gasto?", "Presupuesto con alertas al 50 % y al 100 %, y todos los recursos borrados al terminar cada laboratorio."),
     ],
     "recomendaciones": [
@@ -129,7 +133,9 @@ FICHA = {
     ],
     "stack": {
         "Agentes y calidad": ["Claude Code", "Codex", "Antigravity", "pstack", "ponytail", "thermos", "leo-staff"],
+        "Entrega y medición": ["Métricas DORA", "Feature flags", "Merge queue", "Playwright", "pytest"],
         "CI/CD y seguridad": ["GitHub Actions", "bandit", "pip-audit", "gitleaks", "Trivy", "kind", "Kubernetes"],
         "Nube": ["Azure", "Bicep", "App Service", "Traffic Manager", "Chaos Studio", "AWS", "Terraform", "OIDC", "FinOps"],
+        "Marcos de referencia": ["ITIL 4", "DORA", "PMBOK 7", "ISO/IEC 27001", "ISO/IEC 25010"],
     },
 }

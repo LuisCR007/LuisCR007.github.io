@@ -48,7 +48,7 @@
     <div class="wrap">
       <h2>Six business cases, six industries</h2>
       <p class="sub">Each case starts with a business problem with a number and ends in production: processes by role, data model with keys, cascading CI/CD with rollback, plan and lessons. A different set of languages in each; always synthetic data.</p>
-      <div class="grid">
+      <div class="grid tres">
         <article class="card">
           <span class="repo">01 · HR and legal · FDE / Lead AI</span>
           <h3><a href="proyectos/agentes/">Back office with governed agents</a></h3>
@@ -98,6 +98,41 @@
         <p>The assembly line shared by all six cases: an agent fleet, a quality gate on every PR, a dev → test → prod cascade with automatic rollback (in test too) and the tech stack lead involved in every project.</p>
         <p class="proof">9/9 workflows · verified rollback · AZ-2008 complete</p>
       </div>
+    </div>
+  </section>
+
+  <section id="como-trabajo">
+    <div class="wrap">
+      <h2>How I work as a Forward Deployed Engineer</h2>
+      <p class="sub">An FDE sits with the people who have the problem and does not leave until the solution works in production. These are my six steps, each with a case that shows it.</p>
+      <div class="grid tres">
+        <article class="card"><h3>1 · Understand</h3><p>I start from the pain with a number: who suffers it and what it costs.</p><p class="proof"><a href="proyectos/salud/#problema">A campaign has more neighbors than blood-pressure monitors</a></p></article>
+        <article class="card"><h3>2 · Measure first</h3><p>A simple version comes first, without AI. If AI does not clearly beat it, it does not ship.</p><p class="proof"><a href="proyectos/vision/#resultados">From 51% to 86% of cracks marked</a></p></article>
+        <article class="card"><h3>3 · Build the minimum</h3><p>The smallest piece that already solves something end to end.</p><p class="proof"><a href="proyectos/retail/#solucion">Sale and bookkeeping in a single operation</a></p></article>
+        <article class="card"><h3>4 · Add gates</h3><p>Delivery stops by itself if quality, security or fairness drops.</p><p class="proof"><a href="proyectos/salud/#pruebas">A model that failed young people never shipped</a></p></article>
+        <article class="card"><h3>5 · Deploy with a way back</h3><p>Three environments and automatic rollback, proven with real failures.</p><p class="proof"><a href="proyectos/streaming/#produccion">The broken version never reached production</a></p></article>
+        <article class="card"><h3>6 · Hand over control</h3><p>Metrics, documentation and a person who signs what matters.</p><p class="proof"><a href="proyectos/agentes/#riesgos">Zero high-impact actions without approval</a></p></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="tecnologias">
+    <div class="wrap">
+      <h2>Technologies, and how far each one went</h2>
+      <p class="sub">I separate what has really run from what is written and validated but not deployed, to avoid spending.</p>
+      <div class="table-wrap"><table><thead><tr><th>Technology</th><th>Where to see it</th><th>Status</th></tr></thead><tbody>
+          <tr><td>Databricks, PySpark, Delta Lake, dbt</td><td><a href="proyectos/lakehouse/">Student retention</a></td><td><span class="ok">Executed</span></td></tr>
+          <tr><td>Azure (AI Foundry, App Service, Chaos Studio)</td><td><a href="fabrica/">Factory and agents</a></td><td><span class="ok">Executed</span></td></tr>
+          <tr><td>AWS (Bedrock, keyless IAM)</td><td><a href="proyectos/lakehouse/">Student retention and factory</a></td><td><span class="ok">Executed</span></td></tr>
+          <tr><td>Kafka, Redis</td><td><a href="proyectos/streaming/">Music trends</a></td><td><span class="ok">Executed</span></td></tr>
+          <tr><td>Kubernetes, Docker, GitHub Actions</td><td><a href="fabrica/">All six cases</a></td><td><span class="ok">Executed</span></td></tr>
+          <tr><td>Playwright, pytest, RPA with pywinauto</td><td><a href="proyectos/vision/">Road inspection, store and factory</a></td><td><span class="ok">Executed</span></td></tr>
+          <tr><td>Apache Flink, Apache Airflow</td><td><a href="proyectos/streaming/">Music trends and student retention</a></td><td><span class="warn">Validated, not deployed</span></td></tr>
+          <tr><td>Google Cloud (Pub/Sub, BigQuery, Cloud Run), Looker Studio</td><td><a href="proyectos/streaming/">Music trends</a></td><td><span class="warn">Validated, not deployed</span></td></tr>
+          <tr><td>Snowflake with Debezium (change data capture)</td><td><a href="proyectos/retail/">Online store</a></td><td><span class="warn">Validated, not deployed</span></td></tr>
+          <tr><td>Azure Container Apps, Entra ID, Key Vault</td><td><a href="proyectos/agentes/">Back office with agents</a></td><td><span class="warn">Validated, not deployed</span></td></tr>
+          <tr><td>Power BI as code, n8n, Power Automate, Power Apps</td><td><a href="proyectos/retail/">Store, screening, retention and agents</a></td><td><span class="warn">Validated, not deployed</span></td></tr>
+        </tbody></table></div>
     </div>
   </section>
 

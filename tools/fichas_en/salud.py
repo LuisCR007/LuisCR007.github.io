@@ -68,10 +68,11 @@ FICHA = {
                        ("Daily", "Daily, 15 min", "Resolve clinical questions with the lead nurse."),
                        ("Review", "End of sprint, 1 h", "Epidemiology reviews recall by age and sex."),
                        ("Retrospective", "End of sprint, 30 min", "What to improve in the process.")],
-        "kanban": {"backlog": [("Android app", "For the promoter, offline."), ("Drift dashboard", "Traffic light per campaign on screen.")],
+        "kanban": {"backlog": [("Android app", "For the promoter, offline."), ("Coverage map", "Campaign progress by area on screen.")],
                    "curso": [("Result screen", "What the promoter sees after the questionnaire.")],
                    "hecho": [("Model with gates", "AUC 0.881."), ("FHIR API", "12 tests."), ("Threshold by age", "Recall ≥ 0.80 at every age."),
-                             ("Drift monitoring", "PSI per campaign."), ("Cascade with rollback", "Tested in test.")]},
+                             ("Drift monitoring", "PSI per campaign with automatic alert."), ("Screening dashboard", "Power BI as code."),
+                             ("Strict contract", "Rejects extra or out-of-range data."), ("Cascade with rollback", "Tested in test.")]},
         "nota": "What is left is screen work only (frontend): the business rules are already on the server and tested.",
     },
     "desarrollo": [
@@ -132,6 +133,8 @@ FICHA = {
     "stack": {
         "Data and model": ["Python 3.12", "pandas", "scikit-learn", "R (glm)", "Per-group fairness"],
         "Service": ["FastAPI", "Pydantic", "FHIR R4", "SNOMED CT"],
-        "Operations": ["Docker", "Kubernetes", "GitHub Actions", "Trivy", "bandit", "pip-audit", "Peru Law 29733"],
+        "Dashboards and alerts": ["Power BI (PBIP as code)", "DAX", "Webhook for Power Automate or n8n"],
+        "Operations": ["Docker", "Kubernetes", "GitHub Actions", "Trivy", "bandit", "pip-audit"],
+        "Reference frameworks": ["ISO/IEC 42001", "ISO 14971", "ISO/IEC 25010", "ISO/IEC 27001", "ITIL 4", "Peru Law 29733"],
     },
 }

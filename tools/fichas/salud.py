@@ -69,10 +69,11 @@ FICHA = {
                        ("Daily", "Diario, 15 min", "Destrabar dudas clínicas con la enfermera líder."),
                        ("Revisión", "Fin de sprint, 1 h", "Epidemiología revisa el recall por edad y sexo."),
                        ("Retrospectiva", "Fin de sprint, 30 min", "Qué mejorar en el proceso.")],
-        "kanban": {"backlog": [("App Android", "Para el promotor, sin conexión."), ("Tablero de deriva", "Semáforo por campaña en pantalla.")],
+        "kanban": {"backlog": [("App Android", "Para el promotor, sin conexión."), ("Mapa de cobertura", "Avance de la campaña por zona en pantalla.")],
                    "curso": [("Pantalla de resultado", "Lo que ve el promotor tras el cuestionario.")],
                    "hecho": [("Modelo con compuertas", "AUC 0,881."), ("API FHIR", "12 pruebas."), ("Umbral por edad", "Recall ≥ 0,80 en cada edad."),
-                             ("Monitoreo de deriva", "PSI por campaña."), ("Cascada con rollback", "Probada en test.")]},
+                             ("Monitoreo de deriva", "PSI por campaña y aviso automático."), ("Tablero de tamizaje", "Power BI como código."),
+                             ("Contrato estricto", "Rechaza datos extra o fuera de rango."), ("Cascada con rollback", "Probada en test.")]},
         "nota": "Lo que queda por hacer es solo de pantalla (frontend): las reglas de negocio ya están en el servidor y probadas.",
     },
     "desarrollo": [
@@ -133,6 +134,8 @@ FICHA = {
     "stack": {
         "Datos y modelo": ["Python 3.12", "pandas", "scikit-learn", "R (glm)", "Equidad por grupo"],
         "Servicio": ["FastAPI", "Pydantic", "FHIR R4", "SNOMED CT"],
-        "Operación": ["Docker", "Kubernetes", "GitHub Actions", "Trivy", "bandit", "pip-audit", "Ley 29733"],
+        "Visualización y avisos": ["Power BI (PBIP como código)", "DAX", "Webhook para Power Automate o n8n"],
+        "Operación": ["Docker", "Kubernetes", "GitHub Actions", "Trivy", "bandit", "pip-audit"],
+        "Marcos de referencia": ["ISO/IEC 42001", "ISO 14971", "ISO/IEC 25010", "ISO/IEC 27001", "ITIL 4", "Ley 29733"],
     },
 }

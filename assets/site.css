@@ -92,3 +92,9 @@ ul.puntos li{background:var(--panel);border:1px solid var(--line);border-left:5p
 tr.elegida td{background:var(--accent-soft)}
 .h3s{margin:28px 0 12px}
 section .note{margin-top:14px}
+.roles{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.rol{border-left:3px solid var(--accent);padding:2px 0 2px 16px;min-width:0}
+.rol h3{margin:0 0 6px;font-size:1rem}
+.rol p{margin:0;color:var(--muted)}
+.rol .ir{margin-top:8px;font-size:.9rem}
+.grid.tres{grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}

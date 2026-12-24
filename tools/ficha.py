@@ -19,6 +19,7 @@ sys.path.insert(0, str(HERE))
 from arq import arquitectura  # noqa: E402
 from gantt import gantt  # noqa: E402
 from i18n_diagramas import traducir  # noqa: E402
+from roles import bloque as bloque_roles  # noqa: E402
 
 SECCIONES = [("resumen", "Resumen"), ("problema", "Problema"), ("negocio", "Negocio"), ("solucion", "Solución"),
              ("arquitectura", "Arquitectura"), ("datos", "Datos"), ("plan", "Plan"), ("desarrollo", "Desarrollo"),
@@ -124,6 +125,8 @@ def render(f: dict, lang: str = "es") -> str:
                "resultados": resultados, "riesgos": riesgos, "recomendaciones": reco, "conclusiones": concl, "stack": stack}
     titulos = f.get("titulos", {})
     nombres = [(i, en if lang == "en" else t) for (i, t), en in zip(SECCIONES, SECCIONES_EN)]
+    slug = f["ruta"].strip("/").split("/")[-1]
+    cuerpos["resumen"] += bloque_roles(slug, lang, dict(nombres))
     main = "".join(seccion(i, titulos.get(i, t), s.get(i, ""), cuerpos[i]) for i, t in nombres)
     nav = "".join(f'<a href="#{i}">{t}</a>' for i, t in nombres)
     tags = "".join(f"<span>{e(t)}</span>" for t in f["tags"])
