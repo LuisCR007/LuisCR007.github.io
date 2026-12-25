@@ -115,6 +115,7 @@ FICHA = {
     "riesgos": [
         ("What if a document carries hidden instructions?", "Layered defense: detector, least-privilege tools, output verification and human approval."),
         ("What if an ID number ends up in the logs?", "A cross-review found that the personal-data detector was not starting and everything silently fell back to a simpler one that let tax IDs through. It was fixed, and now delivery stops if the detector does not start."),
+        ("What if the front door is badly locked?", "It happened: the door (API gateway) used as its key a text written in its own configuration. Several code reviews missed it; the test with the real product found it. Now every delivery tries to get in with fake keys."),
         ("What if two people approve the same thing at once?", "The approval is claimed in the database: only the first one counts and the second gets a notice. There is a test with two servers deciding at the same time."),
         ("What if a free vendor runs out of quota?", "Configurable fallback vendor, retries, and evaluations that resume without losing progress."),
         ("What if a market gateway does not deliver what it promises?", "It happened: an open MCP gateway did not enforce identity-based authorization. Our own policy stayed as the safeguard."),

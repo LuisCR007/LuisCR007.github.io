@@ -116,6 +116,7 @@ FICHA = {
     "riesgos": [
         ("¿Y si un documento trae instrucciones escondidas?", "Defensa en capas: detector, herramientas con permisos mínimos, verificación de la salida y aprobación humana."),
         ("¿Y si un DNI o un RUC termina en los registros?", "Una revisión cruzada encontró que el detector de datos personales no arrancaba y todo caía, en silencio, a uno más simple que dejaba pasar el RUC. Se corrigió, y ahora la entrega se detiene si el detector no arranca."),
+        ("¿Y si la puerta de entrada está mal cerrada?", "Pasó: la puerta (API gateway) usaba como llave un texto que estaba escrito en su propia configuración. Varias revisiones del código no lo vieron; lo encontró la prueba con el producto real. Ahora cada entrega intenta entrar con llaves falsas."),
         ("¿Y si dos personas aprueban lo mismo a la vez?", "La aprobación se reclama en la base de datos: solo la primera cuenta y la segunda recibe un aviso. Hay una prueba con dos servidores decidiendo al mismo tiempo."),
         ("¿Y si un proveedor gratuito se queda sin cuota?", "Proveedor de respaldo configurable, reintentos y evaluaciones que se reanudan sin perder lo hecho."),
         ("¿Y si un gateway de mercado no cumple lo que promete?", "Pasó: un gateway MCP abierto no aplicaba la autorización por identidad. La política propia quedó como respaldo."),
