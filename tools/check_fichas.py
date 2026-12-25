@@ -7,8 +7,8 @@ from pathlib import Path
 RAIZ = Path(__file__).resolve().parent.parent
 SECCIONES = ["resumen", "problema", "negocio", "solucion", "arquitectura", "datos", "plan", "desarrollo", "pruebas", "produccion",
              "resultados", "riesgos", "recomendaciones", "conclusiones", "stack"]   # orden del skill portfolio-case-standard
-PROHIBIDO = re.compile(r""
-                       r"github\.com/LuisCR007/(?!LuisCR007\.github\.io)", re.I)
+# .prohibidas (regex, ignorado por git): este repo es publico, los nombres no pueden estar aqui. Sin el archivo, falla.
+PROHIBIDO = re.compile((RAIZ / ".prohibidas").read_text(encoding="utf-8").strip() + r"|github\.com/LuisCR007/(?!LuisCR007\.github\.io)", re.I)
 
 errores = []
 for html in sorted(RAIZ.glob("**/*.html")):
