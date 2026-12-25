@@ -63,7 +63,7 @@ FICHA = {
                    ("Node API", "Construcción", 1.5, 0.75), ("End-to-end tests", "Pruebas", 1.5, 1.5),
                    ("Cascade and rollback", "Producción", 2.5, 1), ("Lag alerts", "Operación", 3.5, 0.5)],
         "hitos": [("First play counted", 1.5), ("Anti-bot", 2.25), ("In production", 3.5)],
-        "pie": "Each color is a phase; orange diamonds are milestones shown to the editorial team.",
+        "pie": "Each color is a phase; diamonds are milestones shown to the editorial team.",
         "ceremonias": [("Planning", "Every 2 weeks, 1 h", "Choose which business rule is built and how it is tested."),
                        ("Daily", "Daily, 15 min", "Unblock dependencies between the Go, Java and Node teams."),
                        ("Review", "End of sprint, 45 min", "The editorial team sees the live ranking with test data."),

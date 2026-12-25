@@ -63,7 +63,7 @@ FICHA = {
                    ("Tests and security", "Pruebas", 1.5, 1.5), ("Cascade and rollback", "Producción", 2.5, 0.75),
                    ("Pilot in one district", "Operación", 3.25, 0.75)],
         "hitos": [("Model approved", 1.5), ("In production", 3.25)],
-        "pie": "Each color is a phase; orange diamonds are milestones presented to epidemiology.",
+        "pie": "Each color is a phase; diamonds are milestones presented to epidemiology.",
         "ceremonias": [("Planning", "Every 2 weeks, 1 h", "Choose which risk is reduced and with what metric."),
                        ("Daily", "Daily, 15 min", "Resolve clinical questions with the lead nurse."),
                        ("Review", "End of sprint, 1 h", "Epidemiology reviews recall by age and sex."),

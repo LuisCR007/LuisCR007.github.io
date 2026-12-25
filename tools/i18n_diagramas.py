@@ -1,5 +1,5 @@
 """Traduccion al ingles de los textos de los diagramas (BPMN y ER) que generan los scripts tools/bpmn_*.py y tools/er_*.py.
-Se traduce linea por linea, igual que se dibuja: asi las cajas no cambian de tamano. Los nombres de tablas y columnas
+tools/trazo.py traduce cada texto antes de medirlo y partirlo en lineas. Los nombres de tablas y columnas
 (identificadores de codigo) no se traducen."""
 import html
 import re
@@ -107,17 +107,10 @@ ARIA = {
 }
 
 
-def traducir(svg: str) -> str:
-    def texto(m: re.Match) -> str:
-        crudo = html.unescape(m.group(1))
-        return ">" + html.escape(ES_EN[crudo], quote=False) + "<" if crudo in ES_EN else m.group(0)
-
+def traducir_aria(svg: str) -> str:
+    """Los textos del dibujo ya salen traducidos (tools/trazo.py); aquí solo el resumen para lectores de pantalla."""
     def aria(m: re.Match) -> str:
         crudo = html.unescape(m.group(1))
-        for inicio, en in ARIA.items():
-            if crudo.startswith(inicio):
-                return f'aria-label="{html.escape(en)}"'
-        return m.group(0)
+        return next((f'aria-label="{html.escape(en)}"' for inicio, en in ARIA.items() if crudo.startswith(inicio)), m.group(0))
 
-    svg = re.sub(r">([^<>]+)<", texto, svg)
     return re.sub(r'aria-label="([^"]+)"', aria, svg)

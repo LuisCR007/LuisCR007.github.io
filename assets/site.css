@@ -1,6 +1,6 @@
-:root{--bg:#f7f5ef;--panel:#ffffff;--fg:#14213d;--muted:#55607a;--line:#e2ddd0;--accent:#0b7a75;--accent-soft:#dcf1ee;--accent2:#d9681a;--accent2-soft:#fbe9da;--tag:#efece3;--warn:#a05a00;--warn-soft:#fbefd9;--bad:#a3302a;--hero:linear-gradient(135deg,#e6f4f1 0%,#f7f5ef 55%,#fbe9da 100%);color-scheme:light}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1321;--panel:#151d30;--fg:#e9edf5;--muted:#9aa6bf;--line:#26314a;--accent:#3ccfc4;--accent-soft:#12333a;--accent2:#f4a259;--accent2-soft:#3a2616;--tag:#1c2640;--warn:#f0b54a;--warn-soft:#33270f;--bad:#f08a7f;--hero:linear-gradient(135deg,#10253a 0%,#0d1321 55%,#2a1d14 100%);color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0d1321;--panel:#151d30;--fg:#e9edf5;--muted:#9aa6bf;--line:#26314a;--accent:#3ccfc4;--accent-soft:#12333a;--accent2:#f4a259;--accent2-soft:#3a2616;--tag:#1c2640;--warn:#f0b54a;--warn-soft:#33270f;--bad:#f08a7f;--hero:linear-gradient(135deg,#10253a 0%,#0d1321 55%,#2a1d14 100%);color-scheme:dark}
+:root{--bg:#f7f5ef;--panel:#ffffff;--fg:#14213d;--muted:#55607a;--line:#e2ddd0;--accent:#0b7a75;--accent-soft:#dcf1ee;--accent2:#d9681a;--accent2-soft:#fbe9da;--tag:#efece3;--warn:#a05a00;--warn-soft:#fbefd9;--bad:#a3302a;--c1:#1f6fd1;--c2:#008568;--c3:#bf5000;--c4:#6a4ce2;--c5:#c2276b;--c6:#56637d;--hito:#14213d;--sobre:#ffffff;--ok:#15803d;--hero:linear-gradient(135deg,#e6f4f1 0%,#f7f5ef 55%,#fbe9da 100%);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1321;--panel:#151d30;--fg:#e9edf5;--muted:#9aa6bf;--line:#26314a;--accent:#3ccfc4;--accent-soft:#12333a;--accent2:#f4a259;--accent2-soft:#3a2616;--tag:#1c2640;--warn:#f0b54a;--warn-soft:#33270f;--bad:#f08a7f;--c1:#4a94f0;--c2:#00a888;--c3:#e0762a;--c4:#9180f0;--c5:#e24d8b;--c6:#8b98b3;--hito:#e9edf5;--sobre:#0d1321;--ok:#4ade80;--hero:linear-gradient(135deg,#10253a 0%,#0d1321 55%,#2a1d14 100%);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0d1321;--panel:#151d30;--fg:#e9edf5;--muted:#9aa6bf;--line:#26314a;--accent:#3ccfc4;--accent-soft:#12333a;--accent2:#f4a259;--accent2-soft:#3a2616;--tag:#1c2640;--warn:#f0b54a;--warn-soft:#33270f;--bad:#f08a7f;--c1:#4a94f0;--c2:#00a888;--c3:#e0762a;--c4:#9180f0;--c5:#e24d8b;--c6:#8b98b3;--hito:#e9edf5;--sobre:#0d1321;--ok:#4ade80;--hero:linear-gradient(135deg,#10253a 0%,#0d1321 55%,#2a1d14 100%);color-scheme:dark}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 "IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
 .wrap{max-width:1440px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
@@ -25,12 +25,14 @@ p{max-width:72ch}
 .proof{font:500 13px "IBM Plex Mono",ui-monospace,monospace;color:var(--accent);background:var(--accent-soft);border-radius:6px;padding:6px 10px;align-self:flex-start}
 .pending{font:500 13px "IBM Plex Mono",ui-monospace,monospace;color:var(--warn);background:var(--warn-soft);border-radius:6px;padding:6px 10px;align-self:flex-start}
 .tags{display:flex;flex-wrap:wrap;gap:6px}
-.tags span{font:12px "IBM Plex Mono",ui-monospace,monospace;background:var(--tag);border-radius:4px;padding:2px 8px}
+.tags span{font:13.5px "IBM Plex Mono",ui-monospace,monospace;background:var(--tag);border-radius:4px;padding:2px 8px}
 .card .tags{margin-top:auto}
 .note{font-size:.95rem;color:var(--muted);border-left:3px solid var(--accent);padding-left:12px;max-width:72ch}
 figure{margin:0 0 8px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto}
-figure svg{display:block;min-width:720px;width:100%;height:auto;color:var(--fg)}
-figcaption{color:var(--muted);font-size:.9rem;margin-top:10px}
+/* letra de los diagramas = letra del texto: 1 unidad del SVG = 1 px; si no cabe, el marco se desplaza (tools/trazo.py) */
+figure svg{display:block;width:100%;height:auto;color:var(--fg)}
+.gantt{display:grid}.gantt svg{height:var(--alto)}
+figcaption{color:var(--muted);font-size:1rem;margin-top:12px}
 .table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
 table{border-collapse:collapse;width:100%;font-size:.95rem}
 th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
@@ -68,14 +70,15 @@ footer{padding-block:24px 40px;color:var(--muted);font-size:.9rem;border-top:1px
 .toolbar button,.toolbar a{font:500 12px "IBM Plex Mono",ui-monospace,monospace;background:var(--panel);color:var(--fg);border:1px solid var(--line);border-radius:999px;padding:5px 10px;cursor:pointer;text-decoration:none}
 .toolbar [aria-pressed="true"]{background:var(--accent);color:var(--bg);border-color:var(--accent)}
 header.hero{position:relative}
-.lane-legend{display:flex;flex-wrap:wrap;gap:10px;font-size:.85rem;color:var(--muted);margin-top:8px}
+.lane-legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:.95rem;margin-top:14px}
 .lane-legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;background:var(--c)}
+.lane-legend .hito::before{background:var(--hito);transform:rotate(45deg) scale(.85)}
 /* Cascada CI/CD: etapas en fila (se apilan en movil) y franja de rollback debajo */
 .cascada{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;counter-reset:etapa}
 .etapa{background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:10px;padding:12px 14px;min-width:0;position:relative}
 .etapa h4{margin:0 0 6px;font-size:.98rem}.etapa h4::before{counter-increment:etapa;content:counter(etapa) ". ";color:var(--accent)}
 .etapa ul{margin:0;padding-left:18px;font-size:.88rem;color:var(--muted)}
-.etapa.dev{border-top-color:#3b82f6}.etapa.test{border-top-color:var(--warn)}.etapa.prod{border-top-color:var(--accent2)}
+.etapa.dev{border-top-color:var(--c1)}.etapa.test{border-top-color:var(--c4)}.etapa.prod{border-top-color:var(--accent2)}
 .etapa .env{font:500 11px "IBM Plex Mono",ui-monospace,monospace;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
 .rollback{margin-top:10px;border:1px dashed var(--bad);border-radius:10px;padding:12px 14px;background:var(--warn-soft);font-size:.93rem}
 .rollback strong{color:var(--bad)}
@@ -98,3 +101,4 @@ section .note{margin-top:14px}
 .rol p{margin:0;color:var(--muted)}
 .rol .ir{margin-top:8px;font-size:.9rem}
 .grid.tres{grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
+@media (max-width:1300px){.ancho figcaption::before{content:"→ Desliza el dibujo para verlo completo. ";color:var(--accent);font-weight:600}:lang(en) .ancho figcaption::before{content:"→ Scroll the drawing sideways to see it all. "}}

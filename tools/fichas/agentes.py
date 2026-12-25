@@ -67,7 +67,7 @@ FICHA = {
                    ("Seguridad y evaluación", "Pruebas", 3, 2), ("Operación y telemetría", "Producción", 5, 1),
                    ("GraphRAG y tableros", "Operación", 6, 1), ("Banco de modelos", "Operación", 7, 1)],
         "hitos": [("Gateway con identidad", 2), ("Aprobación humana", 3), ("RAG medido", 4), ("En operación", 6)],
-        "pie": "Cada color es una fase; los rombos naranjas son hitos que se presentan al comité de riesgo.",
+        "pie": "Cada color es una fase; los rombos son hitos que se presentan al comité de riesgo.",
         "ceremonias": [("Planificación", "Cada semana, 1 h", "Elegir qué riesgo o caso de uso se ataca, con su métrica."),
                        ("Daily", "Diario, 15 min", "Destrabar: cuotas de proveedores, permisos de nube."),
                        ("Revisión", "Fin de sprint, 1 h", "RR. HH. y Legal prueban el agente con casos reales."),

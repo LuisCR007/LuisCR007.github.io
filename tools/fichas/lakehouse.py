@@ -68,7 +68,7 @@ FICHA = {
                    ("Pruebas y calidad", "Pruebas", 1, 6), ("Databricks y Bedrock", "Producción", 6, 1),
                    ("Orquestación diaria", "Operación", 7, 1)],
         "hitos": [("Datos confiables", 2), ("Migración cerrada", 3), ("Modelo aprobado", 5), ("Piloto en la nube", 7)],
-        "pie": "Cada color es una fase; los rombos naranjas son hitos que se presentan al comité académico.",
+        "pie": "Cada color es una fase; los rombos son hitos que se presentan al comité académico.",
         "ceremonias": [("Planificación", "Cada semana, 1 h", "Elegir qué fuente o producto de datos se entrega."),
                        ("Daily", "Diario, 15 min", "Destrabar: accesos a fuentes, esquemas que cambiaron."),
                        ("Revisión", "Fin de sprint, 1 h", "Bienestar y el comité ven los datos y el modelo."),

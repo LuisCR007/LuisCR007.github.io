@@ -68,7 +68,7 @@ FICHA = {
                    ("Pruebas y escaneos", "Pruebas", 1, 2), ("Cascada con rollback", "Producción", 2.5, 1),
                    ("Caos y 2 regiones", "Operación", 3, 0.5), ("Presupuesto y alertas", "Operación", 3.5, 0.5)],
         "hitos": [("Primer pipeline", 1.5), ("Rollback probado", 3.5)],
-        "pie": "Cada color es una fase; los rombos naranjas son hitos.",
+        "pie": "Cada color es una fase; los rombos son hitos.",
         "ceremonias": [("Planificación", "Cada semana, 45 min", "Elegir qué dolor se ataca primero, según cuántos incidentes causa."),
                        ("Daily", "Diario, 15 min", "Destrabar pipelines rojos antes de que bloqueen a los agentes."),
                        ("Revisión", "Fin de semana, 30 min", "Mostrar una falla inyectada y cómo se recuperó sola."),

@@ -64,7 +64,7 @@ FICHA = {
                    ("Pruebas y seguridad", "Pruebas", 1.5, 1.5), ("Cascada y rollback", "Producción", 2.5, 0.75),
                    ("Piloto en un distrito", "Operación", 3.25, 0.75)],
         "hitos": [("Modelo aprobado", 1.5), ("En producción", 3.25)],
-        "pie": "Cada color es una fase; los rombos naranjas son hitos que se presentan a epidemiología.",
+        "pie": "Cada color es una fase; los rombos son hitos que se presentan a epidemiología.",
         "ceremonias": [("Planificación", "Cada 2 semanas, 1 h", "Elegir qué riesgo se reduce y con qué métrica."),
                        ("Daily", "Diario, 15 min", "Destrabar dudas clínicas con la enfermera líder."),
                        ("Revisión", "Fin de sprint, 1 h", "Epidemiología revisa el recall por edad y sexo."),

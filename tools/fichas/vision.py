@@ -72,7 +72,7 @@ FICHA = {
                    ("Compuertas y pruebas", "Pruebas", 2, 2.5), ("Cascada y rollback", "Producción", 4, 1),
                    ("Piloto en un tramo real", "Operación", 5, 1)],
         "hitos": [("Línea base", 1.5), ("Modelos aprobados", 3), ("En producción", 5)],
-        "pie": "Cada color es una fase; los rombos naranjas son hitos que se presentan al supervisor de conservación.",
+        "pie": "Cada color es una fase; los rombos son hitos que se presentan al supervisor de conservación.",
         "ceremonias": [("Planificación del sprint", "Cada 2 semanas, 1 h", "Elegir qué defecto o pieza se ataca y cómo se medirá."),
                        ("Daily", "Diario, 15 min", "Destrabar: quién está bloqueado y quién lo ayuda."),
                        ("Refinamiento", "Semanal, 45 min", "Revisar fotos dudosas y ajustar las reglas de severidad."),

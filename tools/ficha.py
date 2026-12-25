@@ -7,6 +7,7 @@ Uso: python tools/ficha.py <slug> [<slug> ...]
 from __future__ import annotations
 
 import importlib
+import os
 import subprocess
 import sys
 import tempfile
@@ -18,7 +19,8 @@ RAIZ = HERE.parent
 sys.path.insert(0, str(HERE))
 from arq import arquitectura  # noqa: E402
 from gantt import gantt  # noqa: E402
-from i18n_diagramas import traducir  # noqa: E402
+from i18n_diagramas import traducir_aria  # noqa: E402
+from practicas import historias, practicas  # noqa: E402
 from roles import bloque as bloque_roles  # noqa: E402
 
 SECCIONES = [("resumen", "Resumen"), ("problema", "Problema"), ("negocio", "Negocio"), ("solucion", "Solución"),
@@ -55,9 +57,10 @@ UI = {
 def svg_de(script: str, lang: str = "es") -> str:
     with tempfile.TemporaryDirectory() as d:
         salida = Path(d) / "x.svg"
-        subprocess.run([sys.executable, str(HERE / f"{script}.py"), str(salida)], check=True, capture_output=True)
+        subprocess.run([sys.executable, str(HERE / f"{script}.py"), str(salida)], check=True, capture_output=True,
+                       env={**os.environ, "DIAGRAMA_LANG": lang})
         svg = salida.read_text(encoding="utf-8")
-    return traducir(svg) if lang == "en" else svg
+    return traducir_aria(svg) if lang == "en" else svg
 
 
 def tabla(cabecera: list[str], filas: list[list[str]], clases: list[str] | None = None) -> str:
@@ -81,15 +84,15 @@ def render(f: dict, lang: str = "es") -> str:
         for k, t in zip(("problema", "solucion", "resultado"), (SECCIONES_EN[1], SECCIONES_EN[3], "Result") if lang == "en"
                        else ("Problema", "Solución", "Resultado"))) + "</div>"
     problema = "<ul class=puntos>" + "".join(f"<li>{x}</li>" for x in f["problema"]) + "</ul>"
-    negocio = f'<figure>{svg_de(f["negocio"]["script"], lang)}<figcaption>{f["negocio"]["pie"]}</figcaption></figure>'
+    negocio = f'<figure class="ancho" tabindex="0">{svg_de(f["negocio"]["script"], lang)}<figcaption>{f["negocio"]["pie"]}</figcaption></figure>'
     sol = f["solucion"]
     solucion = tabla([u["opcion"], u["favor"], u["contra"], u["decision"]],
                      [[o, a, c, f"<b>{u['elegida']}</b>" if el else u["descartada"]] for o, a, c, el in sol["opciones"]],
                      ["elegida" if el else "" for *_, el in sol["opciones"]])
     a = f["arquitectura"]
-    arq = (f'<figure>{arquitectura(a["capas"], a["flechas"], a["aria"])}<figcaption>{a["pie"]}</figcaption></figure>'
+    arq = (f'<figure class="ancho" tabindex="0">{arquitectura(a["capas"], a["flechas"], a["aria"])}<figcaption>{a["pie"]}</figcaption></figure>'
            + tabla([u["pieza"], u["para_que"], u["tec"]], [list(p) for p in a["piezas"]]))
-    datos = f'<figure>{svg_de(f["datos"]["script"], lang)}<figcaption>{f["datos"]["pie"]}</figcaption></figure>'
+    datos = f'<figure class="ancho" tabindex="0">{svg_de(f["datos"]["script"], lang)}<figcaption>{f["datos"]["pie"]}</figcaption></figure>'
     p = f["plan"]
     kb = p["kanban"]
     plan = (f'<figure>{gantt(p["semanas"], p["tareas"], p["hitos"], p["aria"], lang)}<figcaption>{p["pie"]}</figcaption></figure>'
@@ -127,6 +130,8 @@ def render(f: dict, lang: str = "es") -> str:
     nombres = [(i, en if lang == "en" else t) for (i, t), en in zip(SECCIONES, SECCIONES_EN)]
     slug = f["ruta"].strip("/").split("/")[-1]
     cuerpos["resumen"] += bloque_roles(slug, lang, dict(nombres))
+    cuerpos["negocio"] += historias(slug, lang, tabla)
+    cuerpos["stack"] = practicas(slug, lang, tabla) + cuerpos["stack"]
     main = "".join(seccion(i, titulos.get(i, t), s.get(i, ""), cuerpos[i]) for i, t in nombres)
     nav = "".join(f'<a href="#{i}">{t}</a>' for i, t in nombres)
     tags = "".join(f"<span>{e(t)}</span>" for t in f["tags"])

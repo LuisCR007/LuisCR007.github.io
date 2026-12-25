@@ -1,63 +1,51 @@
 """Arquitectura en SVG a color por capas: una columna por capa (con su color), piezas apiladas y flechas con etiqueta.
 Cada flecha dice QUE viaja (datos, modelo, orden), no solo que dos cajas se conectan."""
 from collections import Counter
-from html import escape as e
 
-PALETA = ["#3b7dd8", "#0b7a75", "#7d5bbe", "#d9681a", "#c0392b", "#2f6f9f"]
+from trazo import CHICA, HALO, NORMAL, marco, partir, texto
+
+PALETA = [f"var(--c{i})" for i in (1, 2, 4, 3, 5, 6)]
 
 
-def arquitectura(capas: list[tuple[str, list[tuple[str, str]]]], flechas: list[tuple[str, str, str]], aria: str,
-                 ancho: int = 1240) -> str:
+def arquitectura(capas: list[tuple[str, list[tuple[str, str]]]], flechas: list[tuple[str, str, str]], aria: str) -> str:
     """capas: [(nombre_capa, [(pieza, tecnologia), ...])]; flechas: [(pieza_origen, pieza_destino, etiqueta)]."""
+    w, sep, cab, gap, alto_pieza = 194, 90, 48, 36, 82   # entre caja y caja quedan sep + 20 px para la etiqueta
     n = len(capas)
-    sep = 40
-    w = (ancho - 40 - sep * (n - 1)) / n
-    alto_pieza, gap, cab = 64, 22, 46
+    if n <= 4:
+        w, sep = 216, 112
+    ancho = 20 + n * w + (n - 1) * sep
     filas = max(len(p) for _, p in capas)
-    alto = cab + 20 + filas * (alto_pieza + gap) + 10
-    pos = {}
-    o = [f'<svg viewBox="0 0 {ancho} {alto}" role="img" aria-label="{e(aria)}">',
-         '<defs><marker id="fa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">'
-         '<path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>',
-         '<g font-family="IBM Plex Sans, sans-serif" font-size="12" fill="currentColor">']
+    alto = cab + 20 + filas * (alto_pieza + gap) - gap + 24
+    pos, o, etiquetas = {}, [], []
     for i, (capa, piezas) in enumerate(capas):
-        x = 20 + i * (w + sep)
-        color = PALETA[i % len(PALETA)]
-        o.append(f'<rect x="{x:.1f}" y="10" width="{w:.1f}" height="{alto - 20}" rx="12" fill="{color}" fill-opacity=".07" '
-                 f'stroke="{color}" stroke-opacity=".5"/><rect x="{x:.1f}" y="10" width="{w:.1f}" height="{cab - 10}" rx="12" '
-                 f'fill="{color}"/><text x="{x + w / 2:.1f}" y="{cab - 8}" text-anchor="middle" fill="#fff" font-weight="600" '
-                 f'font-size="13">{e(capa)}</text>')
+        x = 10 + i * (w + sep)
+        c = PALETA[i % len(PALETA)]
+        o.append(f'<rect x="{x}" y="10" width="{w}" height="{alto - 20}" rx="12" fill="{c}" fill-opacity=".08" stroke="{c}" stroke-opacity=".6"/>'
+                 f'<rect x="{x}" y="10" width="{w}" height="{cab - 10}" rx="12" fill="{c}"/>'
+                 + texto(x + w / 2, cab - 13, [capa], extra='style="fill:var(--sobre)" font-weight="600"'))
         for j, (pieza, tec) in enumerate(piezas):
             y = cab + 20 + j * (alto_pieza + gap)
-            pos[pieza] = (x, y, w)
-            o.append(f'<rect x="{x + 12:.1f}" y="{y}" width="{w - 24:.1f}" height="{alto_pieza}" rx="9" fill="var(--panel, #fff)" '
-                     f'stroke="{color}" stroke-width="1.6"/><text x="{x + w / 2:.1f}" y="{y + 27}" text-anchor="middle" '
-                     f'font-weight="600">{e(pieza)}</text><text x="{x + w / 2:.1f}" y="{y + 46}" text-anchor="middle" '
-                     f'font-size="11" opacity=".75">{e(tec)}</text>')
+            pos[pieza] = (x, y)
+            a, b = partir(pieza, w - 34), partir(tec, w - 30, CHICA)
+            y0 = y + alto_pieza / 2 - (len(a) * NORMAL + len(b) * CHICA) * 1.18 / 2 + NORMAL - 2
+            o.append(f'<rect x="{x + 10}" y="{y}" width="{w - 20}" height="{alto_pieza}" rx="9" fill="var(--panel)" stroke="{c}" stroke-width="1.8"/>'
+                     + texto(x + w / 2, y0, a, extra='font-weight="600"') + texto(x + w / 2, y0 + len(a) * NORMAL * 1.18 + 1, b, CHICA, 'opacity=".85"'))
     entradas = Counter(b for _, b, _ in flechas)
-    salidas = Counter(a for a, _, _ in flechas)
+    linea = '<path d="{}" stroke="currentColor" stroke-width="1.4" fill="none" marker-end="url(#fl)"/>'
     for a, b, etiqueta in flechas:
-        xa, ya, wa = pos[a]
-        xb, yb, wb = pos[b]
-        if xb > xa:      # hacia la derecha
-            x1, x2 = xa + wa - 12, xb + 12
-        elif xb < xa:    # hacia la izquierda (retroalimentacion)
-            x1, x2 = xa + 12, xb + wb - 12
-        else:            # misma capa: vertical
-            cx = xa + wa / 2
+        (xa, ya), (xb, yb) = pos[a], pos[b]
+        if xa == xb:            # misma capa: vertical
+            cx = xa + w / 2
             y1, y2 = (ya + alto_pieza, yb) if yb > ya else (ya, yb + alto_pieza)
-            o.append(f'<path d="M{cx:.1f} {y1}V{y2}" stroke="currentColor" fill="none" marker-end="url(#fa)"/>'
-                     f'<text x="{cx + 8:.1f}" y="{(y1 + y2) / 2 + 4:.1f}" font-size="11" font-style="italic">{e(etiqueta)}</text>')
+            o.append(linea.format(f"M{cx} {y1}V{y2}"))
+            etiquetas.append(texto(cx + 9, (y1 + y2) / 2 + 5, [etiqueta], CHICA, f'font-style="italic" {HALO}', "start"))
             continue
+        x1, x2 = (xa + w - 10, xb + 10) if xb > xa else (xa + 10, xb + w - 10)
         y1, y2 = ya + alto_pieza / 2, yb + alto_pieza / 2
-        mx = (x1 + x2) / 2
-        # Con varias flechas que llegan a (o salen de) una misma pieza, cada etiqueta va junto a su extremo propio.
-        if y1 != y2 and entradas[b] > 1:
-            tx, ty, ancla = mx - 4, y1 - 6, "end"
-        elif y1 != y2 and salidas[a] > 1:
-            tx, ty, ancla = mx + 4, y2 - 6, "start"
-        else:
-            tx, ty, ancla = mx, min(y1, y2) - 6, "middle"
-        o.append(f'<path d="M{x1:.1f} {y1}H{mx:.1f}V{y2}H{x2:.1f}" stroke="currentColor" fill="none" marker-end="url(#fa)"/>'
-                 f'<text x="{tx:.1f}" y="{ty:.1f}" text-anchor="{ancla}" font-size="11" font-style="italic">{e(etiqueta)}</text>')
-    return "".join(o) + "</g></svg>"
+        mx = (x1 + x2) / 2 if abs(xb - xa) <= w + sep else x1 + (sep + 20) / 2
+        o.append(linea.format(f"M{x1} {y1}H{mx}V{y2}H{x2}"))
+        # Si varias flechas llegan a la misma pieza, la etiqueta va junto al origen; si no, junto al destino.
+        y = y1 if entradas[b] > 1 else y2
+        l, medio = partir(etiqueta, sep, CHICA), (sep + 20) / 2 * (1 if xb > xa else -1)
+        etiquetas.append(texto(x1 + medio if y == y1 else x2 - medio, y - 7 - (len(l) - 1) * CHICA * 1.18, l, CHICA, f'font-style="italic" {HALO}'))
+    return marco(ancho, alto, aria, "".join(o + etiquetas))

@@ -67,7 +67,7 @@ FICHA = {
                    ("Tests and scans", "Pruebas", 1, 2), ("Cascade with rollback", "Producción", 2.5, 1),
                    ("Chaos and 2 regions", "Operación", 3, 0.5), ("Budget and alerts", "Operación", 3.5, 0.5)],
         "hitos": [("First pipeline", 1.5), ("Rollback proven", 3.5)],
-        "pie": "Each color is a phase; orange diamonds are milestones.",
+        "pie": "Each color is a phase; diamonds are milestones.",
         "ceremonias": [("Planning", "Every week, 45 min", "Choose which pain to tackle first, by how many incidents it causes."),
                        ("Daily", "Daily, 15 min", "Unblock red pipelines before they block the agents."),
                        ("Review", "End of week, 30 min", "Show an injected failure and how it recovered on its own."),

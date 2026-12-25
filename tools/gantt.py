@@ -1,12 +1,13 @@
-"""Gantt en SVG a color: una barra por tarea coloreada por fase, rombos para los hitos y una columna por semana."""
+"""Gantt en SVG a color: una barra por tarea coloreada por fase, rombos para los hitos y una columna por semana.
+Las posiciones van en porcentaje y la letra en px: el calendario se adapta al ancho y la letra no cambia de tamaño."""
 from html import escape as e
 
-FASES = {"Descubrimiento": "#3b7dd8", "Construcción": "#0b7a75", "Pruebas": "#d9681a",
-         "Producción": "#7d5bbe", "Operación": "#c0392b"}
+from trazo import CHICA, FUENTE, NORMAL, ancho as mide
 
-
+FASES = {"Descubrimiento": 1, "Construcción": 2, "Pruebas": 3, "Producción": 4, "Operación": 5}   # número de color --cN
 EN = {"Descubrimiento": "Discovery", "Construcción": "Build", "Pruebas": "Testing", "Producción": "Production",
       "Operación": "Operations", "Hito": "Milestone", "S": "W"}
+ETIQUETAS, MINIMO = 250, 470   # px de la columna de nombres y ancho minimo del calendario
 
 
 def gantt(semanas: int, tareas: list[tuple[str, str, float, float]], hitos: list[tuple[str, float]], aria: str,
@@ -14,30 +15,35 @@ def gantt(semanas: int, tareas: list[tuple[str, str, float, float]], hitos: list
     """tareas: (nombre, fase, semana_inicio desde 0, duracion en semanas); hitos: (nombre, semana). Las fases se escriben
     siempre en espanol (son la clave del color); lang="en" solo traduce la leyenda."""
     t = (lambda x: EN.get(x, x)) if lang == "en" else (lambda x: x)
-    izq, ancho, fila, cab = 250, 1240, 30, 70
-    col = (ancho - izq - 20) / semanas
-    alto = cab + fila * len(tareas) + 50
-    o = [f'<svg viewBox="0 0 {ancho} {alto}" role="img" aria-label="{e(aria)}">',
-         '<g font-family="IBM Plex Sans, sans-serif" font-size="12" fill="currentColor">']
-    for s in range(semanas):   # columnas por semana
-        x = izq + s * col
-        o.append(f'<rect x="{x:.1f}" y="{cab - 22}" width="{col:.1f}" height="{alto - cab - 28}" fill="currentColor" '
-                 f'fill-opacity="{.04 if s % 2 else .0}"/><text x="{x + col / 2:.1f}" y="{cab - 8}" text-anchor="middle" '
-                 f'font-size="11" opacity=".7">{t("S")}{s + 1}</text>')
-    for nombre, semana in hitos:   # hitos arriba, con linea punteada hacia abajo
-        x = izq + semana * col
-        o.append(f'<path d="M{x:.1f} {cab - 50}l7 7l-7 7l-7 -7z" fill="#d97706"/>'
-                 f'<line x1="{x:.1f}" y1="{cab - 36}" x2="{x:.1f}" y2="{alto - 30}" stroke="#d97706" stroke-dasharray="4 4"/>'
-                 f'<text x="{x + 10:.1f}" y="{cab - 39}" font-size="11" font-weight="600">{e(nombre)}</text>')
-    for i, (nombre, fase, ini, dur) in enumerate(tareas):
-        y = cab + i * fila
-        o.append(f'<text x="{izq - 12}" y="{y + 19}" text-anchor="end">{e(nombre)}</text>'
-                 f'<rect x="{izq + ini * col + 2:.1f}" y="{y + 6}" width="{max(dur * col - 4, 6):.1f}" height="{fila - 12}" rx="5" '
-                 f'fill="{FASES[fase]}"/>')
-    x = izq
-    for fase, color in FASES.items():   # leyenda
-        o.append(f'<rect x="{x}" y="{alto - 22}" width="12" height="12" rx="3" fill="{color}"/>'
-                 f'<text x="{x + 18}" y="{alto - 12}" font-size="11">{e(t(fase))}</text>')
-        x += 30 + 7 * len(t(fase))
-    o.append(f'<path d="M{x + 6} {alto - 22}l6 6l-6 6l-6 -6z" fill="#d97706"/><text x="{x + 18}" y="{alto - 12}" font-size="11">{t("Hito")}</text>')
-    return "".join(o) + "</g></svg>"
+    pct = lambda s: f"{100 * s / semanas:.2f}%"  # noqa: E731
+    # Cada hito va en la primera fila donde no choca, medido en el ancho minimo; cerca del borde derecho se escribe hacia la izquierda.
+    ocupado, colocados = [], []
+    for nombre, semana in hitos:
+        x, largo = MINIMO * semana / semanas, mide(nombre, CHICA) + 26
+        izq = x + largo > MINIMO
+        ini, fin = (x - largo, x + 10) if izq else (x - 10, x + largo)
+        fila = next((i for i, f in enumerate(ocupado) if all(fin < a or ini > b for a, b in f)), len(ocupado))
+        if fila == len(ocupado):
+            ocupado.append([])
+        ocupado[fila].append((ini, fin))
+        colocados.append((nombre, semana, fila, izq))
+    paso, cab = 34, 24 * len(ocupado) + 34
+    alto = cab + paso * len(tareas) + 6
+    base = f'font-family="{FUENTE}" font-size="{NORMAL}" fill="currentColor"'
+    nombres = "".join(f'<text x="{ETIQUETAS - 12}" y="{cab + i * paso + 22}" text-anchor="end">{e(n)}</text>' for i, (n, *_) in enumerate(tareas))
+    o = []
+    for s in range(semanas):
+        o.append(f'<rect x="{pct(s)}" y="{cab - 24}" width="{pct(1)}" height="{alto - cab + 24}" fill="currentColor" fill-opacity="{.06 if s % 2 else 0}"/>'
+                 f'<text x="{pct(s + .5)}" y="{cab - 7}" text-anchor="middle" font-size="{CHICA}" opacity=".8">{t("S")}{s + 1}</text>')
+    for i, (_, fase, ini, dur) in enumerate(tareas):
+        o.append(f'<rect x="{pct(ini)}" y="{cab + i * paso + 6}" width="{pct(dur)}" height="{paso - 12}" rx="5" fill="var(--c{FASES[fase]})"/>')
+    for nombre, semana, fila, izq in colocados:
+        y = 14 + fila * 24
+        o.append(f'<svg x="{pct(semana)}" overflow="visible"><path d="M0 {y + 8}V{alto}" stroke="currentColor" stroke-opacity=".55" stroke-dasharray="4 4"/>'
+                 f'<path d="M0 {y - 7}l7 7l-7 7l-7 -7z" fill="var(--hito)"/>'
+                 f'<text x="{-12 if izq else 12}" y="{y + 5}" text-anchor="{"end" if izq else "start"}" font-size="{CHICA}" font-weight="600">{e(nombre)}</text></svg>')
+    leyenda = "".join(f'<span style="--c:var(--c{n})">{t(f)}</span>' for f, n in FASES.items()) + f'<span class="hito">{t("Hito")}</span>'
+    return (f'<div class="gantt" style="grid-template-columns:{ETIQUETAS}px minmax({MINIMO}px,1fr)">'
+            f'<svg style="--alto:{alto}px" aria-hidden="true"><g {base}>{nombres}</g></svg>'
+            f'<svg style="--alto:{alto}px" role="img" aria-label="{e(aria)}"><g {base}>{"".join(o)}</g></svg></div>'
+            f'<div class="lane-legend">{leyenda}</div>')

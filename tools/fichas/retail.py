@@ -64,7 +64,7 @@ FICHA = {
                    ("Tienda web", "Construcción", 2, 1.25), ("Pruebas con base real", "Pruebas", 2, 1.75),
                    ("Cascada y rollback", "Producción", 3.5, 1), ("Cierre diario asistido", "Operación", 4.5, 0.5)],
         "hitos": [("Buscador listo", 1.75), ("1.ª venta contabilizada", 2.75), ("En producción", 4.5)],
-        "pie": "Cada color es una fase; los rombos naranjas son hitos que se presentan a comercial y a finanzas.",
+        "pie": "Cada color es una fase; los rombos son hitos que se presentan a comercial y a finanzas.",
         "ceremonias": [("Planificación", "Cada 2 semanas, 1 h", "Elegir qué regla de negocio se implementa y cómo se prueba."),
                        ("Daily", "Diario, 15 min", "Destrabar dependencias entre buscador, pedidos y tienda."),
                        ("Revisión con finanzas", "Fin de sprint, 45 min", "El contador valida asientos reales generados por la tienda."),

@@ -64,7 +64,7 @@ FICHA = {
                    ("API en Node", "Construcción", 1.5, 0.75), ("Pruebas de punta a punta", "Pruebas", 1.5, 1.5),
                    ("Cascada y rollback", "Producción", 2.5, 1), ("Alertas de retraso", "Operación", 3.5, 0.5)],
         "hitos": [("Primer play contado", 1.5), ("Anti-bots", 2.25), ("En producción", 3.5)],
-        "pie": "Cada color es una fase; los rombos naranjas son hitos que se muestran al equipo editorial.",
+        "pie": "Cada color es una fase; los rombos son hitos que se muestran al equipo editorial.",
         "ceremonias": [("Planificación", "Cada 2 semanas, 1 h", "Elegir qué regla de negocio se implementa y cómo se prueba."),
                        ("Daily", "Diario, 15 min", "Destrabar dependencias entre los equipos de Go, Java y Node."),
                        ("Revisión", "Fin de sprint, 45 min", "El equipo editorial ve el ranking en vivo con datos de prueba."),

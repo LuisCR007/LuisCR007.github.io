@@ -67,7 +67,7 @@ FICHA = {
                    ("Tests and quality", "Pruebas", 1, 6), ("Databricks and Bedrock", "Producción", 6, 1),
                    ("Daily orchestration", "Operación", 7, 1)],
         "hitos": [("Trusted data", 2), ("Migration closed", 3), ("Model approved", 5), ("Cloud pilot", 7)],
-        "pie": "Each color is a phase; orange diamonds are milestones presented to the academic committee.",
+        "pie": "Each color is a phase; diamonds are milestones presented to the academic committee.",
         "ceremonias": [("Planning", "Every week, 1 h", "Choose which source or data product is delivered."),
                        ("Daily", "Daily, 15 min", "Unblock: source access, schemas that changed."),
                        ("Review", "End of sprint, 1 h", "Student welfare and the committee see the data and the model."),

@@ -71,7 +71,7 @@ FICHA = {
                    ("Gates and tests", "Pruebas", 2, 2.5), ("Cascade and rollback", "Producción", 4, 1),
                    ("Pilot on a real section", "Operación", 5, 1)],
         "hitos": [("Baseline", 1.5), ("Models approved", 3), ("In production", 5)],
-        "pie": "Each color is a phase; orange diamonds are milestones presented to the maintenance supervisor.",
+        "pie": "Each color is a phase; diamonds are milestones presented to the maintenance supervisor.",
         "ceremonias": [("Sprint planning", "Every 2 weeks, 1 h", "Choose which defect or component to tackle and how it will be measured."),
                        ("Daily", "Daily, 15 min", "Unblock: who is stuck and who helps."),
                        ("Refinement", "Weekly, 45 min", "Review doubtful photos and adjust severity rules."),

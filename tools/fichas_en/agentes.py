@@ -66,7 +66,7 @@ FICHA = {
                    ("Security and evaluation", "Pruebas", 3, 2), ("Operations and telemetry", "Producción", 5, 1),
                    ("GraphRAG and dashboards", "Operación", 6, 1), ("Model benchmark", "Operación", 7, 1)],
         "hitos": [("Gateway with identity", 2), ("Human approval", 3), ("Measured RAG", 4), ("In operation", 6)],
-        "pie": "Each color is a phase; orange diamonds are milestones presented to the risk committee.",
+        "pie": "Each color is a phase; diamonds are milestones presented to the risk committee.",
         "ceremonias": [("Planning", "Every week, 1 h", "Choose which risk or use case to tackle, with its metric."),
                        ("Daily", "Daily, 15 min", "Unblock: vendor quotas, cloud permissions."),
                        ("Review", "End of sprint, 1 h", "HR and Legal test the agent with real cases."),
