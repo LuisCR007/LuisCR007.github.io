@@ -93,6 +93,7 @@ FICHA = {
         ("Vulnerabilidades en Go", "Fallas en librerías que el código realmente usa", "govulncheck"),
         ("Vulnerabilidades en Node", "Librerías con fallas conocidas", "npm audit"),
         ("Imágenes", "Fallas críticas en Tomcat, Netty, sistema operativo", "Trivy"),
+        ("Carga con usuarios simultáneos", "Una versión que cuenta bien pero responde tarde", "k6: 20 usuarios a la vez, antes de producción"),
     ],
     "produccion": {
         "etapas": [("PR", "", "Go · Java · Node", ["Unitarias", "Vulnerabilidades"]), ("PR", "", "Imágenes", ["Trivy en las 3"]),
@@ -108,6 +109,7 @@ FICHA = {
                  ("Saltos de menos de 30 s contados", "Todos", "0"),
                  ("Datos personales en el sistema", "Posibles", "0 (rechazo en la entrada)"),
                  ("Rankings disponibles", "Uno global", "Global + uno por país"),
+                 ("20 usuarios a la vez: 95 de cada 100 respuestas", "1,01 s en la primera prueba", "En menos de 0,02 s, con 0 errores en 2 955 peticiones"),
                  ("Calidad de las 10 canciones sugeridas (de 0 a 1)", "0,145 (repetir lo que cada persona más escucha)", "0,164"),
                  ("Preguntas nuevas que el asistente entiende", "42 de 100 (por palabras clave)", "96 de 100 (por significado)")],
         "okrs": [("O1. La portada muestra lo de ahora", "Play visible en menos de 60 s", "Segundos", True),
@@ -123,6 +125,7 @@ FICHA = {
         ("¿Y si un reintento cuenta dos veces?", "La revisión cruzada encontró tres formas en que el conteo podía duplicarse o retroceder tras una falla. Se corrigieron en cuatro rondas, y hoy cada caso tiene su prueba."),
         ("¿Y si el recomendador parece mejor de lo que es?", "Pasó: contra «lo más popular» ganaba 8 a 1. Contra «repetir tus favoritas», la comparación justa, la ventaja es de 13 %. Se publica la justa."),
         ("¿Y si el asistente solo funciona en la demo?", "Pasó: marcaba 100 % con las preguntas usadas para construirlo. Con 24 preguntas nuevas bajó a 42 %: rechazaba a quien escribía «no me acuerdo de mi clave». Se rediseñó para entender el significado y subió a 96 %, medido con esas mismas 24, que nunca se usan para ajustar."),
+        ("¿Y si la versión nueva funciona pero es lenta?", "Pasó: las pruebas salían bien, pero con 20 usuarios a la vez cada play tardaba 1 segundo, porque el servicio esperaba para enviar los mensajes en grupo. La prueba de carga frenó la salida antes de producción. Hoy espera 10 milésimas."),
         ("¿Y si los bots rotan de cuenta?", "El anti-bots frena la repetición; la rotación se ve como un pico y el equipo editorial la deriva a antifraude."),
     ],
     "recomendaciones": [

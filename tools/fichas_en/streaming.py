@@ -92,6 +92,7 @@ FICHA = {
         ("Go vulnerabilities", "Flaws in libraries the code actually uses", "govulncheck"),
         ("Node vulnerabilities", "Libraries with known flaws", "npm audit"),
         ("Images", "Critical flaws in Tomcat, Netty, the OS", "Trivy"),
+        ("Load with simultaneous users", "A version that counts right but answers late", "k6: 20 users at once, before production"),
     ],
     "produccion": {
         "etapas": [("PR", "", "Go · Java · Node", ["Unit tests", "Vulnerabilities"]), ("PR", "", "Images", ["Trivy on all 3"]),
@@ -107,6 +108,7 @@ FICHA = {
                  ("Skips under 30 s counted", "All", "0"),
                  ("Personal data in the system", "Possible", "0 (rejected at the input)"),
                  ("Rankings available", "One global", "Global + one per country"),
+                 ("20 users at once: 95 of every 100 responses", "1.01 s in the first test", "Under 0.02 s, with 0 errors in 2,955 requests"),
                  ("Quality of the 10 suggested songs (0 to 1)", "0.145 (repeating what each person plays most)", "0.164"),
                  ("New questions the assistant understands", "42 of 100 (by keywords)", "96 of 100 (by meaning)")],
         "okrs": [("O1. The homepage shows what is happening now", "Play visible in under 60 s", "Seconds", True),
@@ -122,6 +124,7 @@ FICHA = {
         ("What if a retry counts twice?", "The cross-review found three ways the count could double or go backwards after a failure. They were fixed over four rounds, and each case now has its test."),
         ("What if the recommender looks better than it is?", "It happened: against “the most popular” it won 8 to 1. Against “repeating your favorites”, the fair comparison, the edge is 13%. The fair one is published."),
         ("What if the assistant only works in the demo?", "It happened: it scored 100% on the questions used to build it. With 24 new questions it dropped to 42%: it turned away people who wrote “I can't remember my password”. It was redesigned to understand meaning and rose to 96%, measured on those same 24, which are never used for tuning."),
+        ("What if the new version works but is slow?", "It happened: the tests passed, but with 20 users at once each play took 1 second, because the service waited to send messages in groups. The load test stopped the release before production. Today it waits 10 thousandths of a second."),
         ("What if bots rotate accounts?", "The anti-bot stops repetition; rotation shows up as a spike and the editorial team sends it to anti-fraud."),
     ],
     "recomendaciones": [
