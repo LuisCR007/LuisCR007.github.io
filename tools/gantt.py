@@ -39,7 +39,7 @@ def gantt(semanas: int, tareas: list[tuple[str, str, float, float]], hitos: list
         o.append(f'<rect x="{pct(ini)}" y="{cab + i * paso + 6}" width="{pct(dur)}" height="{paso - 12}" rx="5" fill="var(--c{FASES[fase]})"/>')
     for nombre, semana, fila, izq in colocados:
         y = 14 + fila * 24
-        o.append(f'<svg x="{pct(semana)}" overflow="visible"><path d="M0 {y + 8}V{alto}" stroke="currentColor" stroke-opacity=".55" stroke-dasharray="4 4"/>'
+        o.append(f'<svg x="{pct(semana)}" overflow="visible" role="presentation"><path d="M0 {y + 8}V{alto}" stroke="currentColor" stroke-opacity=".55" stroke-dasharray="4 4"/>'
                  f'<path d="M0 {y - 7}l7 7l-7 7l-7 -7z" fill="var(--hito)"/>'
                  f'<text x="{-12 if izq else 12}" y="{y + 5}" text-anchor="{"end" if izq else "start"}" font-size="{CHICA}" font-weight="600">{e(nombre)}</text></svg>')
     leyenda = "".join(f'<span style="--c:var(--c{n})">{t(f)}</span>' for f, n in FASES.items()) + f'<span class="hito">{t("Hito")}</span>'
