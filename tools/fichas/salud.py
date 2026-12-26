@@ -134,7 +134,7 @@ FICHA = {
     "stack": {
         "Datos y modelo": ["Python 3.12", "pandas", "scikit-learn", "R (glm)", "Equidad por grupo"],
         "Servicio": ["FastAPI", "Pydantic", "FHIR R4", "SNOMED CT"],
-        "Visualización y avisos": ["Power BI (PBIP como código)", "DAX", "Webhook para Power Automate o n8n"],
+        "Visualización y avisos": ["Grafana Cloud", "BigQuery", "Power BI (PBIP como código)", "DAX", "Webhook para Power Automate o n8n"],
         "Operación": ["Docker", "Kubernetes", "GitHub Actions", "Trivy", "bandit", "pip-audit"],
         "Marcos de referencia": ["ISO/IEC 42001", "ISO 14971", "ISO/IEC 25010", "ISO/IEC 27001", "ITIL 4", "Ley 29733"],
     },

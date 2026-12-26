@@ -149,7 +149,7 @@ FICHA = {
         "Servicios": ["Rust 1.100", "axum", "tokio", ".NET 10", "C# 14", "ASP.NET Core Minimal APIs", "Npgsql", "Angular 22", "TypeScript", "Signals"],
         "Datos": ["PostgreSQL 17", "NUMERIC exacto", "CHECK constraints", "BM25", "Distancia de Damerau", "Redis", "Debezium", "Kafka", "Snowflake (Terraform)"],
         "Asesor de ventas": ["LangGraph", "Multiagente", "RAG híbrido", "FastEmbed", "FastAPI", "Claude API (opcional)", "k6"],
-        "Ventas y marketing": ["Reglas de asociación (lift)", "Segmentación RFM", "n8n", "Power BI (PBIP como código)", "DAX"],
+        "Ventas y marketing": ["Reglas de asociación (lift)", "Segmentación RFM", "n8n", "Grafana Cloud", "BigQuery", "Power BI (PBIP como código)", "DAX"],
         "Calidad y operación": ["xUnit v3", "cargo test", "clippy", "cargo audit", "npm audit", "Trivy", "nginx", "Playwright", "Docker", "Kubernetes", "GitHub Actions"],
         "Marcos de referencia": ["ITIL 4", "ISO 9001", "ISO/IEC 25010", "ISO/IEC 27001", "PMBOK 7", "SUNAT UBL 2.1"],
     },

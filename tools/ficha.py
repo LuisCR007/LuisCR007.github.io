@@ -63,6 +63,22 @@ def svg_de(script: str, lang: str = "es") -> str:
     return traducir_aria(svg) if lang == "en" else svg
 
 
+SITIO = "https://luiscr007.github.io/"
+# Tableros publicos de Grafana Cloud. shortcut: BigQuery sin facturacion borra las tablas a los 60 dias; recargar antes del 2027-02-23.
+TABLEROS = {"retail": "27f4e6c6f55b4508bb0138fee474a119", "salud": "8e72aca14df04dfc9be70746545b8e69"}
+
+
+def tablero(slug: str, lang: str, base: str) -> str:
+    if slug not in TABLEROS:
+        return ""
+    url = f"https://luckyreindeer1697.grafana.net/public-dashboards/{TABLEROS[slug]}"
+    titulo, abrir, pie, alt = (("Live dashboard", "Open the live dashboard", "Grafana Cloud reading BigQuery, with synthetic data. Dashboard text is in Spanish. No account needed.", "Screenshot of the dashboard")
+                               if lang == "en" else
+                               ("Tablero en vivo", "Abrir el tablero en vivo", "Grafana Cloud leyendo BigQuery, con datos sintéticos. No necesitas cuenta.", "Captura del tablero"))
+    return (f'<h3 class=h3s id="tablero">{titulo}</h3><figure><a href="{url}"><img src="{base}assets/tablero-{slug}.png" width="1440" height="1070" loading="lazy" '
+            f'alt="{alt}" style="width:100%;height:auto;border-radius:10px"></a><figcaption>{pie} <a href="{url}">{abrir}</a></figcaption></figure>')
+
+
 def tabla(cabecera: list[str], filas: list[list[str]], clases: list[str] | None = None) -> str:
     cuerpo = "".join(f'<tr{f" class={chr(34)}{clases[i]}{chr(34)}" if clases and clases[i] else ""}>' + "".join(f"<td>{c}</td>" for c in f) + "</tr>"
                      for i, f in enumerate(filas))
@@ -131,6 +147,7 @@ def render(f: dict, lang: str = "es") -> str:
     slug = f["ruta"].strip("/").split("/")[-1]
     cuerpos["resumen"] += bloque_roles(slug, lang, dict(nombres))
     cuerpos["negocio"] += historias(slug, lang, tabla)
+    cuerpos["resultados"] += tablero(slug, lang, base)
     cuerpos["stack"] = practicas(slug, lang, tabla) + cuerpos["stack"]
     main = "".join(seccion(i, titulos.get(i, t), s.get(i, ""), cuerpos[i]) for i, t in nombres)
     nav = "".join(f'<a href="#{i}">{t}</a>' for i, t in nombres)
@@ -143,6 +160,12 @@ def render(f: dict, lang: str = "es") -> str:
 <title>{e(f["titulo"])} · Luis Carrión</title>
 <link rel="alternate" hreflang="{"es" if lang == "en" else "en"}" href="{otro}">
 <meta name="description" content="{e(f["descripcion"])}">
+<meta property="og:type" content="article">
+<meta property="og:title" content="{e(f["titulo"])} · Luis Carrión">
+<meta property="og:description" content="{e(f["descripcion"])}">
+<meta property="og:url" content="{SITIO}{f["ruta"].strip("/")}/">
+<meta property="og:image" content="{SITIO}assets/vista-previa.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">

@@ -133,7 +133,7 @@ FICHA = {
     "stack": {
         "Data and model": ["Python 3.12", "pandas", "scikit-learn", "R (glm)", "Per-group fairness"],
         "Service": ["FastAPI", "Pydantic", "FHIR R4", "SNOMED CT"],
-        "Dashboards and alerts": ["Power BI (PBIP as code)", "DAX", "Webhook for Power Automate or n8n"],
+        "Dashboards and alerts": ["Grafana Cloud", "BigQuery", "Power BI (PBIP as code)", "DAX", "Webhook for Power Automate or n8n"],
         "Operations": ["Docker", "Kubernetes", "GitHub Actions", "Trivy", "bandit", "pip-audit"],
         "Reference frameworks": ["ISO/IEC 42001", "ISO 14971", "ISO/IEC 25010", "ISO/IEC 27001", "ITIL 4", "Peru Law 29733"],
     },

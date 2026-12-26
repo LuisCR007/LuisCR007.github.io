@@ -139,7 +139,8 @@ PRACTICAS = {
         ("Datos personales (PII)", "Si llega un DNI, la API rechaza la petición: el dato nunca se guarda.", "ok"),
         ("Control de calidad (QA)", "Pruebas automáticas del modelo, de la API y de la justicia entre grupos.", "ok"),
         ("DevSecOps", "bandit, pip-audit y Trivy en cada cambio.", "ok"),
-        ("Business Intelligence y avisos", "Tablero de Power BI como código y alerta hacia Power Automate o n8n.", "dis")],
+        ("Business Intelligence", "Tablero público en Grafana Cloud con datos en BigQuery.", "ok"),
+        ("Power BI y avisos", "Tablero de Power BI como código y alerta hacia Power Automate o n8n.", "dis")],
         "en": [
         ("Architecture · single service", "One API: at this size, splitting it into microservices would only add cost.", "ok"),
         ("Backend", "FastAPI with strict validation (Pydantic) and FHIR responses.", "ok"),
@@ -148,7 +149,8 @@ PRACTICAS = {
         ("Personal data (PII)", "If a national ID arrives, the API rejects the request: the data is never stored.", "ok"),
         ("Quality assurance (QA)", "Automated tests of the model, the API and fairness between groups.", "ok"),
         ("DevSecOps", "bandit, pip-audit and Trivy on every change.", "ok"),
-        ("Business Intelligence and alerts", "Power BI dashboard as code and an alert to Power Automate or n8n.", "dis")]},
+        ("Business Intelligence", "Public Grafana Cloud dashboard reading BigQuery.", "ok"),
+        ("Power BI and alerts", "Power BI dashboard as code and an alert to Power Automate or n8n.", "dis")]},
     "retail": {"es": [
         ("Arquitectura · microservicios", "Buscador, pedidos y asesor por separado: si uno se cae, los otros siguen.", "ok"),
         ("Frontend", "Angular 22 con TypeScript y RxJS, servido por nginx.", "ok"),
@@ -157,7 +159,8 @@ PRACTICAS = {
         ("Control de calidad (QA)", "Pruebas unitarias, compra completa en el navegador (Playwright) y carga (k6).", "ok"),
         ("DevSecOps", "Contraseñas fuera del código; cargo audit, NuGet, npm audit y Trivy en cada cambio.", "ok"),
         ("DataOps", "Debezium copia cada cambio de PostgreSQL hacia Snowflake, sin tocar la tienda.", "dis"),
-        ("Business Intelligence", "Tablero de Power BI como código: ventas, margen, devoluciones y stock.", "dis"),
+        ("Business Intelligence", "Tablero público en Grafana Cloud con datos en BigQuery.", "ok"),
+        ("Power BI", "Modelo como código: ventas, margen, devoluciones y stock.", "dis"),
         ("Automatización", "Flujos de n8n para aviso de stock bajo y pedido de reseña.", "dis")],
         "en": [
         ("Architecture · microservices", "Search, orders and advisor are separate: if one goes down, the others keep running.", "ok"),
@@ -167,7 +170,8 @@ PRACTICAS = {
         ("Quality assurance (QA)", "Unit tests, a full purchase in the browser (Playwright) and load tests (k6).", "ok"),
         ("DevSecOps", "Passwords outside the code; cargo audit, NuGet, npm audit and Trivy on every change.", "ok"),
         ("DataOps", "Debezium copies every PostgreSQL change to Snowflake without touching the store.", "dis"),
-        ("Business Intelligence", "Power BI dashboard as code: sales, margin, returns and stock.", "dis"),
+        ("Business Intelligence", "Public Grafana Cloud dashboard reading BigQuery.", "ok"),
+        ("Power BI", "Model as code: sales, margin, returns and stock.", "dis"),
         ("Automation", "n8n flows for low-stock alerts and review requests.", "dis")]},
     "vision": {"es": [
         ("Arquitectura · orquestador y subagentes", "Uno coordina y tres hacen: detectar, buscar la norma y redactar.", "ok"),
