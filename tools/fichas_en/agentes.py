@@ -135,7 +135,7 @@ FICHA = {
         "Agents and AI": ["LangGraph", "MCP", "A2A", "Hybrid RAG", "GraphRAG", "Claude", "Gemini", "Groq", "Azure OpenAI", "Amazon Bedrock", "Ollama", "Azure AI Foundry"],
         "Agent frameworks and search": ["LangChain", "CrewAI", "pgvector", "Qdrant", "Pinecone (adapter)"],
         "Security": ["RBAC", "OIDC", "Entra ID", "Keycloak", "HashiCorp Vault", "Key Vault", "Kong (API gateway)", "Presidio (personal data)", "garak", "PyRIT", "gitleaks", "bandit", "pip-audit", "Trivy"],
-        "Operations": ["OpenTelemetry", "Docker", "Terraform", "GitHub Actions", "PostgreSQL", "Power Automate", "Power Apps", "Hexagonal architecture"],
+        "Operations": ["OpenTelemetry", "Docker", "Google Cloud Run", "Terraform", "GitHub Actions", "PostgreSQL", "Power Automate", "Power Apps", "Hexagonal architecture"],
         "Reference frameworks": ["ISO/IEC 42001", "ISO/IEC 27001", "ISO/IEC 27701", "NIST AI RMF", "OWASP LLM Top 10", "ITIL 4", "Peru Law 29733"],
     },
 }

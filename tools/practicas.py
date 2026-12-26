@@ -86,7 +86,7 @@ PRACTICAS = {
         ("Datos personales (PII)", "DNI, RUC, correo y teléfono se tapan antes de llegar al modelo y a los registros (Presidio).", "ok"),
         ("Cifrado", "Avisos de aprobación firmados (HMAC). Claves de AWS KMS para registros e imágenes, como código.", "dis"),
         ("DevSecOps", "Cada cambio pasa por bandit, pip-audit, gitleaks y Trivy.", "ok"),
-        ("Infraestructura como código (IaC)", "Terraform para Azure y AWS.", "dis")],
+        ("Infraestructura como código (IaC)", "Terraform: Google Cloud en producción; Azure y AWS validados, sin desplegar.", "ok")],
         "en": [
         ("Architecture · hexagonal", "The rules do not know the provider: switching from Claude to Gemini is configuration.", "ok"),
         ("Backend", "FastAPI service with strict validation (Pydantic) and PostgreSQL.", "ok"),
@@ -96,7 +96,7 @@ PRACTICAS = {
         ("Personal data (PII)", "ID, tax number, email and phone are masked before reaching the model and the logs (Presidio).", "ok"),
         ("Encryption", "Signed approval notices (HMAC). AWS KMS keys for logs and images, as code.", "dis"),
         ("DevSecOps", "Every change goes through bandit, pip-audit, gitleaks and Trivy.", "ok"),
-        ("Infrastructure as code (IaC)", "Terraform for Azure and AWS.", "dis")]},
+        ("Infrastructure as code (IaC)", "Terraform: Google Cloud in production; Azure and AWS validated, not deployed.", "ok")]},
     "lakehouse": {"es": [
         ("Arquitectura · medallón", "Tres capas: datos crudos, limpios y listos para negocio.", "ok"),
         ("DataOps", "Reglas de calidad que detienen el proceso, y dos motores (Spark y dbt) que deben coincidir fila por fila.", "ok"),

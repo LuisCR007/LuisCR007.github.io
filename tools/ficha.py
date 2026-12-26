@@ -71,18 +71,22 @@ TABLEROS = {"retail": "27f4e6c6f55b4508bb0138fee474a119", "salud": "8e72aca14df0
 # Servicios publicos en Cloud Run (proyecto portafolio-prod). Se apagan solos sin visitas.
 EN_VIVO = {"retail": ("https://tienda-mw5t276tlq-uc.a.run.app", "Abrir la tienda en vivo", "Open the live store"),
            "salud": ("https://tamizaje-mw5t276tlq-uc.a.run.app/docs", "Probar la API en vivo", "Try the live API"),
-           "vision": ("https://inspeccion-mw5t276tlq-uc.a.run.app/docs", "Probar la API en vivo", "Try the live API")}
+           "vision": ("https://inspeccion-mw5t276tlq-uc.a.run.app/docs", "Probar la API en vivo", "Try the live API"),
+           "agentes": ("https://agentes-mw5t276tlq-uc.a.run.app/salud", "Ver el estado del servicio en vivo", "See the live service status")}
 
 
 def en_vivo(slug: str, lang: str) -> str:
     if slug not in EN_VIVO:
         return ""
     url, es, en = EN_VIVO[slug]
+    # la API de agentes no es para visitantes: sin token responde 401
+    token = "" if slug != "agentes" else (" Everything except the status page needs a token with a role; without one, the answer is 401." if lang == "en" else
+                                          " Salvo el estado, todo pide un token con rol; sin él, la respuesta es 401.")
     if lang == "en":
         return (f'<h3 class=h3s id="en-vivo">Running in the cloud</h3><p>It runs on Google Cloud with synthetic data. A new version gets no visitors until it passes the same customer test, '
-                f'and a spending cap disconnects billing. It sleeps when idle, so the first visit can take up to a minute.</p><p><a class="btn" href="{url}">{en}</a></p>')
+                f'and a spending cap disconnects billing. It sleeps when idle, so the first visit can take up to a minute.{token}</p><p><a class="btn" href="{url}">{en}</a></p>')
     return (f'<h3 class=h3s id="en-vivo">Funcionando en la nube</h3><p>Corre en Google Cloud con datos sintéticos. Una versión nueva no recibe visitas hasta pasar la misma prueba de cliente, '
-            f'y un tope de gasto desconecta la facturación. Sin visitas se duerme: la primera puede tardar hasta un minuto.</p><p><a class="btn" href="{url}">{es}</a></p>')
+            f'y un tope de gasto desconecta la facturación. Sin visitas se duerme: la primera puede tardar hasta un minuto.{token}</p><p><a class="btn" href="{url}">{es}</a></p>')
 
 
 def tablero(slug: str, lang: str, base: str) -> str:
