@@ -4,9 +4,9 @@ FICHA = {
     "titulo": "Tienda en línea que encuentra y contabiliza sola",
     "kicker": "Proyecto 5 de 6 · Retail · Comercio electrónico y contabilidad",
     "descripcion": "Un buscador que entiende errores de tipeo y una caja que registra cada venta con su asiento contable en el mismo instante.",
-    "lead": "El cliente encuentra el taladro aunque escriba «talador». Cada venta queda contabilizada al momento, con el IGV bien calculado y sin cobros dobles.",
+    "lead": "El cliente encuentra el taladro aunque escriba «talador». Cada venta queda contabilizada al momento, con el IGV bien calculado y sin cobros dobles. <a href='https://github.com/LuisCR007/retail-ai-platform'>Ver el código en GitHub</a>.",
     "tags": ["Rust", ".NET 10 · C#", "Angular 22", "PostgreSQL", "nginx", "Docker", "Kubernetes", "GitHub Actions"],
-    "pie": "Datos 100 % sintéticos (cadena ferretera y marcas ficticias) · Código disponible a pedido en procesos de selección",
+    "pie": "Datos 100 % sintéticos (cadena ferretera y marcas ficticias) · <a href='https://github.com/LuisCR007/retail-ai-platform'>Código en GitHub</a>",
     "subtitulos": {
         "negocio": "De la búsqueda a la venta contabilizada, y el cierre diario del contador.",
         "solucion": "Tres caminos posibles; se eligió el que ataca las dos fugas: búsquedas fallidas y contabilidad tardía.",

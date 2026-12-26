@@ -3,9 +3,9 @@ FICHA = {
     "titulo": "An online store that finds and books every sale",
     "kicker": "Project 5 of 6 · Retail · E-commerce and accounting",
     "descripcion": "A search engine that understands typos and a checkout that records every sale with its journal entry at the same instant.",
-    "lead": "Customers find the drill even if they type «talador». Every sale is booked on the spot, with VAT calculated correctly and no double charges.",
+    "lead": "Customers find the drill even if they type «talador». Every sale is booked on the spot, with VAT calculated correctly and no double charges. <a href='https://github.com/LuisCR007/retail-ai-platform'>See the code on GitHub</a>.",
     "tags": ["Rust", ".NET 10 · C#", "Angular 22", "PostgreSQL", "nginx", "Docker", "Kubernetes", "GitHub Actions"],
-    "pie": "100% synthetic data (fictitious hardware chain and brands) · Code available on request during hiring processes",
+    "pie": "100% synthetic data (fictitious hardware chain and brands) · <a href='https://github.com/LuisCR007/retail-ai-platform'>Code on GitHub</a>",
     "subtitulos": {
         "negocio": "From search to a booked sale, plus the accountant's daily close.",
         "solucion": "Three possible paths; the chosen one plugs both leaks: failed searches and late bookkeeping.",
