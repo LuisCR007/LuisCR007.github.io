@@ -68,6 +68,23 @@ SITIO = "https://luiscr007.github.io/"
 TABLEROS = {"retail": "27f4e6c6f55b4508bb0138fee474a119", "salud": "8e72aca14df04dfc9be70746545b8e69"}
 
 
+# Servicios publicos en Cloud Run (proyecto portafolio-prod). Se apagan solos sin visitas.
+EN_VIVO = {"retail": ("https://tienda-mw5t276tlq-uc.a.run.app", "Abrir la tienda en vivo", "Open the live store"),
+           "salud": ("https://tamizaje-mw5t276tlq-uc.a.run.app/docs", "Probar la API en vivo", "Try the live API"),
+           "vision": ("https://inspeccion-mw5t276tlq-uc.a.run.app/docs", "Probar la API en vivo", "Try the live API")}
+
+
+def en_vivo(slug: str, lang: str) -> str:
+    if slug not in EN_VIVO:
+        return ""
+    url, es, en = EN_VIVO[slug]
+    if lang == "en":
+        return (f'<h3 class=h3s id="en-vivo">Running in the cloud</h3><p>It runs on Google Cloud with synthetic data. A new version gets no visitors until it passes the same customer test, '
+                f'and a spending cap disconnects billing. It sleeps when idle, so the first visit can take up to a minute.</p><p><a class="btn" href="{url}">{en}</a></p>')
+    return (f'<h3 class=h3s id="en-vivo">Funcionando en la nube</h3><p>Corre en Google Cloud con datos sintéticos. Una versión nueva no recibe visitas hasta pasar la misma prueba de cliente, '
+            f'y un tope de gasto desconecta la facturación. Sin visitas se duerme: la primera puede tardar hasta un minuto.</p><p><a class="btn" href="{url}">{es}</a></p>')
+
+
 def tablero(slug: str, lang: str, base: str) -> str:
     if slug not in TABLEROS:
         return ""
@@ -147,6 +164,7 @@ def render(f: dict, lang: str = "es") -> str:
     slug = f["ruta"].strip("/").split("/")[-1]
     cuerpos["resumen"] += bloque_roles(slug, lang, dict(nombres))
     cuerpos["negocio"] += historias(slug, lang, tabla)
+    cuerpos["produccion"] = en_vivo(slug, lang) + cuerpos["produccion"]
     cuerpos["resultados"] += tablero(slug, lang, base)
     cuerpos["stack"] = practicas(slug, lang, tabla) + cuerpos["stack"]
     main = "".join(seccion(i, titulos.get(i, t), s.get(i, ""), cuerpos[i]) for i, t in nombres)

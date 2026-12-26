@@ -4,7 +4,7 @@ FICHA = {
     "kicker": "Project 4 of 6 · Health · Machine learning",
     "descripcion": "Decide who to measure first in a health campaign, with a short questionnaire and no national ID.",
     "lead": "A 12-question questionnaire orders the line at a campaign: whoever is at higher risk of hypertension is measured first. No national ID, and the physician decides.",
-    "tags": ["Python", "scikit-learn", "R", "FastAPI", "FHIR", "Docker", "Kubernetes", "GitHub Actions"],
+    "tags": ["Python", "scikit-learn", "R", "FastAPI", "FHIR", "Docker", "Kubernetes", "Google Cloud Run", "Terraform", "GitHub Actions"],
     "pie": "100% synthetic data · Code available on request during hiring processes",
     "subtitulos": {
         "negocio": "Six areas, one goal: nobody with hypertension leaves the campaign unmeasured. A person makes the clinical decision.",
@@ -134,7 +134,7 @@ FICHA = {
         "Data and model": ["Python 3.12", "pandas", "scikit-learn", "R (glm)", "Per-group fairness"],
         "Service": ["FastAPI", "Pydantic", "FHIR R4", "SNOMED CT"],
         "Dashboards and alerts": ["Grafana Cloud", "BigQuery", "Power BI (PBIP as code)", "DAX", "Webhook for Power Automate or n8n"],
-        "Operations": ["Docker", "Kubernetes", "GitHub Actions", "Trivy", "bandit", "pip-audit"],
+        "Operations": ["Docker", "Kubernetes", "Google Cloud Run", "Terraform", "GitHub Actions", "Trivy", "bandit", "pip-audit"],
         "Reference frameworks": ["ISO/IEC 42001", "ISO 14971", "ISO/IEC 25010", "ISO/IEC 27001", "ITIL 4", "Peru Law 29733"],
     },
 }

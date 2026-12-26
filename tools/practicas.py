@@ -68,9 +68,11 @@ HISTORIAS = {
 # Filas iguales en todos los casos (van al final de la tabla).
 COMUNES = {"es": [
     ("Gestión · ágil + cascada (híbrido)", "Ágil para construir: tablero Kanban y entregas por etapa. Cascada para publicar: dev → test → prod, sin saltos.", "ok"),
+    ("Entrega en el cliente (Forward Deployed)", "Descubrir el problema, probar con datos, integrar, evaluar, asegurar, publicar y operar. Falta el último paso, medir el valor en uso: eso solo lo da un piloto con usuarios reales.", "ok"),
     ("Herramientas de equipo", "Aquí, el código, la revisión y la publicación viven en GitHub (pull requests y GitHub Actions). En una empresa, el tablero iría en Jira o Azure DevOps y la documentación en Confluence.", "eq")],
     "en": [
     ("Management · agile + waterfall (hybrid)", "Agile to build: Kanban board and staged deliveries. Waterfall to release: dev → test → prod, no skipping.", "ok"),
+    ("Delivery at the customer (Forward Deployed)", "Discover the problem, test with data, integrate, evaluate, secure, release and operate. The last step is missing, measuring value in use: only a pilot with real users can provide it.", "ok"),
     ("Team tools", "Here, code, review and release live in GitHub (pull requests and GitHub Actions). In a company, the board would go in Jira or Azure DevOps and the documentation in Confluence.", "eq")]}
 
 # (área, cómo se ve en este caso, estado)

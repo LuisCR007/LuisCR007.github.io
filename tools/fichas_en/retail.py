@@ -4,7 +4,7 @@ FICHA = {
     "kicker": "Project 5 of 6 · Retail · E-commerce and accounting",
     "descripcion": "A search engine that understands typos and a checkout that records every sale with its journal entry at the same instant.",
     "lead": "Customers find the drill even if they type «talador». Every sale is booked on the spot, with VAT calculated correctly and no double charges. <a href='https://github.com/LuisCR007/retail-ai-platform'>See the code on GitHub</a>.",
-    "tags": ["Rust", ".NET 10 · C#", "Angular 22", "PostgreSQL", "nginx", "Docker", "Kubernetes", "GitHub Actions"],
+    "tags": ["Rust", ".NET 10 · C#", "Angular 22", "PostgreSQL", "nginx", "Docker", "Kubernetes", "Google Cloud Run", "Terraform", "GitHub Actions"],
     "pie": "100% synthetic data (fictitious hardware chain and brands) · <a href='https://github.com/LuisCR007/retail-ai-platform'>Code on GitHub</a>",
     "subtitulos": {
         "negocio": "From search to a booked sale, plus the accountant's daily close.",
@@ -149,7 +149,7 @@ FICHA = {
         "Data": ["PostgreSQL 17", "Exact NUMERIC", "CHECK constraints", "BM25", "Damerau distance", "Redis", "Debezium", "Kafka", "Snowflake (Terraform)"],
         "Sales advisor": ["LangGraph", "Multi-agent", "Hybrid RAG", "FastEmbed", "FastAPI", "Claude API (optional)", "k6"],
         "Sales and marketing": ["Association rules (lift)", "RFM segmentation", "n8n", "Grafana Cloud", "BigQuery", "Power BI (PBIP as code)", "DAX"],
-        "Quality and operations": ["xUnit v3", "cargo test", "clippy", "cargo audit", "npm audit", "Trivy", "nginx", "Playwright", "Docker", "Kubernetes", "GitHub Actions"],
+        "Quality and operations": ["xUnit v3", "cargo test", "clippy", "cargo audit", "npm audit", "Trivy", "nginx", "Playwright", "Docker", "Kubernetes", "Google Cloud Run", "Terraform", "GitHub Actions"],
         "Reference frameworks": ["ITIL 4", "ISO 9001", "ISO/IEC 25010", "ISO/IEC 27001", "PMBOK 7", "SUNAT UBL 2.1"],
     },
 }

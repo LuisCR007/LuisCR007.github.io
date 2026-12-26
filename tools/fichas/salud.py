@@ -5,7 +5,7 @@ FICHA = {
     "kicker": "Proyecto 4 de 6 · Salud · Machine learning",
     "descripcion": "Decidir a quién medir primero en una campaña de salud, con un cuestionario corto, sin pedir DNI.",
     "lead": "Un cuestionario de 12 preguntas ordena la fila de una campaña: quien tiene más riesgo de hipertensión se mide primero. Sin DNI, y el médico decide.",
-    "tags": ["Python", "scikit-learn", "R", "FastAPI", "FHIR", "Docker", "Kubernetes", "GitHub Actions"],
+    "tags": ["Python", "scikit-learn", "R", "FastAPI", "FHIR", "Docker", "Kubernetes", "Google Cloud Run", "Terraform", "GitHub Actions"],
     "pie": "Datos 100 % sintéticos · Código disponible a pedido en procesos de selección",
     "subtitulos": {
         "negocio": "Seis áreas, un objetivo: que nadie con hipertensión salga de la campaña sin ser medido. La decisión clínica la toma una persona.",
@@ -135,7 +135,7 @@ FICHA = {
         "Datos y modelo": ["Python 3.12", "pandas", "scikit-learn", "R (glm)", "Equidad por grupo"],
         "Servicio": ["FastAPI", "Pydantic", "FHIR R4", "SNOMED CT"],
         "Visualización y avisos": ["Grafana Cloud", "BigQuery", "Power BI (PBIP como código)", "DAX", "Webhook para Power Automate o n8n"],
-        "Operación": ["Docker", "Kubernetes", "GitHub Actions", "Trivy", "bandit", "pip-audit"],
+        "Operación": ["Docker", "Kubernetes", "Google Cloud Run", "Terraform", "GitHub Actions", "Trivy", "bandit", "pip-audit"],
         "Marcos de referencia": ["ISO/IEC 42001", "ISO 14971", "ISO/IEC 25010", "ISO/IEC 27001", "ITIL 4", "Ley 29733"],
     },
 }

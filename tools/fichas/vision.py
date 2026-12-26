@@ -149,6 +149,6 @@ FICHA = {
         "Servicio": ["ONNX", "ONNX Runtime", "FastAPI", "C++17", "CMake"],
         "Agentes y datos": ["Orquestador + subagentes", "RAG", "PostgreSQL", "Búsqueda de texto completo", "MCP", "Claude API"],
         "Geodatos y automatización": ["GeoTIFF", "rasterio", "RPA", "pywinauto", "PostgreSQL"],
-        "Operación": ["Docker", "Kubernetes", "GitHub Actions", "Trivy", "bandit", "pip-audit", "ITIL 4", "ISO 55000", "ISO/IEC 42001", "ISO/IEC 25010"],
+        "Operación": ["Docker", "Kubernetes", "Google Cloud Run", "Terraform", "GitHub Actions", "Trivy", "bandit", "pip-audit", "ITIL 4", "ISO 55000", "ISO/IEC 42001", "ISO/IEC 25010"],
     },
 }

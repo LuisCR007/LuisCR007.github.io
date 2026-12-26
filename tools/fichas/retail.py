@@ -5,7 +5,7 @@ FICHA = {
     "kicker": "Proyecto 5 de 6 · Retail · Comercio electrónico y contabilidad",
     "descripcion": "Un buscador que entiende errores de tipeo y una caja que registra cada venta con su asiento contable en el mismo instante.",
     "lead": "El cliente encuentra el taladro aunque escriba «talador». Cada venta queda contabilizada al momento, con el IGV bien calculado y sin cobros dobles. <a href='https://github.com/LuisCR007/retail-ai-platform'>Ver el código en GitHub</a>.",
-    "tags": ["Rust", ".NET 10 · C#", "Angular 22", "PostgreSQL", "nginx", "Docker", "Kubernetes", "GitHub Actions"],
+    "tags": ["Rust", ".NET 10 · C#", "Angular 22", "PostgreSQL", "nginx", "Docker", "Kubernetes", "Google Cloud Run", "Terraform", "GitHub Actions"],
     "pie": "Datos 100 % sintéticos (cadena ferretera y marcas ficticias) · <a href='https://github.com/LuisCR007/retail-ai-platform'>Código en GitHub</a>",
     "subtitulos": {
         "negocio": "De la búsqueda a la venta contabilizada, y el cierre diario del contador.",
@@ -150,7 +150,7 @@ FICHA = {
         "Datos": ["PostgreSQL 17", "NUMERIC exacto", "CHECK constraints", "BM25", "Distancia de Damerau", "Redis", "Debezium", "Kafka", "Snowflake (Terraform)"],
         "Asesor de ventas": ["LangGraph", "Multiagente", "RAG híbrido", "FastEmbed", "FastAPI", "Claude API (opcional)", "k6"],
         "Ventas y marketing": ["Reglas de asociación (lift)", "Segmentación RFM", "n8n", "Grafana Cloud", "BigQuery", "Power BI (PBIP como código)", "DAX"],
-        "Calidad y operación": ["xUnit v3", "cargo test", "clippy", "cargo audit", "npm audit", "Trivy", "nginx", "Playwright", "Docker", "Kubernetes", "GitHub Actions"],
+        "Calidad y operación": ["xUnit v3", "cargo test", "clippy", "cargo audit", "npm audit", "Trivy", "nginx", "Playwright", "Docker", "Kubernetes", "Google Cloud Run", "Terraform", "GitHub Actions"],
         "Marcos de referencia": ["ITIL 4", "ISO 9001", "ISO/IEC 25010", "ISO/IEC 27001", "PMBOK 7", "SUNAT UBL 2.1"],
     },
 }
