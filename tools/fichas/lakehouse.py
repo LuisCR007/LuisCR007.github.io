@@ -55,7 +55,7 @@ FICHA = {
             ("Catálogo", "Quién puede ver qué, y de dónde viene cada dato.", "Unity Catalog, OpenLineage"),
             ("Modelo de deserción", "Marca a los estudiantes con más riesgo para que Bienestar los contacte.", "scikit-learn, MLflow"),
             ("Asistente", "Responde dudas de reglamento citando solo documentos certificados.", "RAG, Amazon Bedrock, Groq, Ollama"),
-            ("Orquestación", "Corre todo cada día y avisa si algo falla.", "Airflow (diario, reintentos y aviso de falla) y Databricks Asset Bundles"),
+            ("Orquestación", "Corre todos los pasos en orden y avisa si algo falla.", "Airflow (diario, reintentos y aviso de falla) y Databricks Asset Bundles"),
         ],
     },
     "datos": {"script": "er_lakehouse",

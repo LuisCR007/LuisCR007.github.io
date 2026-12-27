@@ -105,7 +105,7 @@ PRACTICAS = {
         ("Datos personales (PII)", "El DNI se convierte en huella irreversible y el correo se tapa antes de la capa limpia.", "ok"),
         ("Business Intelligence", "Tablero de Power BI como código, con 2 páginas. Falta abrirlo en Power BI Desktop.", "dis"),
         ("Cifrado", "Almacenamiento cifrado con clave propia (AWS KMS), como código.", "dis"),
-        ("Orquestación", "Flujo diario en Airflow.", "dis")],
+        ("Orquestación", "El flujo completo corrió en Airflow, 7 de 7 tareas. La repetición diaria está programada, sin servidor encendido.", "ok")],
         "en": [
         ("Architecture · medallion", "Three layers: raw data, clean data and business-ready data.", "ok"),
         ("DataOps", "Quality rules that stop the process, and two engines (Spark and dbt) that must match row by row.", "ok"),
@@ -114,7 +114,7 @@ PRACTICAS = {
         ("Personal data (PII)", "The national ID becomes an irreversible fingerprint and the email is masked before the clean layer.", "ok"),
         ("Business Intelligence", "Power BI dashboard as code, with 2 pages. It has yet to be opened in Power BI Desktop.", "dis"),
         ("Encryption", "Storage encrypted with a customer-managed key (AWS KMS), as code.", "dis"),
-        ("Orchestration", "Daily flow in Airflow.", "dis")]},
+        ("Orchestration", "The full flow ran in Airflow, 7 of 7 tasks. The daily schedule is defined, with no server kept running.", "ok")]},
     "streaming": {"es": [
         ("Arquitectura · eventos y microservicios", "Tres servicios que no se llaman entre sí: se pasan mensajes por Kafka.", "ok"),
         ("Backend", "Go para recibir, Java con Spring Boot para contar y Node con TypeScript para entregar.", "ok"),

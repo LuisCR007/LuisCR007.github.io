@@ -54,7 +54,7 @@ FICHA = {
             ("Catalog", "Who can see what, and where each piece of data comes from.", "Unity Catalog, OpenLineage"),
             ("Dropout model", "Flags the highest-risk students so Student welfare can contact them.", "scikit-learn, MLflow"),
             ("Assistant", "Answers regulation questions citing only certified documents.", "RAG, Amazon Bedrock, Groq, Ollama"),
-            ("Orchestration", "Runs everything daily and alerts if something fails.", "Airflow (daily, retries and failure alert) and Databricks Asset Bundles"),
+            ("Orchestration", "Runs every step in order and alerts if something fails.", "Airflow (daily, retries and failure alert) and Databricks Asset Bundles"),
         ],
     },
     "datos": {"script": "er_lakehouse",
