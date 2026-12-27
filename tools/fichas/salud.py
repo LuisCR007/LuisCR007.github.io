@@ -120,6 +120,7 @@ FICHA = {
         ("¿Y si la campaña es en una población distinta?", "El monitoreo de deriva lo detecta antes de confiar en el modelo: en una campaña simulada en un centro del adulto mayor, la edad dio PSI 4,7 (alerta); en una distrital, 0,03 (estable)."),
         ("¿Y si alguien envía un DNI?", "La API lo rechaza antes de tocar el modelo o el log."),
         ("¿Y si una librería trae una vulnerabilidad?", "Pasó: pip-audit encontró 7 fallas conocidas en la primera corrida y frenó todo. Se actualizó FastAPI y el pipeline pasó."),
+        ("¿Y si una versión nueva no arranca?", "Se ensayó en AWS: el servicio volvió solo a la versión anterior en 5 minutos, con 0 errores en 130 pedidos. En el primer intento no volvió, porque la versión buena aún no terminaba de instalarse. Ahora se espera a que termine antes de publicar otra."),
     ],
     "recomendaciones": [
         ("Piloto en un distrito", "Comparar cuántos hipertensos se detectan con y sin tamizaje, con el mismo número de mediciones."),
@@ -135,7 +136,7 @@ FICHA = {
         "Datos y modelo": ["Python 3.12", "pandas", "scikit-learn", "R (glm)", "Equidad por grupo"],
         "Servicio": ["FastAPI", "Pydantic", "FHIR R4", "SNOMED CT"],
         "Visualización y avisos": ["Grafana Cloud", "BigQuery", "Power BI (PBIP como código)", "DAX", "Webhook para Power Automate o n8n"],
-        "Operación": ["Docker", "Kubernetes", "Google Cloud Run", "Terraform", "GitHub Actions", "Trivy", "bandit", "pip-audit"],
+        "Operación": ["Docker", "Kubernetes", "Google Cloud Run", "AWS ECS Fargate", "Terraform", "GitHub Actions", "Trivy", "bandit", "pip-audit"],
         "Marcos de referencia": ["ISO/IEC 42001", "ISO 14971", "ISO/IEC 25010", "ISO/IEC 27001", "ITIL 4", "Ley 29733"],
     },
 }

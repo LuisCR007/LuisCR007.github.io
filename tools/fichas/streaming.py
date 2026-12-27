@@ -111,7 +111,8 @@ FICHA = {
                  ("Rankings disponibles", "Uno global", "Global + uno por país"),
                  ("20 usuarios a la vez: 95 de cada 100 respuestas", "1,01 s en la primera prueba", "En menos de 0,02 s, con 0 errores en 2 955 peticiones"),
                  ("Calidad de las 10 canciones sugeridas (de 0 a 1)", "0,145 (repetir lo que cada persona más escucha)", "0,164"),
-                 ("Preguntas nuevas que el asistente entiende", "42 de 100 (por palabras clave)", "96 de 100 (por significado)")],
+                 ("Preguntas nuevas que el asistente entiende", "42 de 100 (por palabras clave)", "96 de 100 (por significado)"),
+                 ("Versión sin servidores: reproducciones contadas", "—", "3 000 de 3 000 en 41 s, sin perder ninguna")],
         "okrs": [("O1. La portada muestra lo de ahora", "Play visible en menos de 60 s", "Segundos", True),
                  ("O1. La portada muestra lo de ahora", "0 versiones rotas en producción", "Rollback automático", True),
                  ("O2. Un ranking que no se compra", "Repeticiones de una cuenta cuentan 1 por minuto", "1", True),
@@ -144,7 +145,7 @@ FICHA = {
         "Recomendador": ["Python", "NumPy", "SciPy", "Filtrado colaborativo (ALS)", "NDCG y recall"],
         "Asistente": ["LangGraph", "Multiagente", "RAG híbrido", "FastEmbed", "PostgreSQL", "FastAPI", "Claude API (opcional)"],
         "Observabilidad y carga": ["Prometheus", "Grafana", "k6", "Looker Studio (diseño)"],
-        "Calidad y operación": ["JUnit 5", "Mockito", "node:test", "govulncheck", "npm audit", "Trivy", "Docker", "Kubernetes", "GitHub Actions", "Terraform", "AWS (EC2, CloudFront, ECR)"],
+        "Calidad y operación": ["JUnit 5", "Mockito", "node:test", "govulncheck", "npm audit", "Trivy", "Docker", "Kubernetes", "GitHub Actions", "Terraform", "AWS (EC2, CloudFront, ECR)", "API Gateway", "AWS Lambda", "SQS", "DynamoDB", "X-Ray"],
         "Marcos de referencia": ["ITIL 4", "SRE (SLO)", "ISO/IEC 25010", "ISO/IEC 27001", "FinOps"],
     },
 }

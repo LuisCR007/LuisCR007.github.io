@@ -117,7 +117,8 @@ FICHA = {
                  ("Areas classified correctly (F1)", "0.67 (classic method)", "0.95 (TensorFlow)"),
                  ("Cracks counted one by one (F1)", "0.75 (with false alarms)", "0.85 (26 of 26 found)"),
                  ("Orders typed by hand into the legacy system", "All", "0 (RPA robot with reconciliation)"),
-                 ("Urgent orders with human approval", "—", "100%")],
+                 ("Urgent orders with human approval", "—", "100%"),
+                 ("Training time of the crack model", "8 minutes (own PC)", "1 minute 39 s (GPU rented on AWS)")],
         "okrs": [("O1. Find the crack before it becomes a pothole", "Cracks marked ≥ 80%", "86%", True),
                  ("O1. Find the crack before it becomes a pothole", "Pothole accuracy ≥ 0.90", "0.97", True),
                  ("O2. Spend only where needed", "100% of P1 orders approved by a person", "100%", True),
@@ -148,6 +149,6 @@ FICHA = {
         "Service": ["ONNX", "ONNX Runtime", "FastAPI", "C++17", "CMake"],
         "Agents and data": ["Orchestrator + subagents", "RAG", "PostgreSQL", "Full-text search", "MCP", "Claude API"],
         "Geodata and automation": ["GeoTIFF", "rasterio", "RPA", "pywinauto", "PostgreSQL"],
-        "Operations": ["Docker", "Kubernetes", "Google Cloud Run", "Terraform", "GitHub Actions", "Trivy", "bandit", "pip-audit", "ITIL 4", "ISO 55000", "ISO/IEC 42001", "ISO/IEC 25010"],
+        "Operations": ["Docker", "Kubernetes", "Google Cloud Run", "AWS SageMaker", "Terraform", "GitHub Actions", "Trivy", "bandit", "pip-audit", "ITIL 4", "ISO 55000", "ISO/IEC 42001", "ISO/IEC 25010"],
     },
 }

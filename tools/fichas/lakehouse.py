@@ -106,7 +106,8 @@ FICHA = {
                  ("Migración del sistema antiguo", "Sin verificar", "9 393 coinciden; 46 faltantes encontrados"),
                  ("Detección de riesgo de deserción", "Al azar", "3,8 veces mejor en el 10 % de mayor riesgo (AUC 0,851)"),
                  ("Asistente: fuente correcta entre las 5 primeras", "0,62", "1,00"),
-                 ("Costo del piloto en la nube", "—", "US$0,004")],
+                 ("Costo del piloto en la nube", "—", "US$0,004"),
+                 ("El mismo proceso en otra nube (AWS)", "—", "20 de 20 tablas idénticas, en 5 minutos")],
         "okrs": [("O1. Datos confiables", "100 % de filas con calidad evaluada", "100 %", True),
                  ("O1. Datos confiables", "Migración reconciliada fila a fila", "Sí", True),
                  ("O2. Modelo útil y justo", "AUC ≥ 0,80", "0,851", True),
@@ -131,7 +132,7 @@ FICHA = {
     ],
     "stack": {
         "Datos": ["PySpark", "Delta Lake", "DuckDB", "dbt", "Airflow", "PostgreSQL", "Arquitectura medallón"],
-        "Plataforma": ["Databricks Free Edition", "Asset Bundles", "Unity Catalog", "Amazon Bedrock", "AWS (EC2, CloudFront, ECR)"],
+        "Plataforma": ["Databricks Free Edition", "Asset Bundles", "Unity Catalog", "Amazon Bedrock", "AWS (EC2, CloudFront, ECR)", "AWS Glue", "Apache Iceberg", "Athena", "Step Functions", "EventBridge", "SNS"],
         "Modelo e IA": ["scikit-learn", "MLflow", "PSI (deriva)", "RAG", "Groq", "Ollama"],
         "Visualización": ["Power BI (PBIP como código)", "DAX"],
         "Gobierno": ["OpenLineage", "Máscaras de datos personales", "DAMA-DMBOK", "ISO 8000", "ISO/IEC 25012", "ISO/IEC 42001", "Ley 29733"],

@@ -120,6 +120,7 @@ FICHA = {
         ("What if a free vendor runs out of quota?", "Configurable fallback vendor, retries, and evaluations that resume without losing progress."),
         ("What if a market gateway does not deliver what it promises?", "It happened: an open MCP gateway did not enforce identity-based authorization. Our own policy stayed as the safeguard."),
         ("What if cost spikes?", "Token budget per agent and a cheap model for routine work."),
+        ("What if the safety filter blocks people doing their job?", "It happened with the Amazon Bedrock filter: it rejected 4 of every 5 legitimate questions about the fraud protocol. That rule was removed. The filter stops 26 of 30 attacks; amounts and permissions are decided by code, not by the AI."),
     ],
     "recomendaciones": [
         ("Pilot with HR", "One type of question (vacation) for a month: response time and satisfaction."),
@@ -132,7 +133,7 @@ FICHA = {
         ("No vendor lock-in", "Six model vendors tested without touching the code."),
     ],
     "stack": {
-        "Agents and AI": ["LangGraph", "MCP", "A2A", "Hybrid RAG", "GraphRAG", "Claude", "Gemini", "Groq", "Azure OpenAI", "Amazon Bedrock", "Ollama", "Azure AI Foundry"],
+        "Agents and AI": ["LangGraph", "MCP", "A2A", "Hybrid RAG", "GraphRAG", "Claude", "Gemini", "Groq", "Azure OpenAI", "Amazon Bedrock", "Bedrock AgentCore", "Bedrock Knowledge Bases", "Bedrock Guardrails", "S3 Vectors", "Ollama", "Azure AI Foundry"],
         "Agent frameworks and search": ["LangChain", "CrewAI", "pgvector", "Qdrant", "Pinecone (adapter)"],
         "Security": ["RBAC", "OIDC", "Entra ID", "Keycloak", "HashiCorp Vault", "Key Vault", "Kong (API gateway)", "Presidio (personal data)", "garak", "PyRIT", "gitleaks", "bandit", "pip-audit", "Trivy"],
         "Operations": ["OpenTelemetry", "Docker", "Google Cloud Run", "Terraform", "GitHub Actions", "PostgreSQL", "Power Automate", "Power Apps", "Hexagonal architecture"],

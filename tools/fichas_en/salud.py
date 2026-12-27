@@ -119,6 +119,7 @@ FICHA = {
         ("What if the campaign targets a different population?", "Drift monitoring catches it before trusting the model: in a simulated campaign at a senior center, age gave PSI 4.7 (alert); in a district campaign, 0.03 (stable)."),
         ("What if someone sends a national ID?", "The API rejects it before touching the model or the log."),
         ("What if a library has a vulnerability?", "It happened: pip-audit found 7 known flaws on the first run and stopped everything. FastAPI was updated and the pipeline passed."),
+        ("What if a new version does not start?", "It was rehearsed on AWS: the service went back to the previous version by itself in 5 minutes, with 0 errors in 130 requests. On the first attempt it did not, because the good version had not finished installing. Now it waits for that before releasing another."),
     ],
     "recomendaciones": [
         ("Pilot in one district", "Compare how many hypertensive people are found with and without screening, with the same number of measurements."),
@@ -134,7 +135,7 @@ FICHA = {
         "Data and model": ["Python 3.12", "pandas", "scikit-learn", "R (glm)", "Per-group fairness"],
         "Service": ["FastAPI", "Pydantic", "FHIR R4", "SNOMED CT"],
         "Dashboards and alerts": ["Grafana Cloud", "BigQuery", "Power BI (PBIP as code)", "DAX", "Webhook for Power Automate or n8n"],
-        "Operations": ["Docker", "Kubernetes", "Google Cloud Run", "Terraform", "GitHub Actions", "Trivy", "bandit", "pip-audit"],
+        "Operations": ["Docker", "Kubernetes", "Google Cloud Run", "AWS ECS Fargate", "Terraform", "GitHub Actions", "Trivy", "bandit", "pip-audit"],
         "Reference frameworks": ["ISO/IEC 42001", "ISO 14971", "ISO/IEC 25010", "ISO/IEC 27001", "ITIL 4", "Peru Law 29733"],
     },
 }

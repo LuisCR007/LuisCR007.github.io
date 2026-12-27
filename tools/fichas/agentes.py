@@ -121,6 +121,7 @@ FICHA = {
         ("¿Y si un proveedor gratuito se queda sin cuota?", "Proveedor de respaldo configurable, reintentos y evaluaciones que se reanudan sin perder lo hecho."),
         ("¿Y si un gateway de mercado no cumple lo que promete?", "Pasó: un gateway MCP abierto no aplicaba la autorización por identidad. La política propia quedó como respaldo."),
         ("¿Y si el costo se dispara?", "Presupuesto de tokens por agente y modelo barato para lo rutinario."),
+        ("¿Y si el filtro de seguridad bloquea a quien trabaja bien?", "Pasó con el filtro de Amazon Bedrock: rechazaba 4 de cada 5 preguntas legítimas sobre el protocolo de fraude. Se quitó esa regla. El filtro frena 26 de 30 ataques; los montos y permisos los decide el código, no la IA."),
     ],
     "recomendaciones": [
         ("Piloto con RR. HH.", "Un tipo de consulta (vacaciones) durante un mes: tiempo de respuesta y satisfacción."),
@@ -133,7 +134,7 @@ FICHA = {
         ("Sin dependencia de proveedor", "Seis proveedores de modelos probados sin tocar el código."),
     ],
     "stack": {
-        "Agentes e IA": ["LangGraph", "MCP", "A2A", "RAG híbrido", "GraphRAG", "Claude", "Gemini", "Groq", "Azure OpenAI", "Amazon Bedrock", "Ollama", "Azure AI Foundry"],
+        "Agentes e IA": ["LangGraph", "MCP", "A2A", "RAG híbrido", "GraphRAG", "Claude", "Gemini", "Groq", "Azure OpenAI", "Amazon Bedrock", "Bedrock AgentCore", "Bedrock Knowledge Bases", "Bedrock Guardrails", "S3 Vectors", "Ollama", "Azure AI Foundry"],
         "Marcos de agentes y búsqueda": ["LangChain", "CrewAI", "pgvector", "Qdrant", "Pinecone (adaptador)"],
         "Seguridad": ["RBAC", "OIDC", "Entra ID", "Keycloak", "HashiCorp Vault", "Key Vault", "Kong (API gateway)", "Presidio (datos personales)", "garak", "PyRIT", "gitleaks", "bandit", "pip-audit", "Trivy"],
         "Operación": ["OpenTelemetry", "Docker", "Google Cloud Run", "Terraform", "GitHub Actions", "PostgreSQL", "Power Automate", "Power Apps", "Arquitectura hexagonal"],

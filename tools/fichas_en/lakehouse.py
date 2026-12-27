@@ -105,7 +105,8 @@ FICHA = {
                  ("Legacy system migration", "Unverified", "9,393 match; 46 missing found"),
                  ("Dropout risk detection", "Random", "3.8 times better in the top 10% of risk (AUC 0.851)"),
                  ("Assistant: right source in the top 5", "0.62", "1.00"),
-                 ("Cloud pilot cost", "—", "US$0.004")],
+                 ("Cloud pilot cost", "—", "US$0.004"),
+                 ("The same process on another cloud (AWS)", "—", "20 of 20 tables identical, in 5 minutes")],
         "okrs": [("O1. Trusted data", "100% of rows with quality evaluated", "100%", True),
                  ("O1. Trusted data", "Migration reconciled row by row", "Yes", True),
                  ("O2. A useful and fair model", "AUC ≥ 0.80", "0.851", True),
@@ -130,7 +131,7 @@ FICHA = {
     ],
     "stack": {
         "Data": ["PySpark", "Delta Lake", "DuckDB", "dbt", "Airflow", "PostgreSQL", "Medallion architecture"],
-        "Platform": ["Databricks Free Edition", "Asset Bundles", "Unity Catalog", "Amazon Bedrock", "AWS (EC2, CloudFront, ECR)"],
+        "Platform": ["Databricks Free Edition", "Asset Bundles", "Unity Catalog", "Amazon Bedrock", "AWS (EC2, CloudFront, ECR)", "AWS Glue", "Apache Iceberg", "Athena", "Step Functions", "EventBridge", "SNS"],
         "Model and AI": ["scikit-learn", "MLflow", "PSI (drift)", "RAG", "Groq", "Ollama"],
         "Visualization": ["Power BI (PBIP as code)", "DAX"],
         "Governance": ["OpenLineage", "Personal data masks", "DAMA-DMBOK", "ISO 8000", "ISO/IEC 25012", "ISO/IEC 42001", "Peru Law 29733"],

@@ -110,7 +110,8 @@ FICHA = {
                  ("Rankings available", "One global", "Global + one per country"),
                  ("20 users at once: 95 of every 100 responses", "1.01 s in the first test", "Under 0.02 s, with 0 errors in 2,955 requests"),
                  ("Quality of the 10 suggested songs (0 to 1)", "0.145 (repeating what each person plays most)", "0.164"),
-                 ("New questions the assistant understands", "42 of 100 (by keywords)", "96 of 100 (by meaning)")],
+                 ("New questions the assistant understands", "42 of 100 (by keywords)", "96 of 100 (by meaning)"),
+                 ("Serverless version: plays counted", "—", "3,000 of 3,000 in 41 s, none lost")],
         "okrs": [("O1. The homepage shows what is happening now", "Play visible in under 60 s", "Seconds", True),
                  ("O1. The homepage shows what is happening now", "0 broken versions in production", "Automatic rollback", True),
                  ("O2. A ranking that cannot be bought", "Repeats from one account count 1 per minute", "1", True),
@@ -143,7 +144,7 @@ FICHA = {
         "Recommender": ["Python", "NumPy", "SciPy", "Collaborative filtering (ALS)", "NDCG and recall"],
         "Assistant": ["LangGraph", "Multi-agent", "Hybrid RAG", "FastEmbed", "PostgreSQL", "FastAPI", "Claude API (optional)"],
         "Observability and load": ["Prometheus", "Grafana", "k6", "Looker Studio (design)"],
-        "Quality and operations": ["JUnit 5", "Mockito", "node:test", "govulncheck", "npm audit", "Trivy", "Docker", "Kubernetes", "GitHub Actions", "Terraform", "AWS (EC2, CloudFront, ECR)"],
+        "Quality and operations": ["JUnit 5", "Mockito", "node:test", "govulncheck", "npm audit", "Trivy", "Docker", "Kubernetes", "GitHub Actions", "Terraform", "AWS (EC2, CloudFront, ECR)", "API Gateway", "AWS Lambda", "SQS", "DynamoDB", "X-Ray"],
         "Reference frameworks": ["ITIL 4", "SRE (SLO)", "ISO/IEC 25010", "ISO/IEC 27001", "FinOps"],
     },
 }

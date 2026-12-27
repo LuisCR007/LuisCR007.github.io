@@ -118,7 +118,8 @@ FICHA = {
                  ("Zonas clasificadas bien (F1)", "0,67 (método clásico)", "0,95 (TensorFlow)"),
                  ("Fisuras contadas una por una (F1)", "0,75 (con falsas alarmas)", "0,85 (26 de 26 encontradas)"),
                  ("Órdenes digitadas a mano en el sistema antiguo", "Todas", "0 (robot RPA con conciliación)"),
-                 ("Órdenes urgentes con aprobación humana", "—", "100 %")],
+                 ("Órdenes urgentes con aprobación humana", "—", "100 %"),
+                 ("Tiempo de entrenamiento del modelo de fisuras", "8 minutos (PC propia)", "1 minuto y 39 s (GPU alquilada en AWS)")],
         "okrs": [("O1. Encontrar la fisura antes de que sea bache", "Fisuras marcadas ≥ 80 %", "86 %", True),
                  ("O1. Encontrar la fisura antes de que sea bache", "Acierto en baches ≥ 0,90", "0,97", True),
                  ("O2. Gastar solo en lo que hace falta", "100 % de órdenes P1 aprobadas por una persona", "100 %", True),
@@ -149,6 +150,6 @@ FICHA = {
         "Servicio": ["ONNX", "ONNX Runtime", "FastAPI", "C++17", "CMake"],
         "Agentes y datos": ["Orquestador + subagentes", "RAG", "PostgreSQL", "Búsqueda de texto completo", "MCP", "Claude API"],
         "Geodatos y automatización": ["GeoTIFF", "rasterio", "RPA", "pywinauto", "PostgreSQL"],
-        "Operación": ["Docker", "Kubernetes", "Google Cloud Run", "Terraform", "GitHub Actions", "Trivy", "bandit", "pip-audit", "ITIL 4", "ISO 55000", "ISO/IEC 42001", "ISO/IEC 25010"],
+        "Operación": ["Docker", "Kubernetes", "Google Cloud Run", "AWS SageMaker", "Terraform", "GitHub Actions", "Trivy", "bandit", "pip-audit", "ITIL 4", "ISO 55000", "ISO/IEC 42001", "ISO/IEC 25010"],
     },
 }
