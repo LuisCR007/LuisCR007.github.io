@@ -94,6 +94,7 @@ FICHA = {
         ("Imagen del contenedor", "Fallas críticas del sistema operativo", "Trivy"),
         ("Funcional y carga", "Que la regla de negocio falle o el servicio caiga con 200 pedidos", "curl, script propio"),
         ("Caos", "Que una región caída deje sin servicio", "Azure Chaos Studio + Traffic Manager"),
+        ("Segundo motor de pipelines", "Quedarse sin pruebas si GitHub Actions no está disponible", "act en Google Cloud Build, dentro de sus 2 500 minutos gratis al mes"),
     ],
     "produccion": {
         "etapas": [("PR", "", "Pruebas", ["Unitarias"]), ("PR", "", "Seguridad", ["bandit, pip-audit", "Trivy"]),
@@ -115,6 +116,7 @@ FICHA = {
                  ("O2. Seguridad y costo bajo control", "Métricas DORA calculadas cada semana", "4 de 4", True)],
     },
     "riesgos": [
+        ("¿Y si GitHub Actions deja de estar disponible?", "Pasó en diciembre de 2026 con los repositorios privados. Los mismos archivos corren ahora en Google Cloud, sin costo y sin claves. Al correr en una máquina limpia salió una falla propia: la validación de Terraform de los agentes dependía de un archivo que solo existía en mi PC."),
         ("¿Y si la clave de una acción de terceros cambia?", "Se fijan por su versión exacta (SHA). Una vez se escribió un SHA inventado y el pipeline lo detectó al instante; se corrigió con el real."),
         ("¿Y si el YAML del pipeline tiene un error?", "Pasó: un ':' rompía el archivo y el pipeline fallaba en 0 segundos. Se corrigió y quedó como regla en el playbook."),
         ("¿Y si un agente propone algo inseguro?", "Los revisores independientes lo bloquean (STRUCTURAL_GATE: BLOCK) y el agente debe corregir."),
@@ -134,7 +136,7 @@ FICHA = {
     "stack": {
         "Agentes y calidad": ["Claude Code", "Codex", "Antigravity", "pstack", "ponytail", "thermos", "leo-staff"],
         "Entrega y medición": ["Métricas DORA", "Feature flags", "Merge queue", "Playwright", "pytest"],
-        "CI/CD y seguridad": ["GitHub Actions", "bandit", "pip-audit", "gitleaks", "Trivy", "kind", "Kubernetes"],
+        "CI/CD y seguridad": ["GitHub Actions", "Google Cloud Build", "act", "bandit", "pip-audit", "gitleaks", "Trivy", "kind", "Kubernetes"],
         "Nube": ["Azure", "Bicep", "App Service", "Traffic Manager", "Chaos Studio", "AWS", "Terraform", "OIDC", "FinOps"],
         "Marcos de referencia": ["ITIL 4", "DORA", "PMBOK 7", "ISO/IEC 27001", "ISO/IEC 25010"],
     },

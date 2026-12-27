@@ -135,11 +135,12 @@ FICHA = {
         ("¿Y si la versión nueva no cabe en el servidor?", "Pasó en el ensayo: el asesor quedó en espera en test porque los servicios reservaban más procesador del que había. La salida se detuvo sola, se ajustaron las reservas y pasó en los 3 ambientes."),
         ("¿Y si .NET 8 deja de tener soporte?", "Pasó: terminó en noviembre de 2026. Por eso el proyecto usa .NET 10, con soporte hasta 2028."),
         ("¿Y si se pierde un servidor en plena venta?", "Se ensayó en Kubernetes de AWS. La primera vez fallaron 48 peticiones: el programa se apagaba antes de que dejaran de llegarle clientes. Ahora atiende 10 segundos más antes de cerrar, y la segunda vez no falló ninguna."),
+        ("¿Y si el modelo parece malo pero la falla es del encargo?", "Pasó al probar modelos abiertos: el primero acertó 19 de 80 preguntas porque se le pedía atender al cliente en vez de clasificar su mensaje. Con el encargo corregido, el mismo modelo acertó 69."),
     ],
     "recomendaciones": [
         ("Piloto en una tienda", "Medir búsquedas sin resultado y ventas recuperadas frente a la tienda actual."),
         ("Envío a SUNAT", "La boleta UBL 2.1 ya se genera; falta firmarla y enviarla con un OSE (proveedor autorizado y certificado digital de la empresa)."),
-        ("Asesor con un modelo mayor", "El modelo gratuito entiende 75 de 100 preguntas nuevas; medir cuánto sube uno mayor antes de pagarlo."),
+        ("Asesor con un modelo mayor", "Ya se midieron cinco modelos abiertos: el mejor entiende 21 de 24 preguntas nuevas y el actual 18, pero necesita una tarjeta gráfica. Con tan pocas preguntas es un indicio: ampliar la muestra antes de pagarla."),
         ("Cierre diario asistido", "Alerta automática si el balance no cuadra o si el IGV del día difiere de lo facturado."),
     ],
     "conclusiones": [
@@ -150,7 +151,7 @@ FICHA = {
     "stack": {
         "Servicios": ["Rust 1.100", "axum", "tokio", ".NET 10", "C# 14", "ASP.NET Core Minimal APIs", "Npgsql", "Angular 22", "TypeScript", "Signals"],
         "Datos": ["PostgreSQL 17", "NUMERIC exacto", "CHECK constraints", "BM25", "Distancia de Damerau", "Redis", "Debezium", "Kafka", "Snowflake (Terraform)"],
-        "Asesor de ventas": ["LangGraph", "Multiagente", "RAG híbrido", "FastEmbed", "FastAPI", "Claude API (opcional)", "k6"],
+        "Asesor de ventas": ["LangGraph", "Multiagente", "RAG híbrido", "FastEmbed", "FastAPI", "Claude API (opcional)", "Ollama", "DeepSeek, Qwen, Gemma y gpt-oss (evaluados)", "Google Colab (GPU T4)", "k6"],
         "Ventas y marketing": ["Reglas de asociación (lift)", "Segmentación RFM", "n8n", "Grafana Cloud", "BigQuery", "Power BI (PBIP como código)", "DAX"],
         "Calidad y operación": ["xUnit v3", "cargo test", "clippy", "cargo audit", "npm audit", "Trivy", "nginx", "Playwright", "Docker", "Kubernetes", "AWS (EKS, RDS, ElastiCache)", "Google Cloud Run", "Terraform", "GitHub Actions"],
         "Marcos de referencia": ["ITIL 4", "ISO 9001", "ISO/IEC 25010", "ISO/IEC 27001", "PMBOK 7", "SUNAT UBL 2.1"],

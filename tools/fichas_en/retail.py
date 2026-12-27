@@ -134,11 +134,12 @@ FICHA = {
         ("What if the new version does not fit on the server?", "It happened in rehearsal: the advisor was left waiting in test because the services reserved more CPU than there was. The release stopped by itself, the reservations were adjusted and it passed in all 3 environments."),
         ("What if .NET 8 loses support?", "It did: support ended in November 2026. That is why the project uses .NET 10, supported until 2028."),
         ("What if a server is lost in the middle of a sale?", "It was rehearsed on AWS Kubernetes. The first time 48 requests failed: the program shut down before customers stopped reaching it. Now it keeps serving 10 more seconds before closing, and the second time none failed."),
+        ("What if the model looks bad but the instructions are at fault?", "It happened while testing open models: the first one got 19 of 80 questions right because it was asked to serve the customer instead of classifying the message. With the instructions fixed, the same model got 69."),
     ],
     "recomendaciones": [
         ("Pilot in one store", "Measure zero-result searches and recovered sales against the current store."),
         ("Sending to SUNAT", "The UBL 2.1 receipt is already generated; it still needs to be signed and sent through an OSE (authorized provider and the company's digital certificate)."),
-        ("Advisor with a larger model", "The free model understands 75 of 100 new questions; measure how much a larger one improves before paying for it."),
+        ("Advisor with a larger model", "Five open models have been measured: the best understands 21 of 24 new questions and the current one 18, but it needs a graphics card. With so few questions this is a hint: widen the sample before paying for it."),
         ("Assisted daily close", "Automatic alert if the trial balance does not balance or the day's VAT differs from what was invoiced."),
     ],
     "conclusiones": [
@@ -149,7 +150,7 @@ FICHA = {
     "stack": {
         "Services": ["Rust 1.100", "axum", "tokio", ".NET 10", "C# 14", "ASP.NET Core Minimal APIs", "Npgsql", "Angular 22", "TypeScript", "Signals"],
         "Data": ["PostgreSQL 17", "Exact NUMERIC", "CHECK constraints", "BM25", "Damerau distance", "Redis", "Debezium", "Kafka", "Snowflake (Terraform)"],
-        "Sales advisor": ["LangGraph", "Multi-agent", "Hybrid RAG", "FastEmbed", "FastAPI", "Claude API (optional)", "k6"],
+        "Sales advisor": ["LangGraph", "Multi-agent", "Hybrid RAG", "FastEmbed", "FastAPI", "Claude API (optional)", "Ollama", "DeepSeek, Qwen, Gemma and gpt-oss (evaluated)", "Google Colab (T4 GPU)", "k6"],
         "Sales and marketing": ["Association rules (lift)", "RFM segmentation", "n8n", "Grafana Cloud", "BigQuery", "Power BI (PBIP as code)", "DAX"],
         "Quality and operations": ["xUnit v3", "cargo test", "clippy", "cargo audit", "npm audit", "Trivy", "nginx", "Playwright", "Docker", "Kubernetes", "AWS (EKS, RDS, ElastiCache)", "Google Cloud Run", "Terraform", "GitHub Actions"],
         "Reference frameworks": ["ITIL 4", "ISO 9001", "ISO/IEC 25010", "ISO/IEC 27001", "PMBOK 7", "SUNAT UBL 2.1"],
