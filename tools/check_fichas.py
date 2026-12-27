@@ -4,6 +4,8 @@ import re
 import sys
 from pathlib import Path
 
+from estado import PAUSA, PROYECTOS
+
 RAIZ = Path(__file__).resolve().parent.parent
 SECCIONES = ["resumen", "problema", "negocio", "solucion", "arquitectura", "datos", "plan", "desarrollo", "pruebas", "produccion",
              "resultados", "riesgos", "recomendaciones", "conclusiones", "stack"]   # orden del skill portfolio-case-standard
@@ -11,6 +13,9 @@ SECCIONES = ["resumen", "problema", "negocio", "solucion", "arquitectura", "dato
 PROHIBIDO = re.compile((RAIZ / ".prohibidas").read_text(encoding="utf-8").strip() + r"|github\.com/LuisCR007/(?!LuisCR007\.github\.io|retail-ai-platform\b)", re.I)
 
 errores = []
+vigilados = set(re.findall(r"\{id: (\w+),", (RAIZ / ".github/workflows/estado.yml").read_text(encoding="utf-8")))
+if vigilados != {i for i, _, _ in PROYECTOS} - PAUSA:
+    errores.append(f"estado.yml vigila {sorted(vigilados)}: no coincide con los proyectos sin pausa de tools/estado.py")
 for html in sorted(RAIZ.glob("**/*.html")):
     if "juego" in html.parts:
         continue

@@ -1,0 +1,22 @@
+# Semaforo de la pagina /fabrica/: un trabajo por proyecto. La pagina lee el resultado con la API publica de GitHub.
+name: estado
+on:
+  schedule: [{cron: "17 */6 * * *"}]
+  workflow_dispatch:
+permissions: {}
+jobs:
+  proyecto:
+    name: ${{ matrix.id }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        include:   # tools/check_fichas.py exige que coincida con tools/estado.py
+          - {id: streaming, url: "https://d1gxn4cuz96gwx.cloudfront.net/"}
+          - {id: lakehouse, url: "https://d1gxn4cuz96gwx.cloudfront.net/pasarela/health"}
+          - {id: pagina, url: "https://luiscr007.github.io/"}
+    steps:
+      - name: Responde como a un visitante
+        env: {URL: "${{ matrix.url }}"}
+        run: curl -fsS -o /dev/null --retry 4 --retry-delay 15 --retry-all-errors --max-time 60 "$URL"

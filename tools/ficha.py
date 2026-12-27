@@ -18,6 +18,7 @@ HERE = Path(__file__).resolve().parent
 RAIZ = HERE.parent
 sys.path.insert(0, str(HERE))
 from arq import arquitectura  # noqa: E402
+from estado import PAUSA, dora, semaforo  # noqa: E402
 from gantt import gantt  # noqa: E402
 from i18n_diagramas import traducir_aria  # noqa: E402
 from practicas import historias, practicas  # noqa: E402
@@ -81,6 +82,9 @@ def en_vivo(slug: str, lang: str) -> str:
     if slug not in EN_VIVO:
         return ""
     url, es, en = EN_VIVO[slug]
+    if slug in PAUSA:
+        return (('<h3 class=h3s id="en-vivo">Running in the cloud, paused until January 1</h3><p>It runs on Google Cloud with synthetic data. The monthly spending cap was reached and billing was cut automatically, as designed. The service comes back on January 1.</p>') if lang == "en" else
+                ('<h3 class=h3s id="en-vivo">En la nube, en pausa hasta el 1 de enero</h3><p>Corre en Google Cloud con datos sintéticos. Se alcanzó el tope de gasto del mes y la facturación se cortó sola, como estaba previsto. El servicio vuelve el 1 de enero.</p>'))
     if slug in ("salud", "vision", "streaming"):   # pantallas en dos idiomas
         url += "/#" + lang
     # la API de agentes no es para visitantes: sin token responde 401
@@ -181,7 +185,7 @@ def render(f: dict, lang: str = "es") -> str:
     cuerpos["resumen"] += bloque_roles(slug, lang, dict(nombres))
     cuerpos["negocio"] += historias(slug, lang, tabla)
     cuerpos["produccion"] = en_vivo(slug, lang) + cuerpos["produccion"]
-    cuerpos["resultados"] += tablero(slug, lang, base)
+    cuerpos["resultados"] += tablero(slug, lang, base) + (semaforo(lang == "en") + dora(lang == "en") if slug == "fabrica" else "")
     cuerpos["stack"] = practicas(slug, lang, tabla) + cuerpos["stack"]
     main = "".join(seccion(i, titulos.get(i, t), s.get(i, ""), cuerpos[i]) for i, t in nombres)
     nav = "".join(f'<a href="#{i}">{t}</a>' for i, t in nombres)

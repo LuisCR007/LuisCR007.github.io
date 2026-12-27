@@ -78,7 +78,7 @@ FICHA = {
                        ("Sprint review", "End of sprint, 1 h", "The supervisor sees real generated orders and gives feedback."),
                        ("Retrospective", "End of sprint, 45 min", "What to improve in the process for the next sprint.")],
         "kanban": {"backlog": [],
-                   "curso": [("Road map view", "See each defect on the map with its photo.")],
+                   "curso": [("Road map view", "Built and tested; goes live on January 1.")],
                    "hecho": [("Before and after", "Compares two photos of the same section."), ("4 models with gates", "U-Net, Faster R-CNN, YOLO, MobileNetV2."), ("C++ same as Python", "Parity test."),
                              ("Agents + RAG + MCP", "With human approval of P1."), ("20,000² photos (GeoTIFF)", "Windowed reading, with coordinates."),
                              ("Crack by crack", "F1 0.85 without Mask R-CNN."), ("RPA robot", "Enters the orders into the legacy system.")]},

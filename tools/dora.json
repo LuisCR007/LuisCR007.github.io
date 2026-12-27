@@ -1,0 +1,47 @@
+{
+ "desde": "2026-12-20",
+ "hasta": "2026-12-27",
+ "total": {
+  "pasaron": 30,
+  "frenados": 17,
+  "entrega_min": 12,
+  "recuperacion_min": 25,
+  "recuperaciones": 10
+ },
+ "inicio": {
+  "pasaron": 11,
+  "frenados": 15,
+  "entrega_min": 12,
+  "recuperacion_min": 25,
+  "recuperaciones": 9
+ },
+ "ahora": {
+  "pasaron": 19,
+  "frenados": 2,
+  "entrega_min": 13,
+  "recuperacion_min": 21,
+  "recuperaciones": 1
+ },
+ "dias": {
+  "2026-12-20": [
+   4,
+   9
+  ],
+  "2026-12-21": [
+   7,
+   6
+  ],
+  "2026-12-25": [
+   4,
+   0
+  ],
+  "2026-12-26": [
+   9,
+   1
+  ],
+  "2026-12-27": [
+   6,
+   1
+  ]
+ }
+}

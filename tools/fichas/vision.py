@@ -79,7 +79,7 @@ FICHA = {
                        ("Revisión del sprint", "Fin de sprint, 1 h", "El supervisor ve órdenes reales generadas y opina."),
                        ("Retrospectiva", "Fin de sprint, 45 min", "Qué mejorar del proceso para el siguiente sprint.")],
         "kanban": {"backlog": [],
-                   "curso": [("Mapa del tramo", "Ver cada defecto sobre el mapa con su foto.")],
+                   "curso": [("Mapa del tramo", "Listo y probado; se publica el 1 de enero.")],
                    "hecho": [("Antes y después", "Compara dos fotos del mismo tramo."), ("4 modelos con compuertas", "U-Net, Faster R-CNN, YOLO, MobileNetV2."), ("C++ igual a Python", "Prueba de paridad."),
                              ("Agentes + RAG + MCP", "Con aprobación humana de P1."), ("Fotos de 20 000² (GeoTIFF)", "Lectura por ventanas, con coordenadas."),
                              ("Fisura por fisura", "F1 0,85 sin Mask R-CNN."), ("Robot RPA", "Registra las órdenes en el sistema antiguo.")]},
