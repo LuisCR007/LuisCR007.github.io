@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'self'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tamizaje de hipertensión</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M1 8h4l2-5 3 10 2-5h3' fill='none' stroke='%230b7a75' stroke-width='2'/></svg>">
+<link rel="manifest" href="/app/app.webmanifest">
+<meta name="theme-color" content="#0b7a75">
+<style>
+:root{--bg:#f7f5ef;--panel:#fff;--fg:#14213d;--muted:#55607a;--line:#e2ddd0;--accent:#0b7a75;--soft:#dcf1ee;--sobre:#fff;--bad:#a3302a;--c1:#1f6fd1;--c2:#a3302a;--c3:#6a4ce2;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1321;--panel:#151d30;--fg:#e9edf5;--muted:#9aa6bf;--line:#26314a;--accent:#3ccfc4;--soft:#12333a;--sobre:#0d1321;--bad:#f08a7f;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+header,main,footer{max-width:1080px;margin:0 auto;padding:16px}
+header{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:end;justify-content:space-between;padding-top:32px}
+h1{margin:0;font-size:clamp(1.7rem,5vw,2.6rem);line-height:1.1;text-wrap:balance}
+h2{margin:0 0 8px;font-size:1.15rem}
+p{margin:4px 0;max-width:65ch}
+.nota,footer{color:var(--muted);font-size:.9rem}
+section,form{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;min-width:0}
+label{font-weight:600;font-size:.9rem}
+select,input,button{font:inherit;color:inherit;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);max-width:100%}
+button{cursor:pointer;border-color:var(--accent);color:var(--accent)}
+button.fuerte{background:var(--accent);color:var(--sobre)}
+button:disabled{opacity:.5}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.error{color:var(--bad)}
+a{color:var(--accent)}
+
+main{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:16px;align-items:start}
+@media (max-width:760px){main{grid-template-columns:minmax(0,1fr)}}
+.campos{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:8px 0 16px}
+.campos input,.campos select{width:100%}
+#decision{font-size:1.5rem;font-weight:700;line-height:1.2;margin:8px 0}
+.barra{height:14px;border-radius:7px;background:var(--soft);overflow:hidden;margin:8px 0}
+.barra i{display:block;height:100%;background:var(--accent)}
+.cobertura{grid-column:1/-1}
+.mapa{list-style:none;margin:16px 0 8px;padding:0;display:grid;gap:6px;max-width:640px;grid-template-areas:". n ." "o c e" ". s .";grid-template-columns:repeat(3,minmax(0,1fr))}
+.mapa li{border:1px solid var(--line);border-radius:10px;padding:12px 8px;text-align:center;min-width:0;background:linear-gradient(0deg,var(--soft) var(--avance),transparent var(--avance))}
+.mapa b{display:block;font-size:1.4rem;line-height:1.2}
+.mapa .falta{border:2px solid var(--bad)}
+</style>
+</head>
+<body>
+<header>
+  <div><h1 data-en="Who should have their blood pressure measured first?">¿A quién medirle primero la presión?</h1>
+  <p class="nota" data-en="A field worker fills in twelve answers and learns whether to refer the person for a measurement. Do not type names or ID numbers: the service rejects them.">El promotor llena doce respuestas y sabe si debe derivar a la persona a una medición. No escribas nombres ni DNI: el servicio los rechaza.</p>
+  <p class="nota" data-en="It works without a signal: install it on an Android phone from the browser menu.">Funciona sin señal: instálala en un celular Android desde el menú del navegador.</p>
+  <button id="instalar" type="button" hidden data-en="Install the app">Instalar la app</button></div>
+  <a id="idioma" href="#en">English</a>
+</header>
+<main>
+  <form>
+    <h2 data-en="Questionnaire">Cuestionario</h2>
+    <div class="campos">
+      <label><span data-en="Age">Edad</span><input name="Age" type="number" min="18" max="110" value="52" required></label>
+      <label><span data-en="Sex">Sexo</span><select name="Gender"><option value="Female" data-en="Female">Mujer</option><option value="Male" data-en="Male">Hombre</option></select></label>
+      <label><span data-en="Body mass index">Índice de masa corporal</span><input name="BMI" type="number" min="10" max="80" step="0.1" value="27.5" required></label>
+      <label><span data-en="Smoking">Tabaco</span><select name="Smoking_Status"><option value="Never" data-en="Never">Nunca</option><option value="Former" data-en="Former smoker">Fumaba antes</option><option value="Current" data-en="Smokes now">Fuma ahora</option></select></label>
+      <label><span data-en="Physical activity">Actividad física</span><select name="Physical_Activity_Level"><option value="Low" data-en="Low">Baja</option><option value="Moderate" data-en="Moderate" selected>Moderada</option><option value="High" data-en="High">Alta</option></select></label>
+      <label><span data-en="Salt (g per day)">Sal (g al día)</span><input name="Salt_Intake_g_day" type="number" min="0" max="40" step="0.1" value="8" required></label>
+      <label><span data-en="Alcohol (units per week)">Alcohol (copas por semana)</span><input name="Alcohol_Units_Week" type="number" min="0" max="100" value="2" required></label>
+      <label><span data-en="Parents or siblings with hypertension">Padres o hermanos hipertensos</span><select name="Family_History"><option value="No">No</option><option value="Yes" data-en="Yes">Sí</option></select></label>
+      <label><span>Diabetes</span><select name="Diabetes"><option value="No">No</option><option value="Yes" data-en="Yes">Sí</option></select></label>
+      <label><span data-en="Stress (1 to 10)">Estrés (1 a 10)</span><input name="Stress_Level" type="number" min="1" max="10" value="5" required></label>
+      <label><span data-en="Hours of sleep">Horas de sueño</span><input name="Sleep_Hours" type="number" min="0" max="24" step="0.5" value="7" required></label>
+      <label><span data-en="Cholesterol (mg/dl)">Colesterol (mg/dl)</span><input name="Cholesterol_mg_dl" type="number" min="80" max="500" value="200" required></label>
+    </div>
+    <button class="fuerte" data-en="See result">Ver resultado</button>
+  </form>
+  <section aria-labelledby="t2">
+    <h2 id="t2" data-en="Result">Resultado</h2>
+    <div role="status" aria-live="polite">
+      <p id="decision" data-en="Fill in the questionnaire">Completa el cuestionario</p>
+      <div id="detalle" hidden>
+        <p id="riesgo"></p>
+        <div class="barra"><i id="valor"></i></div>
+        <p id="siguiente"></p>
+      </div>
+    </div>
+    <p class="nota" data-en="This is a demo with a model trained on synthetic data. It is not a diagnosis and does not replace a health professional. Nothing you type is stored: the calculation runs on your device.">Es una demostración con un modelo entrenado con datos sintéticos. No es un diagnóstico ni reemplaza a un profesional de la salud. No se guarda nada de lo que escribes: el cálculo se hace en tu equipo.</p>
+    <p><a href="/proyectos/salud/" data-en="How this project was built">Cómo se hizo este proyecto</a></p>
+  </section>
+  <section class="cobertura" aria-labelledby="t3">
+    <h2 id="t3" data-en="Campaign coverage by area">Cobertura de la campaña por zona</h2>
+    <p id="resumen"></p>
+    <ul class="mapa" id="mapa"></ul>
+    <p class="nota" data-en="Schematic map with sample data: people, areas and goals are synthetic.">Mapa esquemático con datos de ejemplo: las personas, las zonas y las metas son sintéticas.</p>
+  </section>
+</main>
+<script src="/app/riesgo.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const en = location.hash ? location.hash === "#en" : !navigator.language.startsWith("es");
+const T = (es, ingles) => en ? ingles : es;
+if (en) {
+  document.documentElement.lang = "en"; document.title = document.querySelector("h1").dataset.en;
+  document.querySelectorAll("[data-en]").forEach(e => e.textContent = e.dataset.en);
+  $("idioma").textContent = "Español"; $("idioma").href = "#es";
+}
+addEventListener("hashchange", () => location.reload());
+const modelo = fetch("/app/modelo.json").then(r => { if (!r.ok) throw Error(); return r.json(); })
+  .catch(() => { throw Error(T("No se pudo cargar el modelo. Abre la página una vez con conexión.", "The model could not be loaded. Open the page once with a connection.")); });
+modelo.catch(() => {});   // el aviso se muestra al pedir un resultado
+navigator.serviceWorker?.register("/app/sw.js");
+addEventListener("beforeinstallprompt", e => { e.preventDefault(); $("instalar").hidden = false; $("instalar").onclick = () => e.prompt(); });
+addEventListener("appinstalled", () => $("instalar").hidden = true);
+// [zona del mapa, nombre, tamizados (bi/powerbi/datos/tamizaje.csv), meta de ejemplo]
+const ZONAS = [["n", T("Norte", "North"), 1000, 1250], ["o", T("Oeste", "West"), 1000, 1600], ["c", T("Centro", "Center"), 1000, 1050], ["e", T("Este", "East"), 1000, 1400], ["s", T("Sur", "South"), 1000, 2100]];
+const menor = ZONAS.reduce((a, b) => b[2] / b[3] < a[2] / a[3] ? b : a), suma = i => ZONAS.reduce((s, z) => s + z[i], 0), n = v => v.toLocaleString(en ? "en" : "es-PE");
+$("resumen").textContent = T(`Avance total: ${Math.round(100 * suma(2) / suma(3))} %. La zona ${menor[1]} es la más atrasada: faltan ${n(menor[3] - menor[2])} personas.`,
+  `Overall progress: ${Math.round(100 * suma(2) / suma(3))}%. The ${menor[1]} area is furthest behind: ${n(menor[3] - menor[2])} people to go.`);
+$("mapa").append(...ZONAS.map(z => {
+  const li = document.createElement("li"), b = document.createElement("b"), avance = Math.round(100 * z[2] / z[3]) + "%";
+  li.style.cssText = `grid-area:${z[0]};--avance:${avance}`; li.className = z === menor ? "falta" : "";
+  b.textContent = en ? avance : avance.replace("%", " %"); li.append(z[1], b, `${n(z[2])} / ${n(z[3])}`);
+  return li;
+}));
+const NUMEROS = new Set([...document.querySelectorAll("input")].map(e => e.name));
+document.querySelector("form").onsubmit = async e => {
+  e.preventDefault();
+  const boton = e.target.querySelector("button"), perfil = {};
+  for (const [k, v] of new FormData(e.target)) perfil[k] = NUMEROS.has(k) ? Number(v) : v;
+  boton.disabled = true; $("decision").className = "";
+  try {
+    const d = calcularRiesgo(await modelo, perfil), p = Math.round(d.probabilidad * 100);
+    $("decision").textContent = d.derivar_a_medicion ? T("Derivar a medición de presión", "Refer for a blood pressure reading") : T("No es prioridad por ahora", "Not a priority for now");
+    $("riesgo").textContent = T(`Riesgo ${d.banda}: ${p} %`, `${{ bajo: "Low", moderado: "Moderate", alto: "High" }[d.banda]} risk: ${p}%`);
+    $("valor").style.width = p + "%";
+    $("siguiente").textContent = d.derivar_a_medicion ? T("El promotor agenda la medición con tensiómetro en el puesto de salud.", "The field worker books a cuff reading at the health post.")
+      : T("Se repite el cuestionario en la próxima campaña.", "The questionnaire is repeated in the next campaign.");
+    $("detalle").hidden = false; $("detalle").scrollIntoView({ block: "nearest" });
+  } catch (x) { $("detalle").hidden = true; $("decision").className = "error"; $("decision").textContent = x.message; }
+  boton.disabled = false;
+};
+</script>
+</body>
+</html>
