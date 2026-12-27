@@ -123,7 +123,7 @@ PRACTICAS = {
         ("Orquestación de agentes", "LangGraph reparte entre listas, descubrimiento y soporte; responde con cita (RAG).", "ok"),
         ("Observabilidad · SRE", "Métricas en Prometheus y tablero en Grafana. Objetivo: 95 de cada 100 respuestas en menos de 0,3 s.", "ok"),
         ("Control de calidad (QA)", "Pruebas unitarias en 3 lenguajes, de punta a punta y de carga (k6).", "ok"),
-        ("Nube e infraestructura como código", "Google Cloud (Pub/Sub, BigQuery, Cloud Run) en Terraform, con alerta de gasto.", "dis")],
+        ("Nube e infraestructura como código", "Terraform: AWS en producción con tope de gasto; Google Cloud (Pub/Sub, BigQuery) validado, sin desplegar.", "ok")],
         "en": [
         ("Architecture · events and microservices", "Three services that never call each other: they pass messages through Kafka.", "ok"),
         ("Backend", "Go to receive, Java with Spring Boot to count and Node with TypeScript to serve.", "ok"),
@@ -132,7 +132,7 @@ PRACTICAS = {
         ("Agent orchestration", "LangGraph routes between playlists, discovery and support; it answers with a source (RAG).", "ok"),
         ("Observability · SRE", "Prometheus metrics and a Grafana dashboard. Target: 95 of every 100 responses under 0.3 s.", "ok"),
         ("Quality assurance (QA)", "Unit tests in 3 languages, end-to-end and load tests (k6).", "ok"),
-        ("Cloud and infrastructure as code", "Google Cloud (Pub/Sub, BigQuery, Cloud Run) in Terraform, with a spending alert.", "dis")]},
+        ("Cloud and infrastructure as code", "Terraform: AWS in production with a spending cap; Google Cloud (Pub/Sub, BigQuery) validated, not deployed.", "ok")]},
     "salud": {"es": [
         ("Arquitectura · servicio único", "Una sola API: para este tamaño, dividirla en microservicios solo agregaría costo.", "ok"),
         ("Backend", "FastAPI con validación estricta (Pydantic) y respuesta en FHIR.", "ok"),

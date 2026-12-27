@@ -131,7 +131,7 @@ FICHA = {
     ],
     "stack": {
         "Datos": ["PySpark", "Delta Lake", "DuckDB", "dbt", "Airflow", "PostgreSQL", "Arquitectura medallón"],
-        "Plataforma": ["Databricks Free Edition", "Asset Bundles", "Unity Catalog", "Amazon Bedrock"],
+        "Plataforma": ["Databricks Free Edition", "Asset Bundles", "Unity Catalog", "Amazon Bedrock", "AWS (EC2, CloudFront, ECR)"],
         "Modelo e IA": ["scikit-learn", "MLflow", "PSI (deriva)", "RAG", "Groq", "Ollama"],
         "Visualización": ["Power BI (PBIP como código)", "DAX"],
         "Gobierno": ["OpenLineage", "Máscaras de datos personales", "DAMA-DMBOK", "ISO 8000", "ISO/IEC 25012", "ISO/IEC 42001", "Ley 29733"],

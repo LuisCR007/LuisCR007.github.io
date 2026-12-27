@@ -5,7 +5,7 @@ FICHA = {
     "kicker": "Proyecto 3 de 6 · Entretenimiento · Streaming de eventos",
     "descripcion": "Un ranking de lo más escuchado que se actualiza en segundos y que no se puede inflar con bots.",
     "lead": "Cada reproducción se cuenta en segundos, solo si es real. La portada muestra lo que se escucha ahora, no lo de ayer.",
-    "tags": ["Go", "Java · Spring Boot", "Node · TypeScript", "Kafka", "Redis", "Docker", "Kubernetes", "GitHub Actions"],
+    "tags": ["Go", "Java · Spring Boot", "Node · TypeScript", "Kafka", "Redis", "Docker", "Kubernetes", "GitHub Actions", "AWS"],
     "pie": "Datos 100 % sintéticos · Código disponible a pedido en procesos de selección",
     "subtitulos": {
         "negocio": "Del play a la portada. El equipo editorial decide qué se destaca; el sistema le entrega un ranking limpio.",
@@ -69,14 +69,14 @@ FICHA = {
                        ("Daily", "Diario, 15 min", "Destrabar dependencias entre los equipos de Go, Java y Node."),
                        ("Revisión", "Fin de sprint, 45 min", "El equipo editorial ve el ranking en vivo con datos de prueba."),
                        ("Retrospectiva", "Fin de sprint, 30 min", "Qué frenó la entrega y cómo evitarlo.")],
-        "kanban": {"backlog": [("Selector de país en la portada", "El ranking de cada país en pantalla."), ("Tus canciones sugeridas", "Lista personal en la portada.")],
-                   "curso": [("Portada del top 10", "Pantalla para el equipo editorial.")],
-                   "hecho": [("3 servicios", "18 pruebas unitarias."), ("Anti-bots", "Una vez por minuto."), ("Ranking por país", "Global y por país."),
+        "kanban": {"backlog": [],
+                   "curso": [],
+                   "hecho": [("Portada en vivo", "Top 10 por país y periodo."), ("Canciones sugeridas", "Lista personal en la portada."), ("3 servicios", "18 pruebas unitarias."), ("Anti-bots", "Una vez por minuto."), ("Ranking por país", "Global y por país."),
                              ("Contrato versionado", "v1 sigue funcionando; v2 trae país."), ("Cascada con rollback", "Probada en test."),
                              ("Recomendador personal", "Mejor que repetir tus favoritas."), ("Prueba de carga", "Compuerta antes de producción."),
                              ("Conteo por ventanas", "Apache Flink, sin duplicar."), ("Tablero de operación", "Grafana como código."),
                              ("Asistente musical", "Arma listas y responde con cita.")]},
-        "nota": "Lo que queda por hacer es solo de pantalla (frontend): las reglas de negocio ya están en el servidor y probadas.",
+        "nota": "El tablero quedó vacío: lo que faltaba eran pantallas y ya funcionan en vivo.",
     },
     "desarrollo": [
         ("Sprint 0", "Reglas: qué cuenta como play y cómo se ve un bot.", "Definir el negocio antes de elegir la tecnología."),
@@ -131,7 +131,7 @@ FICHA = {
     "recomendaciones": [
         ("Piloto en un país", "Comparar cuántos temas virales llegan a la portada antes que con el cálculo nocturno."),
         ("Alerta de retraso", "Avisar si el conteo se atrasa más de un minuto respecto de Kafka (lag del consumidor)."),
-        ("Nube por etapas", "La infraestructura en Google Cloud ya está escrita y validada, con aviso de gasto; se activa solo si el piloto lo justifica."),
+        ("Nube por etapas", "El piloto corre en una sola máquina de AWS con tope de gasto. La versión para crecer, en Google Cloud, está escrita y validada; se activa solo si el uso lo justifica."),
     ],
     "conclusiones": [
         ("Reglas en el momento", "El streaming no es solo velocidad: permite aplicar reglas de negocio antes de que el dato ensucie el ranking."),
@@ -144,7 +144,7 @@ FICHA = {
         "Recomendador": ["Python", "NumPy", "SciPy", "Filtrado colaborativo (ALS)", "NDCG y recall"],
         "Asistente": ["LangGraph", "Multiagente", "RAG híbrido", "FastEmbed", "PostgreSQL", "FastAPI", "Claude API (opcional)"],
         "Observabilidad y carga": ["Prometheus", "Grafana", "k6", "Looker Studio (diseño)"],
-        "Calidad y operación": ["JUnit 5", "Mockito", "node:test", "govulncheck", "npm audit", "Trivy", "Docker", "Kubernetes", "GitHub Actions", "Terraform"],
+        "Calidad y operación": ["JUnit 5", "Mockito", "node:test", "govulncheck", "npm audit", "Trivy", "Docker", "Kubernetes", "GitHub Actions", "Terraform", "AWS (EC2, CloudFront, ECR)"],
         "Marcos de referencia": ["ITIL 4", "SRE (SLO)", "ISO/IEC 25010", "ISO/IEC 27001", "FinOps"],
     },
 }

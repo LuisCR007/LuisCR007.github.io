@@ -34,7 +34,7 @@ UI = {
     "es": {"opcion": "Opción", "favor": "A favor", "contra": "En contra", "decision": "Decisión", "elegida": "Elegida",
            "descartada": "Descartada", "pieza": "Pieza", "para_que": "Para qué sirve", "tec": "Tecnología",
            "ceremonias": "Ceremonias Scrum", "ceremonia": "Ceremonia", "cuando": "Cuándo", "backlog": "Por hacer",
-           "curso": "En curso", "hecho": "Hecho", "etapa": "Etapa", "entregable": "Entregable", "decision_clave": "Decisión clave",
+           "curso": "En curso", "hecho": "Hecho", "nada": "Nada pendiente", "etapa": "Etapa", "entregable": "Entregable", "decision_clave": "Decisión clave",
            "prueba": "Prueba", "evita": "Qué evita", "herramienta": "Herramienta",
            "rollback": "Rollback automático, también en test:", "kpis": "KPIs: antes y después", "indicador": "Indicador",
            "antes": "Antes", "despues": "Después", "objetivo": "Objetivo", "kr": "Resultado clave", "hoy": "Hoy",
@@ -44,7 +44,7 @@ UI = {
     "en": {"opcion": "Option", "favor": "Pros", "contra": "Cons", "decision": "Decision", "elegida": "Chosen",
            "descartada": "Discarded", "pieza": "Component", "para_que": "What it is for", "tec": "Technology",
            "ceremonias": "Scrum ceremonies", "ceremonia": "Ceremony", "cuando": "When", "backlog": "To do",
-           "curso": "In progress", "hecho": "Done", "etapa": "Stage", "entregable": "Deliverable", "decision_clave": "Key decision",
+           "curso": "In progress", "hecho": "Done", "nada": "Nothing pending", "etapa": "Stage", "entregable": "Deliverable", "decision_clave": "Key decision",
            "prueba": "Test", "evita": "What it prevents", "herramienta": "Tool",
            "rollback": "Automatic rollback, in test too:", "kpis": "KPIs: before and after", "indicador": "Indicator",
            "antes": "Before", "despues": "After", "objetivo": "Objective", "kr": "Key result", "hoy": "Today",
@@ -68,20 +68,32 @@ SITIO = "https://luiscr007.github.io/"
 TABLEROS = {"retail": "27f4e6c6f55b4508bb0138fee474a119", "salud": "8e72aca14df04dfc9be70746545b8e69"}
 
 
-# Servicios publicos en Cloud Run (proyecto portafolio-prod). Se apagan solos sin visitas.
+# Servicios publicos: Cloud Run (se apagan solos sin visitas) y, para streaming y lakehouse, una maquina en AWS.
 EN_VIVO = {"retail": ("https://tienda-mw5t276tlq-uc.a.run.app", "Abrir la tienda en vivo", "Open the live store"),
-           "salud": ("https://tamizaje-mw5t276tlq-uc.a.run.app/docs", "Probar la API en vivo", "Try the live API"),
-           "vision": ("https://inspeccion-mw5t276tlq-uc.a.run.app/docs", "Probar la API en vivo", "Try the live API"),
-           "agentes": ("https://agentes-mw5t276tlq-uc.a.run.app/salud", "Ver el estado del servicio en vivo", "See the live service status")}
+           "salud": ("https://tamizaje-mw5t276tlq-uc.a.run.app", "Probar el tamizaje en vivo", "Try the live screening"),
+           "vision": ("https://inspeccion-mw5t276tlq-uc.a.run.app", "Inspeccionar una pista en vivo", "Inspect a road live"),
+           "agentes": ("https://agentes-mw5t276tlq-uc.a.run.app/salud", "Ver el estado del servicio en vivo", "See the live service status"),
+           "streaming": ("https://d1gxn4cuz96gwx.cloudfront.net", "Abrir el ranking en vivo", "Open the live ranking"),
+           "lakehouse": ("https://d1gxn4cuz96gwx.cloudfront.net/pasarela/health", "Ver el estado de la pasarela en vivo", "See the live gateway status")}
 
 
 def en_vivo(slug: str, lang: str) -> str:
     if slug not in EN_VIVO:
         return ""
     url, es, en = EN_VIVO[slug]
+    if slug in ("salud", "vision", "streaming"):   # pantallas en dos idiomas
+        url += "/#" + lang
     # la API de agentes no es para visitantes: sin token responde 401
     token = "" if slug != "agentes" else (" Everything except the status page needs a token with a role; without one, the answer is 401." if lang == "en" else
                                           " Salvo el estado, todo pide un token con rol; sin él, la respuesta es 401.")
+    if slug in ("streaming", "lakehouse"):
+        que = {"streaming": ("La web, el ranking y el asistente corren en AWS, con oyentes y canciones sintéticos.",
+                             "The site, the ranking and the assistant run on AWS, with synthetic listeners and songs."),
+               "lakehouse": ("La pasarela de IA corre en AWS: tapa los datos personales y consulta a Amazon Bedrock. Salvo el estado, todo pide una llave; sin ella, la respuesta es 401.",
+                             "The AI gateway runs on AWS: it masks personal data and calls Amazon Bedrock. Everything except the status page needs a key; without one, the answer is 401.")}[slug][lang == "en"]
+        titulo, pie, boton = (("Running in the cloud", "If a new version fails the customer test, the previous one comes back on its own. A spending cap shuts the machine down.", en) if lang == "en" else
+                              ("Funcionando en la nube", "Si una versión nueva falla la prueba de cliente, la anterior vuelve sola. Un tope de gasto apaga la máquina.", es))
+        return f'<h3 class=h3s id="en-vivo">{titulo}</h3><p>{que} {pie}</p><p><a class="btn" href="{url}">{boton}</a></p>'
     if lang == "en":
         return (f'<h3 class=h3s id="en-vivo">Running in the cloud</h3><p>It runs on Google Cloud with synthetic data. A new version gets no visitors until it passes the same customer test, '
                 f'and a spending cap disconnects billing. It sleeps when idle, so the first visit can take up to a minute.{token}</p><p><a class="btn" href="{url}">{en}</a></p>')
@@ -136,7 +148,7 @@ def render(f: dict, lang: str = "es") -> str:
             + f"<h3 class=h3s>{u['ceremonias']}</h3>"
             + tabla([u["ceremonia"], u["cuando"], u["para_que"]], [list(c) for c in p["ceremonias"]])
             + '<h3 class=h3s>Kanban</h3><div class="kanban">'
-            + "".join(f'<div class="col"><h3>{t} · {len(kb[k])}</h3>' + "".join(f'<div class="ticket"><b>{x}</b>{y}</div>' for x, y in kb[k]) + "</div>"
+            + "".join(f'<div class="col"><h3>{t} · {len(kb[k])}</h3>' + "".join(f'<div class="ticket"><b>{x}</b>{y}</div>' for x, y in kb[k] or [(u["nada"], "")]) + "</div>"
                       for k, t in ((k, u[k]) for k in ("backlog", "curso", "hecho")))
             + "</div>" + (f'<p class="note">{p["nota"]}</p>' if p.get("nota") else ""))
     desarrollo = tabla([u["etapa"], u["entregable"], u["decision_clave"]], [list(d) for d in f["desarrollo"]])
