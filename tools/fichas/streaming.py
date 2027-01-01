@@ -2,7 +2,7 @@
 FICHA = {
     "ruta": "proyectos/streaming",
     "titulo": "Tendencias de música en tiempo real",
-    "kicker": "Proyecto 3 de 6 · Entretenimiento · Streaming de eventos",
+    "kicker": "Proyecto 6 de 6 · Entretenimiento · Streaming de eventos",
     "descripcion": "Un ranking de lo más escuchado que se actualiza en segundos y que no se puede inflar con bots.",
     "lead": "Cada reproducción se cuenta en segundos, solo si es real. La portada muestra lo que se escucha ahora, no lo de ayer.",
     "tags": ["Go", "Java · Spring Boot", "Node · TypeScript", "Kafka", "Redis", "Docker", "Kubernetes", "GitHub Actions", "AWS"],

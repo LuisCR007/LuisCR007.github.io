@@ -78,6 +78,20 @@ EN_VIVO = {"retail": ("https://tienda-mw5t276tlq-uc.a.run.app", "Abrir la tienda
            "lakehouse": ("https://d1gxn4cuz96gwx.cloudfront.net/pasarela/health", "Ver el estado de la pasarela en vivo", "See the live gateway status")}
 
 
+# Demos que corren en el navegador del visitante: no dependen de ninguna nube ni gastan.
+DEMOS = {"retail": ("/tienda/?q=talador+inalanbrico#es", "Abrir la tienda", "La tienda corre entera en tu navegador. El buscador es el mismo programa en Rust, compilado a WebAssembly. Los pedidos dieron lo mismo que el servicio .NET en 300 ventas de prueba. El asesor es una versión simple del de la nube.",
+                    "/tienda/?q=cordlss+drill#en", "Open the store", "The whole store runs in your browser. The search engine is the same Rust program, compiled to WebAssembly. Orders matched the .NET service on 300 test sales. The assistant is a simple version of the one in the cloud."),
+         "salud": ("/app/#es", "Abrir o instalar la app", "Funciona en el navegador y se instala en Android. Calcula el riesgo en el teléfono, sin internet, y nada de lo que escribes sale del equipo.",
+                   "/app/#en", "Open or install the app", "It works in the browser and installs on Android. It calculates the risk on the phone, without a connection, and nothing you type leaves the device.")}
+
+
+def demo(slug: str, lang: str) -> str:
+    if slug not in DEMOS:
+        return ""
+    url, boton, texto = DEMOS[slug][3:] if lang == "en" else DEMOS[slug][:3]
+    return f'<h3 class=h3s id="demo">{"Try it now" if lang == "en" else "Pruébalo ahora"}</h3><p>{texto}</p><p><a class="btn primary" href="{url}">{boton}</a></p>'
+
+
 def en_vivo(slug: str, lang: str) -> str:
     if slug not in EN_VIVO:
         return ""
@@ -182,7 +196,7 @@ def render(f: dict, lang: str = "es") -> str:
     titulos = f.get("titulos", {})
     nombres = [(i, en if lang == "en" else t) for (i, t), en in zip(SECCIONES, SECCIONES_EN)]
     slug = f["ruta"].strip("/").split("/")[-1]
-    cuerpos["resumen"] += bloque_roles(slug, lang, dict(nombres))
+    cuerpos["resumen"] += demo(slug, lang) + bloque_roles(slug, lang, dict(nombres))
     cuerpos["negocio"] += historias(slug, lang, tabla)
     cuerpos["produccion"] = en_vivo(slug, lang) + cuerpos["produccion"]
     cuerpos["resultados"] += tablero(slug, lang, base) + (semaforo(lang == "en") + dora(lang == "en") if slug == "fabrica" else "")

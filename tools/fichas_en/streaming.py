@@ -1,7 +1,7 @@
 """Project 3 (English): real-time music trends."""
 FICHA = {
     "titulo": "Real-time music trends",
-    "kicker": "Project 3 of 6 · Entertainment · Event streaming",
+    "kicker": "Project 6 of 6 · Entertainment · Event streaming",
     "descripcion": "A most-played ranking that updates in seconds and cannot be inflated by bots.",
     "lead": "Every play is counted in seconds, and only if it is real. The homepage shows what people are listening to now, not yesterday.",
     "tags": ["Go", "Java · Spring Boot", "Node · TypeScript", "Kafka", "Redis", "Docker", "Kubernetes", "GitHub Actions", "AWS"],

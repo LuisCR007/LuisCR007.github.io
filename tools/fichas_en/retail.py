@@ -1,7 +1,7 @@
 """Project 5 (English): hardware store with search, orders and automatic accounting."""
 FICHA = {
     "titulo": "An online store that finds and books every sale",
-    "kicker": "Project 5 of 6 · Retail · E-commerce and accounting",
+    "kicker": "Project 1 of 6 · Retail · E-commerce and accounting",
     "descripcion": "A search engine that understands typos and a checkout that records every sale with its journal entry at the same instant.",
     "lead": "Customers find the drill even if they type «talador». Every sale is booked on the spot, with VAT calculated correctly and no double charges. <a href='https://github.com/LuisCR007/retail-ai-platform'>See the code on GitHub</a>.",
     "tags": ["Rust", ".NET 10 · C#", "Angular 22", "PostgreSQL", "nginx", "Docker", "Kubernetes", "Google Cloud Run", "Terraform", "GitHub Actions"],

@@ -1,7 +1,7 @@
 """Project 6 (English): road inspection with drones and computer vision."""
 FICHA = {
     "titulo": "Road inspection with drones and artificial intelligence",
-    "kicker": "Project 6 of 6 · Road infrastructure · Computer vision",
+    "kicker": "Project 5 of 6 · Road infrastructure · Computer vision",
     "descripcion": "Detect and measure cracks and potholes in drone photos, and turn them into work orders with the rule that applies.",
     "lead": "A drone photographs the road; the AI finds and measures every crack and pothole and proposes the repair order. A person approves the urgent ones.",
     "tags": ["Python", "PyTorch", "TensorFlow", "OpenCV", "YOLO", "Faster R-CNN", "C++", "ONNX", "PostgreSQL", "RAG", "Agents", "MCP", "Kubernetes"],

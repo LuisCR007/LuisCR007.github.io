@@ -1,7 +1,7 @@
 """Project 2 (English): student retention with a lakehouse."""
 FICHA = {
     "titulo": "Student retention with a lakehouse",
-    "kicker": "Project 2 of 6 · Education · Data engineering and MLOps",
+    "kicker": "Project 3 of 6 · Education · Data engineering and MLOps",
     "descripcion": "Anticipate which students will drop out, with trusted data from seven sources and a model with quality and bias controls.",
     "lead": "Seven data sources that did not reconcile, organized in one trusted place. On top, a model that warns in time which students might drop out.",
     "tags": ["Spark", "Delta Lake", "Databricks", "Unity Catalog", "MLflow", "Amazon Bedrock", "DataOps"],

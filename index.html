@@ -27,8 +27,8 @@
     <h1>Luis Carrión Robles</h1>
     <p class="lead">Ayudo a que la IA pase de la demo a producción. Diseño plataformas de datos y sistemas de agentes que un comité de riesgo puede aprobar: con identidad, permisos mínimos, aprobación humana, métricas medidas y costo bajo control. Cada proyecto de este portafolio cuenta su historia completa, del problema a las lecciones aprendidas.</p>
     <div class="links">
-      <a class="btn primary" href="#proyectos">Ver los casos</a>
-      <a class="btn" href="https://d1gxn4cuz96gwx.cloudfront.net/#es">Abrir el ranking de música en vivo</a>
+      <a class="btn primary" href="/tienda/?q=talador+inalanbrico#es">Probar la tienda en vivo</a>
+      <a class="btn" href="#proyectos">Ver los casos</a>
       <a class="btn" href="https://github.com/LuisCR007/retail-ai-platform">Ver código en GitHub</a>
     </div>
   </div>
@@ -39,55 +39,60 @@
     <div class="wrap">
       <h2>Seis casos de negocio, seis sectores</h2>
       <p class="sub">Cada caso empieza por un problema de negocio con número y termina en producción: procesos por rol, modelo de datos con llaves, CI/CD en cascada con rollback, plan y aprendizajes. Lenguajes distintos en cada uno; datos sintéticos siempre.</p>
+      <article class="card destacado">
+          <a href="/tienda/?q=talador+inalanbrico#es"><img src="assets/tienda-es.png" width="1200" height="820" alt="Captura de la tienda: se escribió «talador inalanbrico» y aparecen taladros inalámbricos, con el carrito y su descuento"></a>
+          <div>
+          <span class="repo">01 · Retail y finanzas · Fullstack</span>
+          <h3><a href="proyectos/retail/">Tienda en línea que encuentra y contabiliza sola</a></h3>
+          <p><b>Problema:</b> el cliente no encuentra el producto si escribe con errores, y contabilidad pasa las ventas a mano al cierre del mes.</p>
+          <p class="proof">«talador» → taladro · venta y asiento en 1 transacción · asesor de ventas que no inventa precios</p>
+          <p><b>Pruébalo:</b> escribe con errores, arma un carrito y compra. Verás bajar el precio y aparecer el asiento contable. Luego pídele 60 % de descuento al asesor.</p>
+          <div class="tags"><span>Rust</span><span>.NET 10</span><span>Angular</span><span>PostgreSQL</span><span>BM25</span><span>Kubernetes</span></div>
+          <div class="links"><a class="btn primary" href="/tienda/?q=talador+inalanbrico#es">Abrir la tienda</a><a class="btn" href="proyectos/retail/">Leer el caso</a><a class="btn" href="https://github.com/LuisCR007/retail-ai-platform">Ver el código</a></div>
+          </div>
+        </article>
       <div class="grid tres">
         <article class="card">
-          <span class="repo">01 · RRHH y legal · FDE / Lead AI</span>
+          <span class="repo">02 · RRHH y legal · FDE / Lead AI</span>
           <h3><a href="proyectos/agentes/">Back office con agentes gobernados</a></h3>
           <p><b>Problema:</b> las consultas de RRHH y normativas tardan días y nadie aprueba un chatbot sin control de riesgo.</p>
           <p class="proof">309 pruebas · recall@3 0,95 · aprobación humana</p>
           <div class="tags"><span>Python</span><span>FastAPI</span><span>LangGraph</span><span>MCP</span><span>A2A</span><span>PostgreSQL</span></div>
         </article>
         <article class="card">
-          <span class="repo">02 · Educación · Data / MLOps</span>
+          <span class="repo">03 · Educación · Data / MLOps</span>
           <h3><a href="proyectos/lakehouse/">Retención estudiantil</a></h3>
           <p><b>Problema:</b> la universidad se entera de la deserción cuando el alumno ya se fue; los datos están en siete fuentes que no cuadran.</p>
           <p class="proof">AUC 0,851 · ER con PK/FK · rollback de modelo y datos</p>
           <div class="tags"><span>PySpark</span><span>Delta Lake</span><span>Databricks</span><span>MLflow</span><span>SQL</span></div>
         </article>
         <article class="card">
-          <span class="repo">03 · Medios y entretenimiento · CTO</span>
+          <span class="repo">04 · Salud · ML / MLOps</span>
+          <h3><a href="proyectos/salud/">Tamizaje de hipertensión</a></h3>
+          <p><b>Problema:</b> la hipertensión no da síntomas; detectar el riesgo antes de la consulta, sin exponer datos de pacientes.</p>
+          <p class="proof">AUC 0,881 sin presión · recall ≥ 0,80 en cada edad · deriva por campaña · API FHIR · <a href="/app/">instalar la app en Android</a></p>
+          <div class="tags"><span>Python</span><span>scikit-learn</span><span>R</span><span>FastAPI</span><span>FHIR</span><span>Kubernetes</span></div>
+        </article>
+        <article class="card">
+          <span class="repo">05 · Infraestructura vial · Visión computacional</span>
+          <h3><a href="proyectos/vision/">Inspección vial con dron e IA</a></h3>
+          <p><b>Problema:</b> inspeccionar una carretera a pie toma semanas; para cuando llega el informe, la fisura ya es un bache.</p>
+          <p class="proof">97 % de acierto en baches · fisuras medidas en metros · aprobación humana de lo urgente</p>
+          <div class="tags"><span>PyTorch</span><span>TensorFlow</span><span>YOLO</span><span>OpenCV</span><span>C++</span><span>RAG</span><span>MCP</span></div>
+        </article>
+        <article class="card">
+          <span class="repo">06 · Medios y entretenimiento · CTO</span>
           <h3><a href="proyectos/streaming/">Tendencias de música en tiempo real</a></h3>
           <p><b>Problema:</b> el ranking de lo más escuchado llega con un día de retraso y las granjas de reproducciones lo inflan.</p>
           <p class="proof">De un play al ranking en segundos · un bot que repite 10 veces cuenta 1 · asistente que entiende 96 de 100 preguntas nuevas</p>
           <div class="tags"><span>Go</span><span>Java Spring Boot</span><span>Node/TS</span><span>Kafka</span><span>Redis</span><span>Kubernetes</span></div>
         </article>
         <article class="card">
-          <span class="repo">04 · Salud · ML / MLOps</span>
-          <h3><a href="proyectos/salud/">Tamizaje de hipertensión</a></h3>
-          <p><b>Problema:</b> la hipertensión no da síntomas; detectar el riesgo antes de la consulta, sin exponer datos de pacientes.</p>
-          <p class="proof">AUC 0,881 sin presión · recall ≥ 0,80 en cada edad · deriva por campaña · API FHIR</p>
-          <div class="tags"><span>Python</span><span>scikit-learn</span><span>R</span><span>FastAPI</span><span>FHIR</span><span>Kubernetes</span></div>
+          <span class="repo">Transversal · Desarrollo de software</span>
+          <h3><a href="fabrica/">Fábrica de software con agentes</a></h3>
+          <p>La línea de montaje común a los seis casos: flota de agentes, compuerta de calidad en cada PR, cascada dev → test → prod con rollback automático (también en test) y el tech stack lead que interviene en cada proyecto.</p>
+          <p class="proof">9/9 workflows · rollback verificado · AZ-2008 completo</p>
         </article>
-        <article class="card">
-          <span class="repo">05 · Retail y finanzas · Fullstack</span>
-          <h3><a href="proyectos/retail/">Tienda en línea que encuentra y contabiliza sola</a></h3>
-          <p><b>Problema:</b> el cliente no encuentra el producto si escribe con errores, y contabilidad pasa las ventas a mano al cierre del mes.</p>
-          <p class="proof">«talador» → taladro · venta y asiento en 1 transacción · asesor de ventas que no inventa precios · <a href="https://github.com/LuisCR007/retail-ai-platform">código público</a></p>
-          <div class="tags"><span>Rust</span><span>.NET 10</span><span>Angular</span><span>PostgreSQL</span><span>BM25</span><span>Kubernetes</span></div>
-        </article>
-        <article class="card">
-          <span class="repo">06 · Infraestructura vial · Visión computacional</span>
-          <h3><a href="proyectos/vision/">Inspección vial con dron e IA</a></h3>
-          <p><b>Problema:</b> inspeccionar una carretera a pie toma semanas; para cuando llega el informe, la fisura ya es un bache.</p>
-          <p class="proof">97 % de acierto en baches · fisuras medidas en metros · aprobación humana de lo urgente</p>
-          <div class="tags"><span>PyTorch</span><span>TensorFlow</span><span>YOLO</span><span>OpenCV</span><span>C++</span><span>RAG</span><span>MCP</span></div>
-        </article>
-      </div>
-      <div class="card" style="margin-top:16px">
-        <span class="repo">Transversal · Desarrollo de software</span>
-        <h3><a href="fabrica/">Fábrica de software con agentes</a></h3>
-        <p>La línea de montaje común a los seis casos: flota de agentes, compuerta de calidad en cada PR, cascada dev → test → prod con rollback automático (también en test) y el tech stack lead que interviene en cada proyecto.</p>
-        <p class="proof">9/9 workflows · rollback verificado · AZ-2008 completo</p>
       </div>
     </div>
   </section>
@@ -141,6 +146,7 @@
           <tr><td>AWS (Bedrock, IAM sin claves)</td><td><a href="proyectos/lakehouse/">Retención estudiantil y fábrica</a></td><td><span class="ok">Ejecutado</span></td></tr>
           <tr><td>Kafka, Redis</td><td><a href="proyectos/streaming/">Tendencias de música</a></td><td><span class="ok">Ejecutado</span></td></tr>
           <tr><td>Kubernetes, Docker, GitHub Actions</td><td><a href="fabrica/">Los seis casos</a></td><td><span class="ok">Ejecutado</span></td></tr>
+          <tr><td>WebAssembly (el buscador en Rust corriendo en el navegador)</td><td><a href="/tienda/?q=talador+inalanbrico#es">Tienda en línea</a></td><td><span class="ok">En vivo</span></td></tr>
           <tr><td>Google Cloud Build con act (los mismos pipelines, sin GitHub Actions)</td><td><a href="fabrica/#pruebas">Fábrica</a></td><td><span class="ok">Ejecutado</span></td></tr>
           <tr><td>Ollama en Google Colab con GPU (DeepSeek, Qwen, Gemma, gpt-oss)</td><td><a href="proyectos/retail/#riesgos">Tienda</a></td><td><span class="ok">Ejecutado</span></td></tr>
           <tr><td>Playwright, pytest, RPA con pywinauto</td><td><a href="proyectos/vision/">Inspección vial, tienda y fábrica</a></td><td><span class="ok">Ejecutado</span></td></tr>

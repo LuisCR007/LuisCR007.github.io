@@ -27,8 +27,8 @@
     <h1>Luis Carrión Robles</h1>
     <p class="lead">I help AI move from demo to production. I design data platforms and agent systems that a risk committee can approve: with identity, least privilege, human approval, measured metrics and cost under control. Each project in this portfolio tells its full story, from the problem to the lessons learned.</p>
     <div class="links">
-      <a class="btn primary" href="#proyectos">See the cases</a>
-      <a class="btn" href="https://d1gxn4cuz96gwx.cloudfront.net/#en">Open the live music ranking</a>
+      <a class="btn primary" href="/tienda/?q=cordlss+drill#en">Try the live store</a>
+      <a class="btn" href="#proyectos">See the cases</a>
       <a class="btn" href="https://github.com/LuisCR007/retail-ai-platform">See code on GitHub</a>
     </div>
   </div>
@@ -39,55 +39,60 @@
     <div class="wrap">
       <h2>Six business cases, six industries</h2>
       <p class="sub">Each case starts with a business problem with a number and ends in production: processes by role, data model with keys, cascading CI/CD with rollback, plan and lessons. A different set of languages in each; always synthetic data.</p>
+      <article class="card destacado">
+          <a href="/tienda/?q=cordlss+drill#en"><img src="../assets/tienda-en.png" width="1200" height="820" alt="Screenshot of the store: the search "cordlss drill" finds cordless drills, next to the cart and its discount"></a>
+          <div>
+          <span class="repo">01 · Retail and finance · Fullstack</span>
+          <h3><a href="proyectos/retail/">An online store that finds and books every sale</a></h3>
+          <p><b>Problem:</b> customers cannot find the product if they make a typo, and accounting keys in sales by hand at month end.</p>
+          <p class="proof">“cordlss drill” → cordless drill · sale and journal entry in 1 transaction · sales advisor that never invents prices</p>
+          <p><b>Try it:</b> search with a typo, fill a cart and buy. The price drops and the accounting entry appears. Then ask the assistant for 60% off.</p>
+          <div class="tags"><span>Rust</span><span>.NET 10</span><span>Angular</span><span>PostgreSQL</span><span>BM25</span><span>Kubernetes</span></div>
+          <div class="links"><a class="btn primary" href="/tienda/?q=cordlss+drill#en">Open the store</a><a class="btn" href="proyectos/retail/">Read the case</a><a class="btn" href="https://github.com/LuisCR007/retail-ai-platform">See the code</a></div>
+          </div>
+        </article>
       <div class="grid tres">
         <article class="card">
-          <span class="repo">01 · HR and legal · FDE / Lead AI</span>
+          <span class="repo">02 · HR and legal · FDE / Lead AI</span>
           <h3><a href="proyectos/agentes/">Back office with governed agents</a></h3>
           <p><b>Problem:</b> HR and regulatory questions take days, and nobody approves a chatbot without risk control.</p>
           <p class="proof">309 tests · recall@3 0.95 · human approval</p>
           <div class="tags"><span>Python</span><span>FastAPI</span><span>LangGraph</span><span>MCP</span><span>A2A</span><span>PostgreSQL</span></div>
         </article>
         <article class="card">
-          <span class="repo">02 · Education · Data / MLOps</span>
+          <span class="repo">03 · Education · Data / MLOps</span>
           <h3><a href="proyectos/lakehouse/">Student retention</a></h3>
           <p><b>Problem:</b> the university learns about dropout when the student is already gone; the data lives in seven sources that do not reconcile.</p>
           <p class="proof">AUC 0.851 · ER with PK/FK · model and data rollback</p>
           <div class="tags"><span>PySpark</span><span>Delta Lake</span><span>Databricks</span><span>MLflow</span><span>SQL</span></div>
         </article>
         <article class="card">
-          <span class="repo">03 · Media and entertainment · CTO</span>
+          <span class="repo">04 · Health · ML / MLOps</span>
+          <h3><a href="proyectos/salud/">Hypertension screening</a></h3>
+          <p><b>Problem:</b> hypertension has no symptoms; detect the risk before the appointment, without exposing patient data.</p>
+          <p class="proof">AUC 0.881 without blood pressure · recall ≥ 0.80 at every age · drift per campaign · FHIR API · <a href="/app/">install the Android app</a></p>
+          <div class="tags"><span>Python</span><span>scikit-learn</span><span>R</span><span>FastAPI</span><span>FHIR</span><span>Kubernetes</span></div>
+        </article>
+        <article class="card">
+          <span class="repo">05 · Road infrastructure · Computer vision</span>
+          <h3><a href="proyectos/vision/">Road inspection with drones and AI</a></h3>
+          <p><b>Problem:</b> inspecting a road on foot takes weeks; by the time the report arrives, the crack is already a pothole.</p>
+          <p class="proof">97% pothole accuracy · cracks measured in meters · human approval of urgent work</p>
+          <div class="tags"><span>PyTorch</span><span>TensorFlow</span><span>YOLO</span><span>OpenCV</span><span>C++</span><span>RAG</span><span>MCP</span></div>
+        </article>
+        <article class="card">
+          <span class="repo">06 · Media and entertainment · CTO</span>
           <h3><a href="proyectos/streaming/">Real-time music trends</a></h3>
           <p><b>Problem:</b> the most-played ranking arrives a day late and play farms inflate it.</p>
           <p class="proof">From a play to the ranking in seconds · a bot repeating 10 times counts 1 · assistant that understands 96 of 100 new questions</p>
           <div class="tags"><span>Go</span><span>Java Spring Boot</span><span>Node/TS</span><span>Kafka</span><span>Redis</span><span>Kubernetes</span></div>
         </article>
         <article class="card">
-          <span class="repo">04 · Health · ML / MLOps</span>
-          <h3><a href="proyectos/salud/">Hypertension screening</a></h3>
-          <p><b>Problem:</b> hypertension has no symptoms; detect the risk before the appointment, without exposing patient data.</p>
-          <p class="proof">AUC 0.881 without blood pressure · recall ≥ 0.80 at every age · drift per campaign · FHIR API</p>
-          <div class="tags"><span>Python</span><span>scikit-learn</span><span>R</span><span>FastAPI</span><span>FHIR</span><span>Kubernetes</span></div>
+          <span class="repo">Cross-cutting · Software development</span>
+          <h3><a href="fabrica/">Software factory with agents</a></h3>
+          <p>The assembly line shared by all six cases: an agent fleet, a quality gate on every PR, a dev → test → prod cascade with automatic rollback (in test too) and the tech stack lead involved in every project.</p>
+          <p class="proof">9/9 workflows · verified rollback · AZ-2008 complete</p>
         </article>
-        <article class="card">
-          <span class="repo">05 · Retail and finance · Fullstack</span>
-          <h3><a href="proyectos/retail/">An online store that finds and books every sale</a></h3>
-          <p><b>Problem:</b> customers cannot find the product if they make a typo, and accounting keys in sales by hand at month end.</p>
-          <p class="proof">«talador» → drill · sale and journal entry in 1 transaction · sales advisor that never invents prices · <a href="https://github.com/LuisCR007/retail-ai-platform">public code</a></p>
-          <div class="tags"><span>Rust</span><span>.NET 10</span><span>Angular</span><span>PostgreSQL</span><span>BM25</span><span>Kubernetes</span></div>
-        </article>
-        <article class="card">
-          <span class="repo">06 · Road infrastructure · Computer vision</span>
-          <h3><a href="proyectos/vision/">Road inspection with drones and AI</a></h3>
-          <p><b>Problem:</b> inspecting a road on foot takes weeks; by the time the report arrives, the crack is already a pothole.</p>
-          <p class="proof">97% pothole accuracy · cracks measured in meters · human approval of urgent work</p>
-          <div class="tags"><span>PyTorch</span><span>TensorFlow</span><span>YOLO</span><span>OpenCV</span><span>C++</span><span>RAG</span><span>MCP</span></div>
-        </article>
-      </div>
-      <div class="card" style="margin-top:16px">
-        <span class="repo">Cross-cutting · Software development</span>
-        <h3><a href="fabrica/">Software factory with agents</a></h3>
-        <p>The assembly line shared by all six cases: an agent fleet, a quality gate on every PR, a dev → test → prod cascade with automatic rollback (in test too) and the tech stack lead involved in every project.</p>
-        <p class="proof">9/9 workflows · verified rollback · AZ-2008 complete</p>
       </div>
     </div>
   </section>
@@ -141,6 +146,7 @@
           <tr><td>AWS (Bedrock, keyless IAM)</td><td><a href="proyectos/lakehouse/">Student retention and factory</a></td><td><span class="ok">Executed</span></td></tr>
           <tr><td>Kafka, Redis</td><td><a href="proyectos/streaming/">Music trends</a></td><td><span class="ok">Executed</span></td></tr>
           <tr><td>Kubernetes, Docker, GitHub Actions</td><td><a href="fabrica/">All six cases</a></td><td><span class="ok">Executed</span></td></tr>
+          <tr><td>WebAssembly (the Rust search engine running in the browser)</td><td><a href="/tienda/?q=cordlss+drill#en">Online store</a></td><td><span class="ok">Live</span></td></tr>
           <tr><td>Google Cloud Build with act (the same pipelines, without GitHub Actions)</td><td><a href="fabrica/#pruebas">Factory</a></td><td><span class="ok">Executed</span></td></tr>
           <tr><td>Ollama on Google Colab with a GPU (DeepSeek, Qwen, Gemma, gpt-oss)</td><td><a href="proyectos/retail/#riesgos">Store</a></td><td><span class="ok">Executed</span></td></tr>
           <tr><td>Playwright, pytest, RPA with pywinauto</td><td><a href="proyectos/vision/">Road inspection, store and factory</a></td><td><span class="ok">Executed</span></td></tr>

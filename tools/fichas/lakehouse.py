@@ -2,7 +2,7 @@
 FICHA = {
     "ruta": "proyectos/lakehouse",
     "titulo": "Retención estudiantil con un lakehouse",
-    "kicker": "Proyecto 2 de 6 · Educación · Ingeniería de datos y MLOps",
+    "kicker": "Proyecto 3 de 6 · Educación · Ingeniería de datos y MLOps",
     "descripcion": "Anticipar qué estudiantes van a abandonar, con datos confiables de siete fuentes y un modelo con controles de calidad y sesgo.",
     "lead": "Siete fuentes de datos que no cuadraban, ordenadas en un solo lugar confiable. Encima, un modelo que avisa a tiempo qué estudiantes podrían abandonar.",
     "tags": ["Spark", "Delta Lake", "Databricks", "Unity Catalog", "MLflow", "Amazon Bedrock", "DataOps"],

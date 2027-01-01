@@ -2,7 +2,7 @@
 FICHA = {
     "ruta": "proyectos/agentes",
     "titulo": "Back office de RR. HH. y legal con agentes de IA gobernados",
-    "kicker": "Proyecto 1 de 6 · RR. HH. y legal · Agentes de IA",
+    "kicker": "Proyecto 2 de 6 · RR. HH. y legal · Agentes de IA",
     "descripcion": "Agentes de IA que resuelven consultas de RR. HH. y normativas con citas, permisos y aprobación humana en lo que tiene impacto.",
     "lead": "Agentes de IA responden en minutos lo que hoy tarda días, citando la norma. Las acciones con impacto las aprueba una persona, y todo queda auditado.",
     "tags": ["LangGraph", "MCP", "A2A", "RAG", "OIDC", "OpenTelemetry", "Azure AI Foundry", "Claude", "Gemini", "Bedrock"],

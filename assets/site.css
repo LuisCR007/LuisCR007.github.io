@@ -102,3 +102,8 @@ section .note{margin-top:14px}
 .rol .ir{margin-top:8px;font-size:.9rem}
 .grid.tres{grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
 @media (max-width:1300px){.ancho figcaption::before{content:"→ Desliza el dibujo para verlo completo. ";color:var(--accent);font-weight:600}:lang(en) .ancho figcaption::before{content:"→ Scroll the drawing sideways to see it all. "}}
+.card.destacado{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px;align-items:center;margin-bottom:16px}
+.destacado>div{display:flex;flex-direction:column;gap:12px;min-width:0}
+.destacado h3{font-size:1.5rem;line-height:1.2}
+.destacado img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px}
+@media (max-width:860px){.card.destacado{grid-template-columns:minmax(0,1fr)}}

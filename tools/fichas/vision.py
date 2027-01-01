@@ -2,7 +2,7 @@
 FICHA = {
     "ruta": "proyectos/vision",
     "titulo": "Inspección vial con dron e inteligencia artificial",
-    "kicker": "Proyecto 6 de 6 · Infraestructura vial · Visión computacional",
+    "kicker": "Proyecto 5 de 6 · Infraestructura vial · Visión computacional",
     "descripcion": "Detectar y medir fisuras y baches en fotos de dron, y convertirlos en órdenes de trabajo con la norma que aplica.",
     "lead": "Un dron fotografía la carretera; la IA encuentra y mide cada fisura y bache, y propone la orden de reparación. Una persona aprueba lo urgente.",
     "tags": ["Python", "PyTorch", "TensorFlow", "OpenCV", "YOLO", "Faster R-CNN", "C++", "ONNX", "PostgreSQL", "RAG", "Agentes", "MCP", "Kubernetes"],

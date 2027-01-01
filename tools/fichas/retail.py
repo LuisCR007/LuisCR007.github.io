@@ -2,7 +2,7 @@
 FICHA = {
     "ruta": "proyectos/retail",
     "titulo": "Tienda en línea que encuentra y contabiliza sola",
-    "kicker": "Proyecto 5 de 6 · Retail · Comercio electrónico y contabilidad",
+    "kicker": "Proyecto 1 de 6 · Retail · Comercio electrónico y contabilidad",
     "descripcion": "Un buscador que entiende errores de tipeo y una caja que registra cada venta con su asiento contable en el mismo instante.",
     "lead": "El cliente encuentra el taladro aunque escriba «talador». Cada venta queda contabilizada al momento, con el IGV bien calculado y sin cobros dobles. <a href='https://github.com/LuisCR007/retail-ai-platform'>Ver el código en GitHub</a>.",
     "tags": ["Rust", ".NET 10 · C#", "Angular 22", "PostgreSQL", "nginx", "Docker", "Kubernetes", "Google Cloud Run", "Terraform", "GitHub Actions"],

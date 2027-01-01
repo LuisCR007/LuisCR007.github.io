@@ -1,7 +1,7 @@
 """Project 1 (English): HR and legal back office with governed AI agents."""
 FICHA = {
     "titulo": "HR and legal back office with governed AI agents",
-    "kicker": "Project 1 of 6 · HR and legal · AI agents",
+    "kicker": "Project 2 of 6 · HR and legal · AI agents",
     "descripcion": "AI agents that resolve HR and regulatory questions with citations, permissions and human approval for anything with impact.",
     "lead": "AI agents answer in minutes what takes days today, citing the rule. Actions with impact are approved by a person, and everything is audited.",
     "tags": ["LangGraph", "MCP", "A2A", "RAG", "OIDC", "OpenTelemetry", "Azure AI Foundry", "Claude", "Gemini", "Bedrock"],
